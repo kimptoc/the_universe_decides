@@ -61,6 +61,8 @@ class SavedList {
 final savedListsProvider =
     AsyncNotifierProvider<SavedListsNotifier, List<SavedList>>(
       SavedListsNotifier.new,
+      // Fail at once, so the UI can report it instead of waiting for retries.
+      retry: (_, _) => null,
     );
 
 /// The user's saved lists, most recently saved first. They are stored in the

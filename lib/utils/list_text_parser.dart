@@ -11,16 +11,21 @@ final _number = RegExp(r'^\d{1,3}[.)](?:\s+|$)');
 /// Bullets and checkboxes are dropped, and so is numbering when every one of
 /// several lines has it, as in a list copied from a notes app.
 List<String> parseListText(String text) {
-  var lines = _nonBlank(text.split(RegExp(r'\r\n|\r|\n')));
+  var lines = _withoutBullets(text.split(RegExp(r'\r\n|\r|\n')));
   if (lines.length > 1 && lines.every(_number.hasMatch)) {
-    lines = [for (final line in lines) line.replaceFirst(_number, '')];
+    // A checkbox may follow the number, as in "1. [ ] Milk".
+    lines = _withoutBullets(
+      lines.map((line) => line.replaceFirst(_number, '')),
+    );
   }
-  lines = _nonBlank(lines.map((line) => line.replaceFirst(_bullet, '')));
-  return lines.length == 1 ? _nonBlank(lines.single.split(',')) : lines;
+  return lines.length == 1 ? _withoutBullets(lines.single.split(',')) : lines;
 }
 
 /// One option per line, the format [parseListText] reads back.
 String formatListText(Iterable<String> options) => options.join('\n');
+
+List<String> _withoutBullets(Iterable<String> values) =>
+    _nonBlank(values.map((value) => value.trim().replaceFirst(_bullet, '')));
 
 List<String> _nonBlank(Iterable<String> values) => [
   for (final value in values)

@@ -36,6 +36,8 @@ void main() {
     expect(parseListText('1. [ ] Milk\n2. [x] Eggs'), ['Milk', 'Eggs']);
     expect(parseListText('- Milk\n- \n- [ ]\n- Eggs'), ['Milk', 'Eggs']);
     expect(parseListText('- Milk\n'), ['Milk']);
+    expect(parseListText('- 1. Milk\n- 2. Eggs'), ['Milk', 'Eggs']);
+    expect(parseListText('[ ] Milk, [x] Eggs'), ['Milk', 'Eggs']);
   });
 
   test('copied text is read back unchanged', () {

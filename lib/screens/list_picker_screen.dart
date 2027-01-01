@@ -103,17 +103,21 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     }
   }
 
-  /// The saved lists, or none when the device's storage cannot be read.
-  Future<List<SavedList>> _savedLists() async {
+  /// The saved lists, or null when the device's storage cannot be read.
+  /// Each call after a failure tries again.
+  Future<List<SavedList>?> _savedLists() async {
+    if (ref.read(savedListsProvider).hasError) {
+      ref.invalidate(savedListsProvider);
+    }
     try {
       return await ref.read(savedListsProvider.future);
     } catch (_) {
-      return const [];
+      return null;
     }
   }
 
   Future<void> _saveList() async {
-    final savedLists = await _savedLists();
+    final savedLists = await _savedLists() ?? const [];
     if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
     final current = ref.read(listPickerProvider);
@@ -123,17 +127,19 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       currentName: current.name,
     );
     if (name == null || !mounted) return;
+    final saved = SavedList(
+      name: name,
+      items: current.items,
+      weights: current.weights,
+    );
     try {
-      await ref
-          .read(savedListsProvider.notifier)
-          .save(
-            SavedList(
-              name: name,
-              items: current.items,
-              weights: current.weights,
-            ),
-          );
-      if (mounted) ref.read(listPickerProvider.notifier).setName(name);
+      await ref.read(savedListsProvider.notifier).save(saved);
+      if (!mounted) return;
+      // The options may have changed during the write; only name what was saved.
+      final latest = ref.read(listPickerProvider);
+      if (saved.hasContent(latest.items, latest.weights)) {
+        ref.read(listPickerProvider.notifier).setName(name);
+      }
     } catch (_) {
       if (mounted) _showMessage(l10n.listSaveFailed);
     }
@@ -142,7 +148,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   /// Whether the options on screen may be replaced: they are empty, saved
   /// already, or the user agreed to lose them.
   Future<bool> _mayDiscardOptions() async {
-    final savedLists = await _savedLists();
+    final savedLists = await _savedLists() ?? const [];
     if (!mounted) return false;
     final state = ref.read(listPickerProvider);
     if (state.items.isEmpty ||
@@ -154,8 +160,12 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
 
   Future<void> _openSavedList() async {
     // Loaded first, so the sheet never claims there are no lists meanwhile.
-    await _savedLists();
+    final savedLists = await _savedLists();
     if (!mounted) return;
+    if (savedLists == null) {
+      _showMessage(AppLocalizations.of(context)!.listActionFailed);
+      return;
+    }
     final list = await showSavedListsSheet(context);
     if (list == null || !mounted) return;
     if (!await _mayDiscardOptions() || !mounted) return;

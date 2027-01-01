@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:theuniversedecides/controllers/list_picker_controller.dart';
 import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/screens/list_picker_screen.dart';
+import 'package:theuniversedecides/services/saved_lists_service.dart';
 import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
 
 late ProviderContainer _container;
@@ -13,9 +16,25 @@ String? _clipboard;
 
 List<String> get _items => _container.read(listPickerProvider).items;
 
-Future<void> _pump(WidgetTester tester) async {
-  SharedPreferences.setMockInitialValues({});
-  _container = ProviderContainer();
+/// Holds every save until [written] completes.
+class _SlowSavedLists extends SavedListsNotifier {
+  final written = Completer<void>();
+
+  @override
+  Future<void> save(SavedList list) => written.future;
+}
+
+Future<void> _pump(
+  WidgetTester tester, {
+  Map<String, Object> stored = const {},
+  SavedListsNotifier? notifier,
+}) async {
+  SharedPreferences.setMockInitialValues(stored);
+  _container = ProviderContainer(
+    overrides: [
+      if (notifier != null) savedListsProvider.overrideWith(() => notifier),
+    ],
+  );
   addTearDown(_container.dispose);
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
     SystemChannels.platform,
@@ -131,6 +150,38 @@ void main() {
     await _tap(tester, 'list-action-clear');
     await _tap(tester, 'list-confirm');
     expect(_items, isEmpty);
+  });
+
+  testWidgets('unreadable storage is reported, not shown as no lists', (
+    tester,
+  ) async {
+    const empty = 'No saved lists yet. Add some options, then tap Save.';
+    await _pump(tester, stored: {SavedListsNotifier.storageKey: 42});
+    await _tap(tester, 'list-action-open');
+    expect(find.text("That didn't work. Please try again."), findsOneWidget);
+    expect(find.text(empty), findsNothing);
+
+    // Trying again reads the storage again.
+    SharedPreferences.setMockInitialValues({});
+    await _tap(tester, 'list-action-open');
+    expect(find.text(empty), findsOneWidget);
+  });
+
+  testWidgets('a list changed during the save does not take its name', (
+    tester,
+  ) async {
+    final notifier = _SlowSavedLists();
+    await _pump(tester, notifier: notifier);
+    final picker = _container.read(listPickerProvider.notifier);
+    picker.addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+    await _saveAs(tester, 'Dinner');
+
+    picker.clear();
+    picker.addItem('Alien, Heat');
+    notifier.written.complete();
+    await tester.pumpAndSettle();
+    expect(_container.read(listPickerProvider).name, isNull);
   });
 
   testWidgets('deleting a saved list asks first', (tester) async {
