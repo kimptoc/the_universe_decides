@@ -83,6 +83,7 @@
   "listNameHint": "Nom de la liste ou question",
   "listNameExists": "Une liste porte déjà ce nom. L'enregistrement la remplacera.",
   "listSaveFailed": "Impossible d'enregistrer la liste.",
+  "listActionFailed": "Cela n'a pas fonctionné. Réessayez.",
   "listSavedEmpty": "Aucune liste enregistrée. Ajoutez des options, puis touchez Enregistrer.",
   "listReplaceTitle": "Abandonner les options actuelles ?",
   "listReplaceMessage": "Les options affichées n'ont pas été enregistrées et seront perdues.",

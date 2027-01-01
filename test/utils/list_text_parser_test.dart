@@ -32,6 +32,12 @@ void main() {
     expect(parseListText('7. Heaven\nSushi'), ['7. Heaven', 'Sushi']);
   });
 
+  test('markers are dropped in combination, alone, and from one line', () {
+    expect(parseListText('1. [ ] Milk\n2. [x] Eggs'), ['Milk', 'Eggs']);
+    expect(parseListText('- Milk\n- \n- [ ]\n- Eggs'), ['Milk', 'Eggs']);
+    expect(parseListText('- Milk\n'), ['Milk']);
+  });
+
   test('copied text is read back unchanged', () {
     const options = ['Pizza, large', 'Nova York'];
     expect(parseListText(formatListText(options)), options);

@@ -224,6 +224,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get listSaveFailed => 'Impossible d\'enregistrer la liste.';
 
   @override
+  String get listActionFailed => 'Cela n\'a pas fonctionné. Réessayez.';
+
+  @override
   String get listSavedEmpty =>
       'Aucune liste enregistrée. Ajoutez des options, puis touchez Enregistrer.';
 

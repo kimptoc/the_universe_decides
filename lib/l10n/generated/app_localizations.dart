@@ -481,6 +481,12 @@ abstract class AppLocalizations {
   /// **'The list could not be saved.'**
   String get listSaveFailed;
 
+  /// No description provided for @listActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Please try again.'**
+  String get listActionFailed;
+
   /// No description provided for @listSavedEmpty.
   ///
   /// In en, this message translates to:

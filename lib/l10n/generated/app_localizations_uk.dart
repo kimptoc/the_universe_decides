@@ -228,6 +228,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get listSaveFailed => 'Не вдалося зберегти список.';
 
   @override
+  String get listActionFailed => 'Не вдалося. Спробуйте ще раз.';
+
+  @override
   String get listSavedEmpty =>
       'Збережених списків ще немає. Додайте варіанти й натисніть «Зберегти».';
 

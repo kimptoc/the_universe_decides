@@ -83,6 +83,7 @@
   "listNameHint": "Nome della lista o domanda",
   "listNameExists": "Esiste già una lista con questo nome. Salvando verrà sostituita.",
   "listSaveFailed": "Impossibile salvare la lista.",
+  "listActionFailed": "Non ha funzionato. Riprova.",
   "listSavedEmpty": "Nessuna lista salvata. Aggiungi delle opzioni e tocca Salva.",
   "listReplaceTitle": "Scartare le opzioni attuali?",
   "listReplaceMessage": "Le opzioni sullo schermo non sono state salvate e andranno perse.",

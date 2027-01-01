@@ -222,6 +222,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listSaveFailed => 'Liste kaydedilemedi.';
 
   @override
+  String get listActionFailed => 'İşlem başarısız oldu. Lütfen tekrar deneyin.';
+
+  @override
   String get listSavedEmpty =>
       'Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet\'e dokunun.';
 

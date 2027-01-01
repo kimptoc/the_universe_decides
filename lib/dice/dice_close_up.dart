@@ -96,15 +96,11 @@ class DiceCloseUp {
     final view = _sceneViewUnder(root);
     final scene = view?.scene;
     final camera = view?.camera;
-    if (scene == null || camera is! PerspectiveCamera || size.isEmpty) {
+    if (scene == null ||
+        camera is! PerspectiveCamera ||
+        size.isEmpty ||
+        bodies.isEmpty) {
       return null;
-    }
-    final nodes = {for (final node in scene.root.children) node.name: node};
-    final dice = <_GatheredDie>[];
-    for (var i = 0; i < bodies.length; i++) {
-      final node = nodes['die-$i'];
-      if (node == null) return null;
-      dice.add(_GatheredDie(node, bodies[i]));
     }
     final home = _home ??= (
       position: camera.position.clone(),
@@ -112,11 +108,18 @@ class DiceCloseUp {
     );
     final offset = home.target - home.position;
     final shot = closeUpShot(
-      count: dice.length,
+      count: bodies.length,
       aspect: size.aspectRatio,
       fovRadiansY: camera.fovRadiansY,
     );
-    if (dice.isEmpty || shot.distance >= offset.length) return null;
+    if (shot.distance >= offset.length) return null;
+    final nodes = {for (final node in scene.root.children) node.name: node};
+    final dice = <_GatheredDie>[];
+    for (var i = 0; i < bodies.length; i++) {
+      final node = nodes['die-$i'];
+      if (node == null) return null;
+      dice.add(_GatheredDie(node, bodies[i]));
+    }
     return DiceCloseUp._(dice, animate);
   }
 
@@ -129,6 +132,9 @@ class DiceCloseUp {
   final List<_GatheredDie> _dice;
   final bool _animate;
   Duration? _start;
+
+  /// The camera and view size the finished close-up was last applied to.
+  (Camera, Size)? _applied;
 
   /// Applies the close-up to the frame at [elapsed]. Returns false once the
   /// dice are gone and the close-up is over.
@@ -144,6 +150,8 @@ class DiceCloseUp {
         ..target = home.target.clone();
       return false;
     }
+
+    if (_applied == (camera, size)) return true;
 
     final start = _start ??= elapsed;
     final progress = _animate
@@ -169,6 +177,7 @@ class DiceCloseUp {
       final (x, z) = closeUpSlot(i, _dice.length, shot.columns);
       _dice[i].moveToward(x, z, t);
     }
+    if (progress == 1) _applied = (camera, size);
     return true;
   }
 

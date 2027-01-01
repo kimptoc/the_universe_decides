@@ -43,6 +43,13 @@ void main() {
     expect(lists.first.items, ['Tacos']);
   });
 
+  test('saves made at the same time are all kept', () async {
+    final container = _container();
+    final notifier = container.read(savedListsProvider.notifier);
+    await Future.wait([notifier.save(_dinner), notifier.save(_films)]);
+    expect(await container.read(savedListsProvider.future), hasLength(2));
+  });
+
   test('delete removes the named list', () async {
     final notifier = _container().read(savedListsProvider.notifier);
     await notifier.save(_dinner);

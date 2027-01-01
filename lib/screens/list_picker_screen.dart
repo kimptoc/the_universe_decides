@@ -93,11 +93,14 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   }
 
   Future<void> _copyItems() async {
-    final message = AppLocalizations.of(context)!.listCopied;
-    await Clipboard.setData(
-      ClipboardData(text: formatListText(ref.read(listPickerProvider).items)),
-    );
-    if (mounted) _showConfirmation(message);
+    final l10n = AppLocalizations.of(context)!;
+    final text = formatListText(ref.read(listPickerProvider).items);
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+      if (mounted) _showConfirmation(l10n.listCopied);
+    } catch (_) {
+      if (mounted) _showConfirmation(l10n.listActionFailed);
+    }
   }
 
   /// The saved lists, or none when the device's storage cannot be read.
@@ -150,6 +153,9 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   }
 
   Future<void> _openSavedList() async {
+    // Loaded first, so the sheet never claims there are no lists meanwhile.
+    await _savedLists();
+    if (!mounted) return;
     final list = await showSavedListsSheet(context);
     if (list == null || !mounted) return;
     if (!await _mayDiscardOptions() || !mounted) return;

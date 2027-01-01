@@ -86,17 +86,21 @@ class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
   ///
   /// Throws when the device refuses the write, so the UI never claims a list
   /// was kept when it was not.
-  Future<void> save(SavedList list) async {
-    final current = await future;
-    await _store([
-      list,
-      ...current.where((saved) => !saved.hasName(list.name)),
-    ]);
-  }
+  Future<void> save(SavedList list) => _update(
+    (lists) => [list, ...lists.where((saved) => !saved.hasName(list.name))],
+  );
 
-  Future<void> delete(String name) async {
-    final current = await future;
-    await _store([...current.where((saved) => !saved.hasName(name))]);
+  Future<void> delete(String name) =>
+      _update((lists) => [...lists.where((saved) => !saved.hasName(name))]);
+
+  Future<void> _lastUpdate = Future.value();
+
+  /// Runs changes one after another, so none starts from a list that an
+  /// unfinished one is about to replace.
+  Future<void> _update(List<SavedList> Function(List<SavedList>) change) {
+    final update = _lastUpdate.then((_) async => _store(change(await future)));
+    _lastUpdate = update.catchError((Object _) {});
+    return update;
   }
 
   Future<void> _store(List<SavedList> lists) async {

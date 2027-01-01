@@ -83,6 +83,7 @@
   "listNameHint": "Listenname oder Frage",
   "listNameExists": "Eine Liste mit diesem Namen existiert bereits und wird beim Speichern ersetzt.",
   "listSaveFailed": "Die Liste konnte nicht gespeichert werden.",
+  "listActionFailed": "Das hat nicht geklappt. Bitte versuche es erneut.",
   "listSavedEmpty": "Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.",
   "listReplaceTitle": "Aktuelle Optionen verwerfen?",
   "listReplaceMessage": "Die angezeigten Optionen wurden nicht gespeichert und gehen verloren.",

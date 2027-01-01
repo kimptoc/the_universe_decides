@@ -228,6 +228,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get listSaveFailed => 'Die Liste konnte nicht gespeichert werden.';
 
   @override
+  String get listActionFailed =>
+      'Das hat nicht geklappt. Bitte versuche es erneut.';
+
+  @override
   String get listSavedEmpty =>
       'Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.';
 

@@ -83,6 +83,7 @@
   "listNameHint": "Nombre de la lista o pregunta",
   "listNameExists": "Ya existe una lista con este nombre. Al guardar se reemplazará.",
   "listSaveFailed": "No se pudo guardar la lista.",
+  "listActionFailed": "No ha funcionado. Inténtalo de nuevo.",
   "listSavedEmpty": "Aún no hay listas guardadas. Añade opciones y toca Guardar.",
   "listReplaceTitle": "¿Descartar las opciones actuales?",
   "listReplaceMessage": "Las opciones en pantalla no se han guardado y se perderán.",

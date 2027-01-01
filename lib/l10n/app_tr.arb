@@ -83,6 +83,7 @@
   "listNameHint": "Liste adı veya soru",
   "listNameExists": "Bu adda bir liste var. Kaydedince onun yerini alır.",
   "listSaveFailed": "Liste kaydedilemedi.",
+  "listActionFailed": "İşlem başarısız oldu. Lütfen tekrar deneyin.",
   "listSavedEmpty": "Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet'e dokunun.",
   "listReplaceTitle": "Mevcut seçenekler silinsin mi?",
   "listReplaceMessage": "Ekrandaki seçenekler kaydedilmedi ve kaybolacak.",

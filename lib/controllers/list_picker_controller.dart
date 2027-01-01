@@ -193,6 +193,8 @@ class ListPickerController extends Notifier<ListPickerState> {
       items: updatedItems,
       weights: updatedWeights,
       selectedIndex: selectedIndex,
+      // An emptied list is a fresh start, not the saved one.
+      name: updatedItems.isEmpty ? null : state.name,
     );
   }
 

@@ -221,6 +221,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listSaveFailed => 'सूची सहेजी नहीं जा सकी।';
 
   @override
+  String get listActionFailed => 'यह नहीं हो पाया। कृपया फिर से कोशिश करें।';
+
+  @override
   String get listSavedEmpty =>
       'अभी कोई सहेजी गई सूची नहीं है। विकल्प जोड़ें, फिर सहेजें पर टैप करें।';
 

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/services/saved_lists_service.dart';
 import 'package:theuniversedecides/theme/app_colors.dart';
+import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
 
 const _dangerColor = Color(0xFFFFC9C9);
 
@@ -232,6 +233,13 @@ class _SavedListsSheet extends ConsumerWidget {
       message: l10n.listDeleteMessage(list.name),
       action: l10n.listDeleteConfirm,
     );
-    if (confirmed) await notifier.delete(list.name);
+    if (!confirmed) return;
+    try {
+      await notifier.delete(list.name);
+    } catch (_) {
+      if (!context.mounted) return;
+      // A snack bar would be hidden behind the sheet.
+      SnackBarCustom.buildErrorMessage(l10n.listActionFailed, context: context);
+    }
   }
 }

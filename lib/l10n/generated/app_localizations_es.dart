@@ -221,6 +221,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get listSaveFailed => 'No se pudo guardar la lista.';
 
   @override
+  String get listActionFailed => 'No ha funcionado. Inténtalo de nuevo.';
+
+  @override
   String get listSavedEmpty =>
       'Aún no hay listas guardadas. Añade opciones y toca Guardar.';
 

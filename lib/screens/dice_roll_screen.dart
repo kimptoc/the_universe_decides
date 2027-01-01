@@ -850,7 +850,6 @@ class _DiceStaticAnimationPreview extends StatelessWidget {
   final List<int> sides;
 
   static const _captionHeight = 84.0;
-  static const _minTile = 56.0;
   static const _maxTile = 132.0;
   static const _gap = 8.0;
 
@@ -858,7 +857,7 @@ class _DiceStaticAnimationPreview extends StatelessWidget {
   static double _tileSize(Size size, int count) {
     final width = size.width - 32;
     final height = size.height - 16 - _captionHeight;
-    var best = _minTile;
+    var best = 1.0;
     for (var columns = 1; columns <= count; columns++) {
       final rows = (count / columns).ceil();
       best = math.max(
