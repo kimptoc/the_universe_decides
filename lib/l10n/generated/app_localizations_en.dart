@@ -164,6 +164,87 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get listPaste => 'Paste';
+
+  @override
+  String get listCopy => 'Copy';
+
+  @override
+  String get listSave => 'Save';
+
+  @override
+  String get listOpenSaved => 'My lists';
+
+  @override
+  String get listClear => 'Clear';
+
+  @override
+  String get listPasteEmpty => 'There is no text to paste.';
+
+  @override
+  String get listCopied => 'List copied.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count options added.',
+      one: '1 option added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count options',
+      one: '1 option',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Save list';
+
+  @override
+  String get listNameHint => 'List name or question';
+
+  @override
+  String get listNameExists =>
+      'A list with this name exists. Saving replaces it.';
+
+  @override
+  String get listSaveFailed => 'The list could not be saved.';
+
+  @override
+  String get listSavedEmpty =>
+      'No saved lists yet. Add some options, then tap Save.';
+
+  @override
+  String get listReplaceTitle => 'Discard current options?';
+
+  @override
+  String get listReplaceMessage =>
+      'The options on screen have not been saved and will be lost.';
+
+  @override
+  String get listReplaceConfirm => 'Discard';
+
+  @override
+  String get listDeleteTitle => 'Delete saved list?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '“$name” will be removed from this device. This can\'t be undone.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Delete';
+
+  @override
   String listDuplicateItemsDiscarded(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

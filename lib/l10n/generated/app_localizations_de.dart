@@ -172,6 +172,87 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get listPaste => 'Einfügen';
+
+  @override
+  String get listCopy => 'Kopieren';
+
+  @override
+  String get listSave => 'Speichern';
+
+  @override
+  String get listOpenSaved => 'Meine Listen';
+
+  @override
+  String get listClear => 'Leeren';
+
+  @override
+  String get listPasteEmpty => 'Kein Text zum Einfügen vorhanden.';
+
+  @override
+  String get listCopied => 'Liste kopiert.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Optionen hinzugefügt.',
+      one: '1 Option hinzugefügt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Optionen',
+      one: '1 Option',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Liste speichern';
+
+  @override
+  String get listNameHint => 'Listenname oder Frage';
+
+  @override
+  String get listNameExists =>
+      'Eine Liste mit diesem Namen existiert bereits und wird beim Speichern ersetzt.';
+
+  @override
+  String get listSaveFailed => 'Die Liste konnte nicht gespeichert werden.';
+
+  @override
+  String get listSavedEmpty =>
+      'Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.';
+
+  @override
+  String get listReplaceTitle => 'Aktuelle Optionen verwerfen?';
+
+  @override
+  String get listReplaceMessage =>
+      'Die angezeigten Optionen wurden nicht gespeichert und gehen verloren.';
+
+  @override
+  String get listReplaceConfirm => 'Verwerfen';
+
+  @override
+  String get listDeleteTitle => 'Gespeicherte Liste löschen?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '„$name“ wird von diesem Gerät entfernt. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Löschen';
+
+  @override
   String listDuplicateItemsDiscarded(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

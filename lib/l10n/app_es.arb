@@ -56,6 +56,47 @@
   "listWeightIncrease": "Aumentar peso",
   "listWeightDecrease": "Disminuir peso",
   "listWeightValue": "Peso {weight}",
+  "listPaste": "Pegar",
+  "listCopy": "Copiar",
+  "listSave": "Guardar",
+  "listOpenSaved": "Mis listas",
+  "listClear": "Vaciar",
+  "listPasteEmpty": "No hay texto para pegar.",
+  "listCopied": "Lista copiada.",
+  "listItemsAdded": "{count, plural, one{1 opción añadida.} other{{count} opciones añadidas.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 opción} other{{count} opciones}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Guardar lista",
+  "listNameHint": "Nombre de la lista o pregunta",
+  "listNameExists": "Ya existe una lista con este nombre. Al guardar se reemplazará.",
+  "listSaveFailed": "No se pudo guardar la lista.",
+  "listSavedEmpty": "Aún no hay listas guardadas. Añade opciones y toca Guardar.",
+  "listReplaceTitle": "¿Descartar las opciones actuales?",
+  "listReplaceMessage": "Las opciones en pantalla no se han guardado y se perderán.",
+  "listReplaceConfirm": "Descartar",
+  "listDeleteTitle": "¿Eliminar la lista guardada?",
+  "listDeleteMessage": "«{name}» se eliminará de este dispositivo. Esta acción no se puede deshacer.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Eliminar",
   "listDuplicateItemsDiscarded": "{count, plural, one{Se omitió 1 elemento duplicado.} other{Se omitieron {count} elementos duplicados.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

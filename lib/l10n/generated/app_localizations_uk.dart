@@ -168,6 +168,91 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get listPaste => 'Вставити';
+
+  @override
+  String get listCopy => 'Копіювати';
+
+  @override
+  String get listSave => 'Зберегти';
+
+  @override
+  String get listOpenSaved => 'Мої списки';
+
+  @override
+  String get listClear => 'Очистити';
+
+  @override
+  String get listPasteEmpty => 'Немає тексту для вставлення.';
+
+  @override
+  String get listCopied => 'Список скопійовано.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Додано $count варіанта.',
+      many: 'Додано $count варіантів.',
+      few: 'Додано $count варіанти.',
+      one: 'Додано $count варіант.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count варіанта',
+      many: '$count варіантів',
+      few: '$count варіанти',
+      one: '$count варіант',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Зберегти список';
+
+  @override
+  String get listNameHint => 'Назва списку або запитання';
+
+  @override
+  String get listNameExists =>
+      'Список із такою назвою вже є. Збереження замінить його.';
+
+  @override
+  String get listSaveFailed => 'Не вдалося зберегти список.';
+
+  @override
+  String get listSavedEmpty =>
+      'Збережених списків ще немає. Додайте варіанти й натисніть «Зберегти».';
+
+  @override
+  String get listReplaceTitle => 'Відкинути поточні варіанти?';
+
+  @override
+  String get listReplaceMessage =>
+      'Варіанти на екрані не збережено, і їх буде втрачено.';
+
+  @override
+  String get listReplaceConfirm => 'Відкинути';
+
+  @override
+  String get listDeleteTitle => 'Видалити збережений список?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '«$name» буде видалено з цього пристрою. Цю дію не можна скасувати.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Видалити';
+
+  @override
   String listDuplicateItemsDiscarded(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -56,6 +56,47 @@
   "listWeightIncrease": "Ağırlığı artır",
   "listWeightDecrease": "Ağırlığı azalt",
   "listWeightValue": "Ağırlık {weight}",
+  "listPaste": "Yapıştır",
+  "listCopy": "Kopyala",
+  "listSave": "Kaydet",
+  "listOpenSaved": "Listelerim",
+  "listClear": "Temizle",
+  "listPasteEmpty": "Yapıştırılacak metin yok.",
+  "listCopied": "Liste kopyalandı.",
+  "listItemsAdded": "{count, plural, one{1 seçenek eklendi.} other{{count} seçenek eklendi.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 seçenek} other{{count} seçenek}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Listeyi kaydet",
+  "listNameHint": "Liste adı veya soru",
+  "listNameExists": "Bu adda bir liste var. Kaydedince onun yerini alır.",
+  "listSaveFailed": "Liste kaydedilemedi.",
+  "listSavedEmpty": "Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet'e dokunun.",
+  "listReplaceTitle": "Mevcut seçenekler silinsin mi?",
+  "listReplaceMessage": "Ekrandaki seçenekler kaydedilmedi ve kaybolacak.",
+  "listReplaceConfirm": "Seçenekleri sil",
+  "listDeleteTitle": "Kayıtlı liste silinsin mi?",
+  "listDeleteMessage": "“{name}” bu cihazdan kaldırılacak. Bu işlem geri alınamaz.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Sil",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 yinelenen öğe atlandı.} other{{count} yinelenen öğe atlandı.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

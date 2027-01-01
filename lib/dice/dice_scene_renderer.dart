@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:polyhedral_dice/polyhedral_dice.dart';
 
+import 'dice_close_up.dart';
 import 'dice_roll_request.dart';
 import 'dice_renderer.dart';
 
@@ -32,6 +33,7 @@ class _SceneDiceRendererState extends State<_SceneDiceRenderer>
     implements DiceRendererHost {
   final _dice = DiceController(launch: diceThrow);
   String? _requestId;
+  DiceCloseUp? _closeUp;
 
   @override
   void initState() {
@@ -66,11 +68,14 @@ class _SceneDiceRendererState extends State<_SceneDiceRenderer>
             for (final sides in sample.sides) DieType.fromSides(sides),
           ], results: sample.results)
           .then(
-            (result) => _report({
-              'event': 'rollCompleted',
-              'requestId': requestId,
-              'results': result.results,
-            }),
+            (result) {
+              _startCloseUp(requestId, result);
+              return _report({
+                'event': 'rollCompleted',
+                'requestId': requestId,
+                'results': result.results,
+              });
+            },
             onError: (Object _) =>
                 _report({'type': 'error', 'requestId': requestId}),
           ),
@@ -98,6 +103,23 @@ class _SceneDiceRendererState extends State<_SceneDiceRenderer>
     }
   }
 
+  void _startCloseUp(String requestId, DiceRollResult result) {
+    if (!mounted || requestId != _requestId) return;
+    _closeUp = DiceCloseUp.start(
+      context as Element,
+      context.size ?? Size.zero,
+      [for (final type in result.dice) ...type.bodies],
+      animate: !MediaQuery.disableAnimationsOf(context),
+    );
+  }
+
+  void _onFrame(Duration elapsed, double _) {
+    final closeUp = _closeUp;
+    if (closeUp == null) return;
+    final size = context.size ?? Size.zero;
+    if (!closeUp.update(context as Element, size, elapsed)) _closeUp = null;
+  }
+
   Future<void> _report(Map<String, Object> message) {
     if (!mounted) return Future.value();
     return widget.controller.handleBridgeMessage(jsonEncode(message));
@@ -107,5 +129,5 @@ class _SceneDiceRendererState extends State<_SceneDiceRenderer>
   // No visible table: like the old renderer, the dice land on the app's own
   // background and only their shadows show the floor.
   Widget build(BuildContext context) =>
-      DiceView(controller: _dice, tableColor: null);
+      DiceView(controller: _dice, tableColor: null, onFrame: _onFrame);
 }

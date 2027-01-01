@@ -56,6 +56,47 @@
   "listWeightIncrease": "Gewichtung erhöhen",
   "listWeightDecrease": "Gewichtung verringern",
   "listWeightValue": "Gewichtung {weight}",
+  "listPaste": "Einfügen",
+  "listCopy": "Kopieren",
+  "listSave": "Speichern",
+  "listOpenSaved": "Meine Listen",
+  "listClear": "Leeren",
+  "listPasteEmpty": "Kein Text zum Einfügen vorhanden.",
+  "listCopied": "Liste kopiert.",
+  "listItemsAdded": "{count, plural, one{1 Option hinzugefügt.} other{{count} Optionen hinzugefügt.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 Option} other{{count} Optionen}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Liste speichern",
+  "listNameHint": "Listenname oder Frage",
+  "listNameExists": "Eine Liste mit diesem Namen existiert bereits und wird beim Speichern ersetzt.",
+  "listSaveFailed": "Die Liste konnte nicht gespeichert werden.",
+  "listSavedEmpty": "Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.",
+  "listReplaceTitle": "Aktuelle Optionen verwerfen?",
+  "listReplaceMessage": "Die angezeigten Optionen wurden nicht gespeichert und gehen verloren.",
+  "listReplaceConfirm": "Verwerfen",
+  "listDeleteTitle": "Gespeicherte Liste löschen?",
+  "listDeleteMessage": "„{name}“ wird von diesem Gerät entfernt. Das kann nicht rückgängig gemacht werden.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Löschen",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 doppelter Eintrag wurde übersprungen.} other{{count} doppelte Einträge wurden übersprungen.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

@@ -56,6 +56,47 @@
   "listWeightIncrease": "Aumentar peso",
   "listWeightDecrease": "Diminuir peso",
   "listWeightValue": "Peso {weight}",
+  "listPaste": "Colar",
+  "listCopy": "Copiar",
+  "listSave": "Salvar",
+  "listOpenSaved": "Minhas listas",
+  "listClear": "Limpar",
+  "listPasteEmpty": "Não há texto para colar.",
+  "listCopied": "Lista copiada.",
+  "listItemsAdded": "{count, plural, one{1 opção adicionada.} other{{count} opções adicionadas.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 opção} other{{count} opções}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Salvar lista",
+  "listNameHint": "Nome da lista ou pergunta",
+  "listNameExists": "Já existe uma lista com este nome. Salvar vai substituí-la.",
+  "listSaveFailed": "Não foi possível salvar a lista.",
+  "listSavedEmpty": "Nenhuma lista salva ainda. Adicione opções e toque em Salvar.",
+  "listReplaceTitle": "Descartar as opções atuais?",
+  "listReplaceMessage": "As opções na tela não foram salvas e serão perdidas.",
+  "listReplaceConfirm": "Descartar",
+  "listDeleteTitle": "Excluir lista salva?",
+  "listDeleteMessage": "“{name}” será removida deste dispositivo. Essa ação não pode ser desfeita.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Excluir",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 item duplicado foi ignorado.} other{{count} itens duplicados foram ignorados.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

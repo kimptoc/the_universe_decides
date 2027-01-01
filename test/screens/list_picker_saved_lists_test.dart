@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:theuniversedecides/controllers/list_picker_controller.dart';
+import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
+import 'package:theuniversedecides/screens/list_picker_screen.dart';
+import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
+
+late ProviderContainer _container;
+String? _clipboard;
+
+List<String> get _items => _container.read(listPickerProvider).items;
+
+Future<void> _pump(WidgetTester tester) async {
+  SharedPreferences.setMockInitialValues({});
+  _container = ProviderContainer();
+  addTearDown(_container.dispose);
+  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+    SystemChannels.platform,
+    (call) async {
+      if (call.method == 'Clipboard.setData') {
+        _clipboard = (call.arguments as Map)['text'] as String?;
+      } else if (call.method == 'Clipboard.getData') {
+        return _clipboard == null ? null : {'text': _clipboard};
+      }
+      return null;
+    },
+  );
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(360, 900);
+  addTearDown(tester.view.reset);
+  // The scope sits above the navigator, as in the app, so sheets see it.
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: _container,
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: ListPickerScreen()),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(Key(key)));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _saveAs(WidgetTester tester, String name) async {
+  await _tap(tester, 'list-action-save');
+  await tester.enterText(find.byKey(const Key('list-name-field')), name);
+  await tester.pump();
+  await _tap(tester, 'list-save-confirm');
+}
+
+void main() {
+  setUp(() => _clipboard = null);
+  tearDown(SnackBarCustom.hideCurrentSnackBar);
+
+  testWidgets('paste adds one option per line and copy returns them', (
+    tester,
+  ) async {
+    await _pump(tester);
+    _clipboard = '1. Pizza, large\n2. Sushi';
+    await _tap(tester, 'list-action-paste');
+    expect(_items, ['Pizza, large', 'Sushi']);
+    expect(find.text('2 options added.'), findsOneWidget);
+
+    await _tap(tester, 'list-action-copy');
+    expect(_clipboard, 'Pizza, large\nSushi');
+  });
+
+  testWidgets('pasting an empty clipboard says so', (tester) async {
+    await _pump(tester);
+    await _tap(tester, 'list-action-paste');
+    expect(find.text('There is no text to paste.'), findsOneWidget);
+  });
+
+  testWidgets('line breaks pasted into the field keep options apart', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await tester.enterText(find.byType(TextField), 'Pizza\nSushi');
+    await tester.pumpAndSettle();
+    expect(_items, ['Pizza', 'Sushi']);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      isEmpty,
+    );
+  });
+
+  testWidgets('saves two lists and switches between them', (tester) async {
+    await _pump(tester);
+    _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
+    _container.read(listPickerProvider.notifier).setWeight(1, 4);
+    await tester.pumpAndSettle();
+    await _saveAs(tester, 'What is for dinner?');
+    expect(find.text('What is for dinner?'), findsOneWidget);
+
+    // Saved already, so clearing asks nothing.
+    await _tap(tester, 'list-action-clear');
+    expect(_items, isEmpty);
+
+    _container.read(listPickerProvider.notifier).addItem('Alien, Heat');
+    await tester.pumpAndSettle();
+    await _saveAs(tester, 'Films');
+
+    await _tap(tester, 'list-action-open');
+    await tester.tap(find.text('What is for dinner?'));
+    await tester.pumpAndSettle();
+    expect(_items, ['Pizza', 'Sushi']);
+    expect(_container.read(listPickerProvider).weights, [1, 4]);
+  });
+
+  testWidgets('unsaved options are only dropped after confirmation', (
+    tester,
+  ) async {
+    await _pump(tester);
+    _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+
+    await _tap(tester, 'list-action-clear');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(_items, hasLength(2));
+
+    await _tap(tester, 'list-action-clear');
+    await _tap(tester, 'list-confirm');
+    expect(_items, isEmpty);
+  });
+
+  testWidgets('deleting a saved list asks first', (tester) async {
+    await _pump(tester);
+    _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+    await _saveAs(tester, 'Dinner');
+
+    await _tap(tester, 'list-action-open');
+    await tester.tap(find.byIcon(Icons.delete_outline));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'list-confirm');
+    expect(
+      find.text('No saved lists yet. Add some options, then tap Save.'),
+      findsOneWidget,
+    );
+  });
+}

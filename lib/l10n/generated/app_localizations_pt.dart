@@ -164,6 +164,87 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get listPaste => 'Colar';
+
+  @override
+  String get listCopy => 'Copiar';
+
+  @override
+  String get listSave => 'Salvar';
+
+  @override
+  String get listOpenSaved => 'Minhas listas';
+
+  @override
+  String get listClear => 'Limpar';
+
+  @override
+  String get listPasteEmpty => 'Não há texto para colar.';
+
+  @override
+  String get listCopied => 'Lista copiada.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opções adicionadas.',
+      one: '1 opção adicionada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opções',
+      one: '1 opção',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Salvar lista';
+
+  @override
+  String get listNameHint => 'Nome da lista ou pergunta';
+
+  @override
+  String get listNameExists =>
+      'Já existe uma lista com este nome. Salvar vai substituí-la.';
+
+  @override
+  String get listSaveFailed => 'Não foi possível salvar a lista.';
+
+  @override
+  String get listSavedEmpty =>
+      'Nenhuma lista salva ainda. Adicione opções e toque em Salvar.';
+
+  @override
+  String get listReplaceTitle => 'Descartar as opções atuais?';
+
+  @override
+  String get listReplaceMessage =>
+      'As opções na tela não foram salvas e serão perdidas.';
+
+  @override
+  String get listReplaceConfirm => 'Descartar';
+
+  @override
+  String get listDeleteTitle => 'Excluir lista salva?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '“$name” será removida deste dispositivo. Essa ação não pode ser desfeita.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Excluir';
+
+  @override
   String listDuplicateItemsDiscarded(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

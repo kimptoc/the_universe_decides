@@ -403,6 +403,126 @@ abstract class AppLocalizations {
   /// **'Weight {weight}'**
   String listWeightValue(int weight);
 
+  /// No description provided for @listPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get listPaste;
+
+  /// No description provided for @listCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get listCopy;
+
+  /// No description provided for @listSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get listSave;
+
+  /// No description provided for @listOpenSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'My lists'**
+  String get listOpenSaved;
+
+  /// No description provided for @listClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get listClear;
+
+  /// No description provided for @listPasteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text to paste.'**
+  String get listPasteEmpty;
+
+  /// No description provided for @listCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'List copied.'**
+  String get listCopied;
+
+  /// No description provided for @listItemsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 option added.} other{{count} options added.}}'**
+  String listItemsAdded(int count);
+
+  /// No description provided for @listItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 option} other{{count} options}}'**
+  String listItemCount(int count);
+
+  /// No description provided for @listSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save list'**
+  String get listSaveTitle;
+
+  /// No description provided for @listNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'List name or question'**
+  String get listNameHint;
+
+  /// No description provided for @listNameExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A list with this name exists. Saving replaces it.'**
+  String get listNameExists;
+
+  /// No description provided for @listSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be saved.'**
+  String get listSaveFailed;
+
+  /// No description provided for @listSavedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved lists yet. Add some options, then tap Save.'**
+  String get listSavedEmpty;
+
+  /// No description provided for @listReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard current options?'**
+  String get listReplaceTitle;
+
+  /// No description provided for @listReplaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The options on screen have not been saved and will be lost.'**
+  String get listReplaceMessage;
+
+  /// No description provided for @listReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get listReplaceConfirm;
+
+  /// No description provided for @listDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved list?'**
+  String get listDeleteTitle;
+
+  /// No description provided for @listDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be removed from this device. This can\'t be undone.'**
+  String listDeleteMessage(String name);
+
+  /// No description provided for @listDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get listDeleteConfirm;
+
   /// No description provided for @listDuplicateItemsDiscarded.
   ///
   /// In en, this message translates to:

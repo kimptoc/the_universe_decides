@@ -166,6 +166,87 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get listPaste => 'Yapıştır';
+
+  @override
+  String get listCopy => 'Kopyala';
+
+  @override
+  String get listSave => 'Kaydet';
+
+  @override
+  String get listOpenSaved => 'Listelerim';
+
+  @override
+  String get listClear => 'Temizle';
+
+  @override
+  String get listPasteEmpty => 'Yapıştırılacak metin yok.';
+
+  @override
+  String get listCopied => 'Liste kopyalandı.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seçenek eklendi.',
+      one: '1 seçenek eklendi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seçenek',
+      one: '1 seçenek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Listeyi kaydet';
+
+  @override
+  String get listNameHint => 'Liste adı veya soru';
+
+  @override
+  String get listNameExists =>
+      'Bu adda bir liste var. Kaydedince onun yerini alır.';
+
+  @override
+  String get listSaveFailed => 'Liste kaydedilemedi.';
+
+  @override
+  String get listSavedEmpty =>
+      'Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet\'e dokunun.';
+
+  @override
+  String get listReplaceTitle => 'Mevcut seçenekler silinsin mi?';
+
+  @override
+  String get listReplaceMessage =>
+      'Ekrandaki seçenekler kaydedilmedi ve kaybolacak.';
+
+  @override
+  String get listReplaceConfirm => 'Seçenekleri sil';
+
+  @override
+  String get listDeleteTitle => 'Kayıtlı liste silinsin mi?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '“$name” bu cihazdan kaldırılacak. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Sil';
+
+  @override
   String listDuplicateItemsDiscarded(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

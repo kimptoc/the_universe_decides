@@ -1,0 +1,237 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
+import 'package:theuniversedecides/services/saved_lists_service.dart';
+import 'package:theuniversedecides/theme/app_colors.dart';
+
+const _dangerColor = Color(0xFFFFC9C9);
+
+/// Asks for the name to save a list under. Returns null when cancelled.
+Future<String?> showSaveListDialog(
+  BuildContext context, {
+  required List<SavedList> savedLists,
+  String? currentName,
+}) => showDialog<String>(
+  context: context,
+  builder: (_) =>
+      _SaveListDialog(savedLists: savedLists, currentName: currentName),
+);
+
+/// Lets the user open or delete a saved list. Returns the list to open.
+Future<SavedList?> showSavedListsSheet(BuildContext context) =>
+    showModalBottomSheet<SavedList>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.panelBackground,
+      showDragHandle: true,
+      builder: (_) => const _SavedListsSheet(),
+    );
+
+/// Asks whether to lose the unsaved options on screen.
+Future<bool> confirmDiscardOptions(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+  return _confirm(
+    context,
+    title: l10n.listReplaceTitle,
+    message: l10n.listReplaceMessage,
+    action: l10n.listReplaceConfirm,
+  );
+}
+
+Future<bool> _confirm(
+  BuildContext context, {
+  required String title,
+  required String message,
+  required String action,
+}) async {
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: AppColors.panelBackground,
+      title: Text(title, style: const TextStyle(color: Colors.white)),
+      content: Text(message, style: const TextStyle(color: AppColors.textSoft)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(
+            AppLocalizations.of(dialogContext)!.historyClearDialogCancel,
+          ),
+        ),
+        TextButton(
+          key: const Key('list-confirm'),
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(action, style: const TextStyle(color: _dangerColor)),
+        ),
+      ],
+    ),
+  );
+  return confirmed ?? false;
+}
+
+class _SaveListDialog extends StatefulWidget {
+  const _SaveListDialog({required this.savedLists, this.currentName});
+
+  final List<SavedList> savedLists;
+  final String? currentName;
+
+  @override
+  State<_SaveListDialog> createState() => _SaveListDialogState();
+}
+
+class _SaveListDialogState extends State<_SaveListDialog> {
+  late final _controller = TextEditingController(text: widget.currentName);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final name = _controller.text.trim();
+    if (name.isNotEmpty) Navigator.of(context).pop(name);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final name = _controller.text.trim();
+    final replaces = widget.savedLists.any((list) => list.hasName(name));
+    return AlertDialog(
+      backgroundColor: AppColors.panelBackground,
+      title: Text(
+        l10n.listSaveTitle,
+        style: const TextStyle(color: Colors.white),
+      ),
+      content: TextField(
+        key: const Key('list-name-field'),
+        controller: _controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.sentences,
+        textInputAction: TextInputAction.done,
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (_) => _submit(),
+        style: const TextStyle(color: Colors.white),
+        decoration: InputDecoration(
+          hintText: l10n.listNameHint,
+          hintStyle: const TextStyle(color: AppColors.textDim),
+          helperText: replaces ? l10n.listNameExists : null,
+          helperStyle: const TextStyle(color: AppColors.gold1),
+          helperMaxLines: 3,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.historyClearDialogCancel),
+        ),
+        TextButton(
+          key: const Key('list-save-confirm'),
+          onPressed: name.isEmpty ? null : _submit,
+          child: Text(l10n.listSave),
+        ),
+      ],
+    );
+  }
+}
+
+class _SavedListsSheet extends ConsumerWidget {
+  const _SavedListsSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final lists = ref.watch(savedListsProvider).value ?? const <SavedList>[];
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.7,
+      ),
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
+              child: Text(
+                l10n.listOpenSaved,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            if (lists.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 8, 22, 28),
+                child: Text(
+                  l10n.listSavedEmpty,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: AppColors.textSoft),
+                ),
+              )
+            else
+              Flexible(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: lists.length,
+                  itemBuilder: (context, index) {
+                    final list = lists[index];
+                    return Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.only(
+                          left: 22,
+                          right: 10,
+                        ),
+                        title: Text(
+                          list.name,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        subtitle: Text(
+                          '${l10n.listItemCount(list.items.length)} · '
+                          '${list.items.join(', ')}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: AppColors.textDim),
+                        ),
+                        onTap: () => Navigator.of(context).pop(list),
+                        trailing: IconButton(
+                          tooltip: l10n.listDeleteConfirm,
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            color: AppColors.textSoft,
+                          ),
+                          onPressed: () => _delete(context, ref, l10n, list),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _delete(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    SavedList list,
+  ) async {
+    final notifier = ref.read(savedListsProvider.notifier);
+    final confirmed = await _confirm(
+      context,
+      title: l10n.listDeleteTitle,
+      message: l10n.listDeleteMessage(list.name),
+      action: l10n.listDeleteConfirm,
+    );
+    if (confirmed) await notifier.delete(list.name);
+  }
+}

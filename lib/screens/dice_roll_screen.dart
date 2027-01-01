@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -848,64 +849,96 @@ class _DiceStaticAnimationPreview extends StatelessWidget {
   final List<int> results;
   final List<int> sides;
 
+  static const _captionHeight = 84.0;
+  static const _minTile = 56.0;
+  static const _maxTile = 132.0;
+  static const _gap = 8.0;
+
+  /// The largest tile with which [count] of them fit an arena of [size].
+  static double _tileSize(Size size, int count) {
+    final width = size.width - 32;
+    final height = size.height - 16 - _captionHeight;
+    var best = _minTile;
+    for (var columns = 1; columns <= count; columns++) {
+      final rows = (count / columns).ceil();
+      best = math.max(
+        best,
+        math.min(
+          (width - _gap * (columns - 1)) / columns,
+          (height - _gap * (rows - 1)) / rows,
+        ),
+      );
+    }
+    return math.min(best, _maxTile).floorToDouble();
+  }
+
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
       key: const Key('dice-static-animation-preview'),
       color: const Color(0xCC100B1D),
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (var index = 0; index < results.length; index++)
-                Semantics(
-                  label: 'd${sides[index]}: ${results[index]}',
-                  excludeSemantics: true,
-                  child: Container(
-                    key: Key('dice-static-preview-value-$index'),
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF4B2F8C),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: AppColors.gold1.withValues(alpha: 0.8),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final tile = _tileSize(constraints.biggest, results.length);
+          return Padding(
+            // The result text covers the bottom of the arena.
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, _captionHeight),
+            child: Center(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (var index = 0; index < results.length; index++)
+                    Semantics(
+                      label: 'd${sides[index]}: ${results[index]}',
+                      excludeSemantics: true,
+                      child: Container(
+                        key: Key('dice-static-preview-value-$index'),
+                        width: tile,
+                        height: tile,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF4B2F8C),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: AppColors.gold1.withValues(alpha: 0.8),
+                          ),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: AppColors.ritualGlow,
+                              blurRadius: 14,
+                            ),
+                          ],
+                        ),
+                        alignment: Alignment.center,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'd${sides[index]}',
+                              style: TextStyle(
+                                color: AppColors.whiteMuted,
+                                fontSize: tile * 0.18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              results[index].toString(),
+                              style: TextStyle(
+                                color: AppColors.gold1,
+                                fontSize: tile * 0.34,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      boxShadow: const [
-                        BoxShadow(color: AppColors.ritualGlow, blurRadius: 14),
-                      ],
                     ),
-                    alignment: Alignment.center,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'd${sides[index]}',
-                          style: const TextStyle(
-                            color: AppColors.whiteMuted,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Text(
-                          results[index].toString(),
-                          style: const TextStyle(
-                            color: AppColors.gold1,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -165,6 +165,87 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get listPaste => 'पेस्ट करें';
+
+  @override
+  String get listCopy => 'कॉपी करें';
+
+  @override
+  String get listSave => 'सहेजें';
+
+  @override
+  String get listOpenSaved => 'मेरी सूचियाँ';
+
+  @override
+  String get listClear => 'खाली करें';
+
+  @override
+  String get listPasteEmpty => 'पेस्ट करने के लिए कोई टेक्स्ट नहीं है।';
+
+  @override
+  String get listCopied => 'सूची कॉपी हो गई।';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count विकल्प जोड़े गए।',
+      one: '1 विकल्प जोड़ा गया।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count विकल्प',
+      one: '1 विकल्प',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'सूची सहेजें';
+
+  @override
+  String get listNameHint => 'सूची का नाम या सवाल';
+
+  @override
+  String get listNameExists =>
+      'इस नाम की सूची पहले से है। सहेजने पर वह बदल जाएगी।';
+
+  @override
+  String get listSaveFailed => 'सूची सहेजी नहीं जा सकी।';
+
+  @override
+  String get listSavedEmpty =>
+      'अभी कोई सहेजी गई सूची नहीं है। विकल्प जोड़ें, फिर सहेजें पर टैप करें।';
+
+  @override
+  String get listReplaceTitle => 'मौजूदा विकल्प हटाएँ?';
+
+  @override
+  String get listReplaceMessage =>
+      'स्क्रीन पर दिख रहे विकल्प सहेजे नहीं गए हैं और मिट जाएँगे।';
+
+  @override
+  String get listReplaceConfirm => 'हटाएँ';
+
+  @override
+  String get listDeleteTitle => 'सहेजी गई सूची मिटाएँ?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '“$name” इस डिवाइस से हट जाएगी। इसे वापस नहीं लाया जा सकता।';
+  }
+
+  @override
+  String get listDeleteConfirm => 'मिटाएँ';
+
+  @override
   String listDuplicateItemsDiscarded(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -9,11 +9,14 @@ import 'package:theuniversedecides/layout/ritual_breakpoint.dart';
 import 'package:theuniversedecides/layout/ritual_screen_frame.dart';
 import 'package:theuniversedecides/screens/list_picker_wheel_view.dart';
 import 'package:theuniversedecides/services/results_history_service.dart';
+import 'package:theuniversedecides/services/saved_lists_service.dart';
 import 'package:theuniversedecides/services/sound_effects_service.dart';
 import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/theme/app_colors.dart';
 import 'package:theuniversedecides/widgets/ritual_button.dart';
 import 'package:theuniversedecides/widgets/ritual_header.dart';
+import 'package:theuniversedecides/utils/list_text_parser.dart';
+import 'package:theuniversedecides/widgets/saved_lists_dialogs.dart';
 import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
 
 /// Which reveal mode List Draw is currently showing. Both modes share the
@@ -50,13 +53,114 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     _controller.clear();
     _focusNode.requestFocus();
 
-    if (outcome.hasDuplicates) {
-      final l10n = AppLocalizations.of(context)!;
-      final message = outcome.isSingleCandidate
-          ? l10n.listDuplicateItem
-          : l10n.listDuplicateItemsDiscarded(outcome.duplicateCount);
+    _reportDuplicates(outcome);
+  }
+
+  void _showMessage(String message) =>
       SnackBarCustom.buildErrorMessage(message, context: context);
+
+  void _showConfirmation(String message) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(message)));
+
+  void _reportDuplicates(AddItemOutcome outcome) {
+    if (!outcome.hasDuplicates) return;
+    final l10n = AppLocalizations.of(context)!;
+    _showMessage(
+      outcome.isSingleCandidate
+          ? l10n.listDuplicateItem
+          : l10n.listDuplicateItemsDiscarded(outcome.duplicateCount),
+    );
+  }
+
+  Future<void> _pasteItems() async {
+    String? text;
+    try {
+      text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+    } catch (_) {
+      // A browser may refuse clipboard access; treat it as nothing to paste.
     }
+    if (!mounted || ref.read(listPickerProvider).isLoading) return;
+    final l10n = AppLocalizations.of(context)!;
+    final outcome = ref.read(listPickerProvider.notifier).addItem(text ?? '');
+    if (outcome.candidateCount == 0) {
+      _showMessage(l10n.listPasteEmpty);
+    } else if (outcome.hasDuplicates) {
+      _reportDuplicates(outcome);
+    } else {
+      _showConfirmation(l10n.listItemsAdded(outcome.addedCount));
+    }
+  }
+
+  Future<void> _copyItems() async {
+    final message = AppLocalizations.of(context)!.listCopied;
+    await Clipboard.setData(
+      ClipboardData(text: formatListText(ref.read(listPickerProvider).items)),
+    );
+    if (mounted) _showConfirmation(message);
+  }
+
+  /// The saved lists, or none when the device's storage cannot be read.
+  Future<List<SavedList>> _savedLists() async {
+    try {
+      return await ref.read(savedListsProvider.future);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<void> _saveList() async {
+    final savedLists = await _savedLists();
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    final current = ref.read(listPickerProvider);
+    final name = await showSaveListDialog(
+      context,
+      savedLists: savedLists,
+      currentName: current.name,
+    );
+    if (name == null || !mounted) return;
+    try {
+      await ref
+          .read(savedListsProvider.notifier)
+          .save(
+            SavedList(
+              name: name,
+              items: current.items,
+              weights: current.weights,
+            ),
+          );
+      if (mounted) ref.read(listPickerProvider.notifier).setName(name);
+    } catch (_) {
+      if (mounted) _showMessage(l10n.listSaveFailed);
+    }
+  }
+
+  /// Whether the options on screen may be replaced: they are empty, saved
+  /// already, or the user agreed to lose them.
+  Future<bool> _mayDiscardOptions() async {
+    final savedLists = await _savedLists();
+    if (!mounted) return false;
+    final state = ref.read(listPickerProvider);
+    if (state.items.isEmpty ||
+        savedLists.any((list) => list.hasContent(state.items, state.weights))) {
+      return true;
+    }
+    return confirmDiscardOptions(context);
+  }
+
+  Future<void> _openSavedList() async {
+    final list = await showSavedListsSheet(context);
+    if (list == null || !mounted) return;
+    if (!await _mayDiscardOptions() || !mounted) return;
+    ref
+        .read(listPickerProvider.notifier)
+        .openList(name: list.name, items: list.items, weights: list.weights);
+  }
+
+  Future<void> _clearList() async {
+    if (!await _mayDiscardOptions() || !mounted) return;
+    ref.read(listPickerProvider.notifier).clear();
   }
 
   @override
@@ -105,11 +209,20 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
         Row(
           children: [
             Expanded(
-              child: SizedBox(
-                height: 46,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 46),
                 child: TextField(
                   controller: _controller,
                   focusNode: _focusNode,
+                  // A single-line field would strip the line breaks of a
+                  // pasted list and fuse its options together. Here a line
+                  // break, pasted or from a hardware Enter key, adds them.
+                  minLines: 1,
+                  maxLines: 3,
+                  keyboardType: TextInputType.text,
+                  onChanged: (text) {
+                    if (text.contains('\n')) _addItem();
+                  },
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _addItem(),
                   style: const TextStyle(color: Colors.white, fontSize: 14),
@@ -135,7 +248,37 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
             _AddButton(onTap: state.isLoading ? null : _addItem),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
+        _ListActions(
+          onPaste: state.isLoading ? null : _pasteItems,
+          onCopy: state.items.isEmpty ? null : _copyItems,
+          onSave: state.items.isEmpty ? null : _saveList,
+          onOpenSaved: state.isLoading ? null : _openSavedList,
+          onClear: state.items.isEmpty || state.isLoading ? null : _clearList,
+        ),
+        if (state.name case final name?) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              const Icon(Icons.bookmark, size: 16, color: AppColors.gold1),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  name,
+                  key: const Key('list-current-name'),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: 12),
         _ModeToggle(
           mode: _mode,
           onChanged: (mode) => setState(() => _mode = mode),
@@ -321,6 +464,65 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
             onRemove: state.isLoading ? null : () => controller.removeItem(i),
           ),
         ],
+      ],
+    );
+  }
+}
+
+class _ListActions extends StatelessWidget {
+  const _ListActions({
+    required this.onPaste,
+    required this.onCopy,
+    required this.onSave,
+    required this.onOpenSaved,
+    required this.onClear,
+  });
+
+  final VoidCallback? onPaste;
+  final VoidCallback? onCopy;
+  final VoidCallback? onSave;
+  final VoidCallback? onOpenSaved;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Row(
+      children: [
+        for (final (key, icon, label, onTap) in [
+          ('paste', Icons.content_paste, l10n.listPaste, onPaste),
+          ('copy', Icons.copy, l10n.listCopy, onCopy),
+          ('save', Icons.bookmark_add_outlined, l10n.listSave, onSave),
+          ('open', Icons.bookmarks_outlined, l10n.listOpenSaved, onOpenSaved),
+          ('clear', Icons.clear_all, l10n.listClear, onClear),
+        ])
+          Expanded(
+            child: TextButton(
+              key: Key('list-action-$key'),
+              onPressed: onTap,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.gold1,
+                disabledForegroundColor: AppColors.textDim,
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+                minimumSize: const Size(0, 48),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 20),
+                  const SizedBox(height: 3),
+                  // A long label shrinks without moving its icon.
+                  SizedBox(
+                    height: MediaQuery.textScalerOf(context).scale(16),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(label, style: const TextStyle(fontSize: 12)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
       ],
     );
   }

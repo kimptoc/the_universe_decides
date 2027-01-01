@@ -18,7 +18,8 @@ Whenever possible, the app obtains results from [RANDOM.ORG](https://www.random.
 - Roll configurable polyhedral RPG dice
 - Draw from a complete 52-card deck
 - Draw tarot cards
-- Pick an item from a custom list
+- Pick an item from a custom list, typed or pasted in one go
+- Save several named lists on the device and switch between them
 - Spin a wheel using the items from a custom list
 - Review and clear recent results
 - Access selected actions from Android quick settings (Android only)

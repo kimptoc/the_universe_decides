@@ -1,0 +1,111 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:theuniversedecides/controllers/list_picker_controller.dart';
+import 'package:theuniversedecides/utils/list_item_dedup.dart';
+
+/// A named list of options the user kept for later.
+@immutable
+class SavedList {
+  const SavedList({
+    required this.name,
+    required this.items,
+    required this.weights,
+  });
+
+  final String name;
+  final List<String> items;
+
+  /// Draw weight of each item, parallel to [items].
+  final List<int> weights;
+
+  bool hasName(String other) =>
+      listItemComparisonKey(name) == listItemComparisonKey(other);
+
+  bool hasContent(List<String> otherItems, List<int> otherWeights) =>
+      listEquals(items, otherItems) && listEquals(weights, otherWeights);
+
+  Map<String, Object?> toJson() => {
+    'name': name,
+    'items': items,
+    'weights': weights,
+  };
+
+  static SavedList? tryFromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return null;
+    final name = json['name'];
+    final items = json['items'];
+    final weights = json['weights'];
+    if (name is! String ||
+        items is! List ||
+        items.any((item) => item is! String) ||
+        weights is! List ||
+        weights.length != items.length ||
+        weights.any((weight) => weight is! int)) {
+      return null;
+    }
+    return SavedList(
+      name: name,
+      items: items.cast<String>(),
+      weights: [
+        for (final weight in weights.cast<int>())
+          weight.clamp(listMinItemWeight, listMaxItemWeight),
+      ],
+    );
+  }
+}
+
+final savedListsProvider =
+    AsyncNotifierProvider<SavedListsNotifier, List<SavedList>>(
+      SavedListsNotifier.new,
+    );
+
+/// The user's saved lists, most recently saved first. They are stored in the
+/// app's own preferences; nothing is sent anywhere.
+class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
+  static const storageKey = 'saved_lists_v1';
+
+  @override
+  Future<List<SavedList>> build() async {
+    final preferences = await SharedPreferences.getInstance();
+    final raw = preferences.getString(storageKey);
+    if (raw == null) return const [];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return const [];
+      return [for (final entry in decoded) ?SavedList.tryFromJson(entry)];
+    } on FormatException {
+      return const [];
+    }
+  }
+
+  /// Saves [list], replacing any list with the same name.
+  ///
+  /// Throws when the device refuses the write, so the UI never claims a list
+  /// was kept when it was not.
+  Future<void> save(SavedList list) async {
+    final current = await future;
+    await _store([
+      list,
+      ...current.where((saved) => !saved.hasName(list.name)),
+    ]);
+  }
+
+  Future<void> delete(String name) async {
+    final current = await future;
+    await _store([...current.where((saved) => !saved.hasName(name))]);
+  }
+
+  Future<void> _store(List<SavedList> lists) async {
+    final preferences = await SharedPreferences.getInstance();
+    final stored = await preferences.setString(
+      storageKey,
+      jsonEncode([for (final list in lists) list.toJson()]),
+    );
+    if (!stored) throw StateError('Saved lists could not be written');
+    state = AsyncData(lists);
+  }
+}

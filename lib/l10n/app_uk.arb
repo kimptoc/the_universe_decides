@@ -56,6 +56,47 @@
   "listWeightIncrease": "Збільшити вагу",
   "listWeightDecrease": "Зменшити вагу",
   "listWeightValue": "Вага {weight}",
+  "listPaste": "Вставити",
+  "listCopy": "Копіювати",
+  "listSave": "Зберегти",
+  "listOpenSaved": "Мої списки",
+  "listClear": "Очистити",
+  "listPasteEmpty": "Немає тексту для вставлення.",
+  "listCopied": "Список скопійовано.",
+  "listItemsAdded": "{count, plural, one{Додано {count} варіант.} few{Додано {count} варіанти.} many{Додано {count} варіантів.} other{Додано {count} варіанта.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{{count} варіант} few{{count} варіанти} many{{count} варіантів} other{{count} варіанта}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Зберегти список",
+  "listNameHint": "Назва списку або запитання",
+  "listNameExists": "Список із такою назвою вже є. Збереження замінить його.",
+  "listSaveFailed": "Не вдалося зберегти список.",
+  "listSavedEmpty": "Збережених списків ще немає. Додайте варіанти й натисніть «Зберегти».",
+  "listReplaceTitle": "Відкинути поточні варіанти?",
+  "listReplaceMessage": "Варіанти на екрані не збережено, і їх буде втрачено.",
+  "listReplaceConfirm": "Відкинути",
+  "listDeleteTitle": "Видалити збережений список?",
+  "listDeleteMessage": "«{name}» буде видалено з цього пристрою. Цю дію не можна скасувати.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Видалити",
   "listDuplicateItemsDiscarded": "{count, plural, one{Пропущено 1 дубльований елемент.} few{Пропущено {count} дубльовані елементи.} many{Пропущено {count} дубльованих елементів.} other{Пропущено {count} дубльованого елемента.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

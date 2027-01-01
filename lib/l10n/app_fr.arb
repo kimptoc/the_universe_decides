@@ -56,6 +56,47 @@
   "listWeightIncrease": "Augmenter le poids",
   "listWeightDecrease": "Diminuer le poids",
   "listWeightValue": "Poids {weight}",
+  "listPaste": "Coller",
+  "listCopy": "Copier",
+  "listSave": "Enregistrer",
+  "listOpenSaved": "Mes listes",
+  "listClear": "Vider",
+  "listPasteEmpty": "Aucun texte à coller.",
+  "listCopied": "Liste copiée.",
+  "listItemsAdded": "{count, plural, one{1 option ajoutée.} other{{count} options ajoutées.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 option} other{{count} options}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Enregistrer la liste",
+  "listNameHint": "Nom de la liste ou question",
+  "listNameExists": "Une liste porte déjà ce nom. L'enregistrement la remplacera.",
+  "listSaveFailed": "Impossible d'enregistrer la liste.",
+  "listSavedEmpty": "Aucune liste enregistrée. Ajoutez des options, puis touchez Enregistrer.",
+  "listReplaceTitle": "Abandonner les options actuelles ?",
+  "listReplaceMessage": "Les options affichées n'ont pas été enregistrées et seront perdues.",
+  "listReplaceConfirm": "Abandonner",
+  "listDeleteTitle": "Supprimer la liste enregistrée ?",
+  "listDeleteMessage": "« {name} » sera supprimée de cet appareil. Cette action est irréversible.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Supprimer",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 élément en double a été ignoré.} other{{count} éléments en double ont été ignorés.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

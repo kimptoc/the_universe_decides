@@ -289,7 +289,7 @@ packages:
     source: hosted
     version: "3.3.1"
   flutter_scene:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: flutter_scene
       sha256: "12637c038aa46e10fcf4ff4b0d80f6b2f8ed98b25a74bbb6658bd646543b8609"
@@ -920,7 +920,7 @@ packages:
     source: hosted
     version: "4.6.0"
   vector_math:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: vector_math
       sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc

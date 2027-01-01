@@ -165,6 +165,87 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get listPaste => 'Pegar';
+
+  @override
+  String get listCopy => 'Copiar';
+
+  @override
+  String get listSave => 'Guardar';
+
+  @override
+  String get listOpenSaved => 'Mis listas';
+
+  @override
+  String get listClear => 'Vaciar';
+
+  @override
+  String get listPasteEmpty => 'No hay texto para pegar.';
+
+  @override
+  String get listCopied => 'Lista copiada.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opciones añadidas.',
+      one: '1 opción añadida.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opciones',
+      one: '1 opción',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Guardar lista';
+
+  @override
+  String get listNameHint => 'Nombre de la lista o pregunta';
+
+  @override
+  String get listNameExists =>
+      'Ya existe una lista con este nombre. Al guardar se reemplazará.';
+
+  @override
+  String get listSaveFailed => 'No se pudo guardar la lista.';
+
+  @override
+  String get listSavedEmpty =>
+      'Aún no hay listas guardadas. Añade opciones y toca Guardar.';
+
+  @override
+  String get listReplaceTitle => '¿Descartar las opciones actuales?';
+
+  @override
+  String get listReplaceMessage =>
+      'Las opciones en pantalla no se han guardado y se perderán.';
+
+  @override
+  String get listReplaceConfirm => 'Descartar';
+
+  @override
+  String get listDeleteTitle => '¿Eliminar la lista guardada?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '«$name» se eliminará de este dispositivo. Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Eliminar';
+
+  @override
   String listDuplicateItemsDiscarded(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
