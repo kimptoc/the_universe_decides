@@ -111,6 +111,15 @@ void main() {
     }
   });
 
+  test('the marks around a code block are ignored', () {
+    final lists = splitTitledLists(
+      '```text\n# Dinner?\nPizza\nSushi\n\n# Film?\nAlien\nHeat\n```',
+    );
+    expect(lists.map((list) => list.title), ['Dinner?', 'Film?']);
+    expect(parseListText(lists.last.options), ['Alien', 'Heat']);
+    expect(parseListText('```\nPizza\nSushi\n```'), ['Pizza', 'Sushi']);
+  });
+
   test('copied lists are read back unchanged', () {
     const lists = [
       (title: 'Dinner?', options: ['Pizza, large', 'Eat out?', 'Sushi']),

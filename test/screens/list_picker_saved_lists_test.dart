@@ -26,6 +26,19 @@ class _SlowSavedLists extends SavedListsNotifier {
   Future<void> save(SavedList list) => written.future;
 }
 
+/// Counts the saves of new lists and holds them until [written] completes.
+class _SlowNewLists extends SavedListsNotifier {
+  final written = Completer<void>();
+  var saves = 0;
+
+  @override
+  Future<void> saveAll(List<SavedList> added) async {
+    saves++;
+    await written.future;
+    await super.saveAll(added);
+  }
+}
+
 /// Refuses to store changes to a saved list.
 class _ReadOnlySavedLists extends SavedListsNotifier {
   @override
@@ -347,6 +360,28 @@ void main() {
     await _tap(tester, 'list-confirm');
     expect(find.text('Discard current options?'), findsNothing);
     expect(_items, ['Alien', 'Heat']);
+  });
+
+  testWidgets('adding pasted lists twice in a row saves them once', (
+    tester,
+  ) async {
+    final notifier = _SlowNewLists();
+    await _pump(tester, notifier: notifier);
+    await tester.enterText(find.byType(TextField), '# Films\nAlien\nHeat');
+    await tester.pumpAndSettle();
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(notifier.saves, 1);
+
+    notifier.written.complete();
+    await tester.pumpAndSettle();
+    expect(_items, ['Alien', 'Heat']);
+    expect(await _container.read(savedListsProvider.future), hasLength(1));
+
+    // Later lists are not blocked.
+    await tester.enterText(find.byType(TextField), '# Food\nPizza\nSushi');
+    await tester.pumpAndSettle();
+    expect(_items, ['Pizza', 'Sushi']);
   });
 
   testWidgets('cancelling keeps lists pasted into the field', (tester) async {

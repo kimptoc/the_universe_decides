@@ -39,6 +39,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   _ListPickerMode _mode = _ListPickerMode.classic;
+  bool _creatingLists = false;
 
   @override
   void dispose() {
@@ -118,6 +119,17 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   /// are left alone, even those with the same name. Returns whether the lists
   /// were saved.
   Future<bool> _createLists(List<TitledList> titled) async {
+    // A second tap while the first is being saved would save them twice.
+    if (_creatingLists) return false;
+    _creatingLists = true;
+    try {
+      return await _saveNewLists(titled);
+    } finally {
+      _creatingLists = false;
+    }
+  }
+
+  Future<bool> _saveNewLists(List<TitledList> titled) async {
     final savedLists = await _savedLists();
     if (!mounted) return false;
     final l10n = AppLocalizations.of(context)!;

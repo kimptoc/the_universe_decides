@@ -11,7 +11,7 @@ final _number = RegExp(r'^\d{1,3}[.)](?:\s+|$)');
 /// Bullets and checkboxes are dropped, and so is numbering when every one of
 /// several lines has it, as in a list copied from a notes app.
 List<String> parseListText(String text) {
-  var lines = _withoutBullets(text.split(_lineBreak));
+  var lines = _withoutBullets(_lines(text));
   if (lines.length > 1 && lines.every(_number.hasMatch)) {
     // A checkbox may follow the number, as in "1. [ ] Milk".
     lines = _withoutBullets(
@@ -35,7 +35,7 @@ typedef TitledList = ({String title, String options});
 /// text has no titles, so all of it is options. That includes lines that look
 /// like titles but have no options below them, as in a list of questions.
 List<TitledList> splitTitledLists(String text) {
-  final lines = _nonBlank(text.split(_lineBreak));
+  final lines = _lines(text);
   if (lines.isEmpty || _isMarked(lines.first)) return const [];
   return _split(lines, _heading.hasMatch, minOptions: 1) ??
       _split(
@@ -90,6 +90,13 @@ String formatTitledLists(
   for (final (:title, :options) in lists)
     if (options.isNotEmpty) '# $title\n${formatListText(options)}',
 ].join('\n\n');
+
+/// The non-blank lines of [text], without the "```" lines around a code block
+/// copied from an AI chat.
+List<String> _lines(String text) => [
+  for (final line in _nonBlank(text.split(_lineBreak)))
+    if (!line.startsWith('```')) line,
+];
 
 List<String> _withoutBullets(Iterable<String> values) =>
     _nonBlank(values.map((value) => value.trim().replaceFirst(_bullet, '')));
