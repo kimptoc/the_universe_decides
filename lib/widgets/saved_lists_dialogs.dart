@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:theuniversedecides/controllers/list_picker_controller.dart';
 import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
+import 'package:theuniversedecides/services/recent_lists_service.dart';
 import 'package:theuniversedecides/services/saved_lists_service.dart';
 import 'package:theuniversedecides/theme/app_colors.dart';
 import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
@@ -227,6 +229,8 @@ class _SavedListsSheet extends ConsumerWidget {
     SavedList list,
   ) async {
     final notifier = ref.read(savedListsProvider.notifier);
+    final recent = ref.read(recentListsProvider.notifier);
+    final picker = ref.read(listPickerProvider.notifier);
     final confirmed = await _confirm(
       context,
       title: l10n.listDeleteTitle,
@@ -236,6 +240,9 @@ class _SavedListsSheet extends ConsumerWidget {
     if (!confirmed) return;
     try {
       await notifier.delete(list.name);
+      // Options still on screen become an unsaved list.
+      picker.forgetName(list.name);
+      await recent.remove(list.name);
     } catch (_) {
       if (!context.mounted) return;
       // A snack bar would be hidden behind the sheet.

@@ -92,6 +92,17 @@ class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
     (lists) => [list, ...lists.where((saved) => !saved.hasName(list.name))],
   );
 
+  /// Stores new content for a list that is already saved, in its place. Does
+  /// nothing when the list was deleted meanwhile.
+  Future<void> replace(SavedList list) => _update(
+    (lists) => [
+      for (final saved in lists) saved.hasName(list.name) ? list : saved,
+    ],
+  );
+
+  /// Completes once every change made so far was stored or has failed.
+  Future<void> get settled => _lastUpdate;
+
   Future<void> delete(String name) =>
       _update((lists) => [...lists.where((saved) => !saved.hasName(name))]);
 

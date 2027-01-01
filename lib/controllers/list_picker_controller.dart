@@ -40,6 +40,7 @@ class ListPickerState {
   final int? selectedIndex;
 
   /// Name this list was saved or opened under, or null for an unsaved list.
+  /// Changes to a named list are saved automatically.
   final String? name;
 
   ListPickerState copyWith({
@@ -169,6 +170,15 @@ class ListPickerController extends Notifier<ListPickerState> {
   /// Names the current list after it was saved, or unnames it with null.
   void setName(String? name) => state = state.copyWith(name: name);
 
+  /// Unnames the current list if it is the one called [name].
+  void forgetName(String name) {
+    final current = state.name;
+    if (current != null &&
+        listItemComparisonKey(current) == listItemComparisonKey(name)) {
+      setName(null);
+    }
+  }
+
   /// Starts over with an empty, unnamed list.
   void clear() {
     if (state.isLoading) return;
@@ -193,8 +203,6 @@ class ListPickerController extends Notifier<ListPickerState> {
       items: updatedItems,
       weights: updatedWeights,
       selectedIndex: selectedIndex,
-      // An emptied list is a fresh start, not the saved one.
-      name: updatedItems.isEmpty ? null : state.name,
     );
   }
 

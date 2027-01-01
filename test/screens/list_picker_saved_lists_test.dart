@@ -24,6 +24,11 @@ class _SlowSavedLists extends SavedListsNotifier {
   Future<void> save(SavedList list) => written.future;
 }
 
+class _ReadOnlySavedLists extends SavedListsNotifier {
+  @override
+  Future<void> replace(SavedList list) async => throw StateError('read only');
+}
+
 Future<void> _pump(
   WidgetTester tester, {
   Map<String, Object> stored = const {},
@@ -129,7 +134,7 @@ void main() {
     await _saveAs(tester, 'Films');
 
     await _tap(tester, 'list-action-open');
-    await tester.tap(find.text('What is for dinner?'));
+    await tester.tap(find.widgetWithText(ListTile, 'What is for dinner?'));
     await tester.pumpAndSettle();
     expect(_items, ['Pizza', 'Sushi']);
     expect(_container.read(listPickerProvider).weights, [1, 4]);
@@ -182,6 +187,118 @@ void main() {
     notifier.written.complete();
     await tester.pumpAndSettle();
     expect(_container.read(listPickerProvider).name, isNull);
+  });
+
+  testWidgets('a tab switches lists with one tap and keeps changes', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      stored: {
+        SavedListsNotifier.storageKey:
+            '[{"name":"Dinner","items":["Pizza","Sushi"],"weights":[1,1]},'
+            '{"name":"Films","items":["Alien"],"weights":[1]}]',
+      },
+    );
+    await _tap(tester, 'list-tab-Dinner');
+    expect(_items, ['Pizza', 'Sushi']);
+
+    final picker = _container.read(listPickerProvider.notifier);
+    picker.addItem('Tacos');
+    picker.setWeight(0, 5);
+    // Nothing is asked, even right after a change.
+    await _tap(tester, 'list-tab-Films');
+    expect(_items, ['Alien']);
+    await _tap(tester, 'list-tab-Dinner');
+    expect(_items, ['Pizza', 'Sushi', 'Tacos']);
+    expect(_container.read(listPickerProvider).weights, [5, 1, 1]);
+
+    // The saved order is left alone.
+    final saved = await _container.read(savedListsProvider.future);
+    expect(saved.map((list) => list.name), ['Dinner', 'Films']);
+  });
+
+  testWidgets('a named list emptied by hand keeps its name', (tester) async {
+    await _pump(tester);
+    final picker = _container.read(listPickerProvider.notifier);
+    picker.addItem('Pizza');
+    await tester.pumpAndSettle();
+    await _saveAs(tester, 'Dinner');
+    picker.removeItem(0);
+    await tester.pumpAndSettle();
+    picker.addItem('Tacos');
+    await tester.pumpAndSettle();
+    final saved = await _container.read(savedListsProvider.future);
+    expect(saved.single.name, 'Dinner');
+    expect(saved.single.items, ['Tacos']);
+  });
+
+  testWidgets('switching from an unsaved list still asks', (tester) async {
+    await _pump(
+      tester,
+      stored: {
+        SavedListsNotifier.storageKey:
+            '[{"name":"Films","items":["Alien"],"weights":[1]}]',
+      },
+    );
+    _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+    await _tap(tester, 'list-tab-Films');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(_items, ['Pizza', 'Sushi']);
+  });
+
+  testWidgets('changes that cannot be saved are not dropped silently', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      notifier: _ReadOnlySavedLists(),
+      stored: {
+        SavedListsNotifier.storageKey:
+            '[{"name":"Dinner","items":["Pizza"],"weights":[1]},'
+            '{"name":"Films","items":["Alien"],"weights":[1]}]',
+      },
+    );
+    await _tap(tester, 'list-tab-Dinner');
+    _container.read(listPickerProvider.notifier).addItem('Tacos');
+    await tester.pumpAndSettle();
+    expect(find.text('The list could not be saved.'), findsOneWidget);
+
+    await _tap(tester, 'list-tab-Films');
+    expect(find.text('Discard current options?'), findsOneWidget);
+  });
+
+  testWidgets('deleting the open list removes its tab and its name', (
+    tester,
+  ) async {
+    await _pump(tester);
+    final picker = _container.read(listPickerProvider.notifier);
+    picker.addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+    await _saveAs(tester, 'Dinner');
+    await _tap(tester, 'list-action-open');
+    await tester.tap(find.byIcon(Icons.delete_outline));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'list-confirm');
+
+    expect(find.byKey(const Key('list-tab-Dinner')), findsNothing);
+    expect(_container.read(listPickerProvider).name, isNull);
+    picker.addItem('Tacos');
+    await tester.pumpAndSettle();
+    expect(await _container.read(savedListsProvider.future), isEmpty);
+  });
+
+  testWidgets('saving with unreadable storage fails before asking a name', (
+    tester,
+  ) async {
+    await _pump(tester, stored: {SavedListsNotifier.storageKey: 42});
+    _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+    await _tap(tester, 'list-action-save');
+    expect(find.text('The list could not be saved.'), findsOneWidget);
+    expect(find.byKey(const Key('list-name-field')), findsNothing);
   });
 
   testWidgets('deleting a saved list asks first', (tester) async {

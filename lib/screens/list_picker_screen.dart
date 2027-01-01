@@ -8,11 +8,13 @@ import 'package:theuniversedecides/controllers/list_picker_controller.dart';
 import 'package:theuniversedecides/layout/ritual_breakpoint.dart';
 import 'package:theuniversedecides/layout/ritual_screen_frame.dart';
 import 'package:theuniversedecides/screens/list_picker_wheel_view.dart';
+import 'package:theuniversedecides/services/recent_lists_service.dart';
 import 'package:theuniversedecides/services/results_history_service.dart';
 import 'package:theuniversedecides/services/saved_lists_service.dart';
 import 'package:theuniversedecides/services/sound_effects_service.dart';
 import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/theme/app_colors.dart';
+import 'package:theuniversedecides/widgets/recent_list_tabs.dart';
 import 'package:theuniversedecides/widgets/ritual_button.dart';
 import 'package:theuniversedecides/widgets/ritual_header.dart';
 import 'package:theuniversedecides/utils/list_text_parser.dart';
@@ -108,6 +110,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   Future<List<SavedList>?> _savedLists() async {
     if (ref.read(savedListsProvider).hasError) {
       ref.invalidate(savedListsProvider);
+      ref.invalidate(recentListsProvider);
     }
     try {
       return await ref.read(savedListsProvider.future);
@@ -117,9 +120,13 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   }
 
   Future<void> _saveList() async {
-    final savedLists = await _savedLists() ?? const [];
+    final savedLists = await _savedLists();
     if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
+    if (savedLists == null) {
+      _showMessage(l10n.listSaveFailed);
+      return;
+    }
     final current = ref.read(listPickerProvider);
     final name = await showSaveListDialog(
       context,
@@ -135,6 +142,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     try {
       await ref.read(savedListsProvider.notifier).save(saved);
       if (!mounted) return;
+      unawaited(ref.read(recentListsProvider.notifier).touch(name));
       // The options may have changed during the write; only name what was saved.
       final latest = ref.read(listPickerProvider);
       if (saved.hasContent(latest.items, latest.weights)) {
@@ -145,9 +153,28 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     }
   }
 
+  /// Keeps a named list in step with the options on screen.
+  Future<void> _storeChanges(ListPickerState state) async {
+    try {
+      await ref
+          .read(savedListsProvider.notifier)
+          .replace(
+            SavedList(
+              name: state.name!,
+              items: state.items,
+              weights: state.weights,
+            ),
+          );
+    } catch (_) {
+      if (mounted) _showMessage(AppLocalizations.of(context)!.listSaveFailed);
+    }
+  }
+
   /// Whether the options on screen may be replaced: they are empty, saved
   /// already, or the user agreed to lose them.
   Future<bool> _mayDiscardOptions() async {
+    await ref.read(savedListsProvider.notifier).settled;
+    if (!mounted) return false;
     final savedLists = await _savedLists() ?? const [];
     if (!mounted) return false;
     final state = ref.read(listPickerProvider);
@@ -168,10 +195,30 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     }
     final list = await showSavedListsSheet(context);
     if (list == null || !mounted) return;
+    await _switchTo(list.name);
+  }
+
+  /// Opens the saved list called [name], unless it is open already.
+  Future<void> _switchTo(String name) async {
+    bool isCurrent(SavedList list) {
+      final current = ref.read(listPickerProvider).name;
+      return current != null && list.hasName(current);
+    }
+
     if (!await _mayDiscardOptions() || !mounted) return;
-    ref
-        .read(listPickerProvider.notifier)
-        .openList(name: list.name, items: list.items, weights: list.weights);
+    // Looked up only now, so changes stored meanwhile are included.
+    final list = ref
+        .read(savedListsProvider)
+        .value
+        ?.where((list) => list.hasName(name))
+        .firstOrNull;
+    if (list == null || ref.read(listPickerProvider).isLoading) return;
+    if (!isCurrent(list)) {
+      ref
+          .read(listPickerProvider.notifier)
+          .openList(name: list.name, items: list.items, weights: list.weights);
+    }
+    unawaited(ref.read(recentListsProvider.notifier).touch(list.name));
   }
 
   Future<void> _clearList() async {
@@ -188,6 +235,12 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
 
     ref.listen<ListPickerState>(listPickerProvider, (previous, next) {
+      if (next.name != null &&
+          next.name == previous?.name &&
+          (!identical(next.items, previous?.items) ||
+              !identical(next.weights, previous?.weights))) {
+        unawaited(_storeChanges(next));
+      }
       // The wheel mode plays its own haptic/sound once its spin animation
       // visually settles (see ListPickerWheelView), since its result arrives
       // from the service well before the animation finishes.
@@ -272,28 +325,10 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
           onOpenSaved: state.isLoading ? null : _openSavedList,
           onClear: state.items.isEmpty || state.isLoading ? null : _clearList,
         ),
-        if (state.name case final name?) ...[
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Icon(Icons.bookmark, size: 16, color: AppColors.gold1),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  name,
-                  key: const Key('list-current-name'),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+        RecentListTabs(
+          currentName: state.name,
+          onSelected: state.isLoading ? null : _switchTo,
+        ),
         const SizedBox(height: 12),
         _ModeToggle(
           mode: _mode,
