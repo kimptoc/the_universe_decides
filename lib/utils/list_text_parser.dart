@@ -81,6 +81,16 @@ bool _isMarked(String line) =>
 /// One option per line, the format [parseListText] reads back.
 String formatListText(Iterable<String> options) => options.join('\n');
 
+/// The format [splitTitledLists] reads back: each title after "# ", one option
+/// per line, and a blank line between lists. Lists without options are left
+/// out, as the rest could not be read back with them.
+String formatTitledLists(
+  Iterable<({String title, List<String> options})> lists,
+) => [
+  for (final (:title, :options) in lists)
+    if (options.isNotEmpty) '# $title\n${formatListText(options)}',
+].join('\n\n');
+
 List<String> _withoutBullets(Iterable<String> values) =>
     _nonBlank(values.map((value) => value.trim().replaceFirst(_bullet, '')));
 

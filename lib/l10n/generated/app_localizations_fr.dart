@@ -242,6 +242,20 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get listCopyAll => 'Tout copier';
+
+  @override
+  String listAllCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listes copiées.',
+      one: '1 liste copiée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get listSaveFailed => 'Impossible d\'enregistrer la liste.';
 
   @override

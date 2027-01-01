@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:theuniversedecides/controllers/list_picker_controller.dart';
@@ -6,6 +7,7 @@ import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/services/recent_lists_service.dart';
 import 'package:theuniversedecides/services/saved_lists_service.dart';
 import 'package:theuniversedecides/theme/app_colors.dart';
+import 'package:theuniversedecides/utils/list_text_parser.dart';
 import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
 
 const _dangerColor = Color(0xFFFFC9C9);
@@ -165,6 +167,20 @@ class _SavedListsSheet extends ConsumerWidget {
                 ),
               ),
             ),
+            if (lists.any((list) => list.items.isNotEmpty))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: TextButton.icon(
+                  key: const Key('list-copy-all'),
+                  onPressed: () => _copyAll(context, l10n, lists),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.gold1,
+                    minimumSize: const Size(0, 48),
+                  ),
+                  icon: const Icon(Icons.copy, size: 20),
+                  label: Text(l10n.listCopyAll),
+                ),
+              ),
             if (lists.isEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 8, 22, 28),
@@ -220,6 +236,28 @@ class _SavedListsSheet extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Copies every list with options, ready to be pasted back or shared.
+  Future<void> _copyAll(
+    BuildContext context,
+    AppLocalizations l10n,
+    List<SavedList> lists,
+  ) async {
+    final filled = [...lists.where((list) => list.items.isNotEmpty)];
+    final text = formatTitledLists([
+      for (final list in filled) (title: list.name, options: list.items),
+    ]);
+    String message;
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+      message = l10n.listAllCopied(filled.length);
+    } catch (_) {
+      message = l10n.listActionFailed;
+    }
+    if (!context.mounted) return;
+    // A snack bar would be hidden behind the sheet.
+    SnackBarCustom.buildErrorMessage(message, context: context);
   }
 
   Future<void> _delete(

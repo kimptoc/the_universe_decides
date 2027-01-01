@@ -362,6 +362,26 @@ void main() {
     expect(field.controller!.text, text);
   });
 
+  testWidgets('copies one list with its title, or all of them', (tester) async {
+    await _pump(
+      tester,
+      stored: {
+        SavedListsNotifier.storageKey:
+            '[{"name":"Dinner?","items":["Pizza","Sushi"],"weights":[1,4]},'
+            '{"name":"Emptied","items":[],"weights":[]},'
+            '{"name":"Films","items":["Alien"],"weights":[1]}]',
+      },
+    );
+    await _tap(tester, 'list-tab-Dinner?');
+    await _tap(tester, 'list-action-copy');
+    expect(_clipboard, '# Dinner?\nPizza\nSushi');
+
+    await _tap(tester, 'list-action-open');
+    await _tap(tester, 'list-copy-all');
+    expect(_clipboard, '# Dinner?\nPizza\nSushi\n\n# Films\nAlien');
+    expect(find.text('2 lists copied.'), findsOneWidget);
+  });
+
   testWidgets('an empty list explains pasting, in both modes', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

@@ -110,6 +110,15 @@
       }
     }
   },
+  "listCopyAll": "Copy all",
+  "listAllCopied": "{count, plural, one{1 list copied.} other{{count} lists copied.}}",
+  "@listAllCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "listSaveFailed": "The list could not be saved.",
   "listActionFailed": "That didn't work. Please try again.",
   "listSavedEmpty": "No saved lists yet. Add some options, then tap Save.",

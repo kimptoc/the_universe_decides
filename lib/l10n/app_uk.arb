@@ -86,6 +86,8 @@
   "listNameHint": "Назва списку або запитання",
   "listNameExists": "Список із такою назвою вже є. Збереження замінить його.",
   "listListsSaved": "{count, plural, one{Збережено {count} список.} few{Збережено {count} списки.} many{Збережено {count} списків.} other{Збережено {count} списку.}}",
+  "listCopyAll": "Копіювати всі",
+  "listAllCopied": "{count, plural, one{Скопійовано {count} список.} few{Скопійовано {count} списки.} many{Скопійовано {count} списків.} other{Скопійовано {count} списку.}}",
   "listSaveFailed": "Не вдалося зберегти список.",
   "listActionFailed": "Не вдалося. Спробуйте ще раз.",
   "listSavedEmpty": "Збережених списків ще немає. Додайте варіанти й натисніть «Зберегти».",

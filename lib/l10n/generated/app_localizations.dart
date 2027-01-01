@@ -499,6 +499,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 list saved.} other{{count} lists saved.}}'**
   String listListsSaved(int count);
 
+  /// No description provided for @listCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get listCopyAll;
+
+  /// No description provided for @listAllCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 list copied.} other{{count} lists copied.}}'**
+  String listAllCopied(int count);
+
   /// No description provided for @listSaveFailed.
   ///
   /// In en, this message translates to:

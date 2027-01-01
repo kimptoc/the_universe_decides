@@ -86,6 +86,8 @@
   "listNameHint": "Listenname oder Frage",
   "listNameExists": "Eine Liste mit diesem Namen existiert bereits und wird beim Speichern ersetzt.",
   "listListsSaved": "{count, plural, one{1 Liste gespeichert.} other{{count} Listen gespeichert.}}",
+  "listCopyAll": "Alle kopieren",
+  "listAllCopied": "{count, plural, one{1 Liste kopiert.} other{{count} Listen kopiert.}}",
   "listSaveFailed": "Die Liste konnte nicht gespeichert werden.",
   "listActionFailed": "Das hat nicht geklappt. Bitte versuche es erneut.",
   "listSavedEmpty": "Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.",

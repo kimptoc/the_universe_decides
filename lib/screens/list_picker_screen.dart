@@ -190,7 +190,11 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
 
   Future<void> _copyItems() async {
     final l10n = AppLocalizations.of(context)!;
-    final text = formatListText(ref.read(listPickerProvider).items);
+    final state = ref.read(listPickerProvider);
+    final text = switch (state.name) {
+      final name? => formatTitledLists([(title: name, options: state.items)]),
+      null => formatListText(state.items),
+    };
     try {
       await Clipboard.setData(ClipboardData(text: text));
       if (mounted) _showConfirmation(l10n.listCopied);

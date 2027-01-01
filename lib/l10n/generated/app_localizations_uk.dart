@@ -247,6 +247,22 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get listCopyAll => 'Копіювати всі';
+
+  @override
+  String listAllCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Скопійовано $count списку.',
+      many: 'Скопійовано $count списків.',
+      few: 'Скопійовано $count списки.',
+      one: 'Скопійовано $count список.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get listSaveFailed => 'Не вдалося зберегти список.';
 
   @override

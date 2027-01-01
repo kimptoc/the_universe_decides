@@ -111,6 +111,28 @@ void main() {
     }
   });
 
+  test('copied lists are read back unchanged', () {
+    const lists = [
+      (title: 'Dinner?', options: ['Pizza, large', 'Eat out?', 'Sushi']),
+      (title: '#1 film', options: ['Alien', 'Heat']),
+    ];
+    final text = formatTitledLists([
+      lists.first,
+      (title: 'Emptied', options: const []),
+      lists.last,
+    ]);
+    expect(
+      text,
+      '# Dinner?\nPizza, large\nEat out?\nSushi\n\n# #1 film\nAlien\nHeat',
+    );
+    final read = splitTitledLists(text);
+    expect(read.map((list) => list.title), lists.map((list) => list.title));
+    expect(
+      read.map((list) => parseListText(list.options)),
+      lists.map((list) => list.options),
+    );
+  });
+
   test('copied text is read back unchanged', () {
     const options = ['Pizza, large', 'Nova York'];
     expect(parseListText(formatListText(options)), options);

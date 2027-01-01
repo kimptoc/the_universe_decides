@@ -19,7 +19,7 @@ Whenever possible, the app obtains results from [RANDOM.ORG](https://www.random.
 - Draw from a complete 52-card deck
 - Draw tarot cards
 - Pick an item from a custom list, typed or pasted in one go, with an
-  optional title, or several titled lists at once
+  optional title, or several titled lists at once, and copy them back out
 - Save several named lists on the device and switch between recent ones with one
   tap; changes to a named list are saved automatically
 - Spin a wheel using the items from a custom list

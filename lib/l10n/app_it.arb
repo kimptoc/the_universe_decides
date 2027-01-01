@@ -86,6 +86,8 @@
   "listNameHint": "Nome della lista o domanda",
   "listNameExists": "Esiste già una lista con questo nome. Salvando verrà sostituita.",
   "listListsSaved": "{count, plural, one{1 lista salvata.} other{{count} liste salvate.}}",
+  "listCopyAll": "Copia tutte",
+  "listAllCopied": "{count, plural, one{1 lista copiata.} other{{count} liste copiate.}}",
   "listSaveFailed": "Impossibile salvare la lista.",
   "listActionFailed": "Non ha funzionato. Riprova.",
   "listSavedEmpty": "Nessuna lista salvata. Aggiungi delle opzioni e tocca Salva.",
