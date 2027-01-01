@@ -178,6 +178,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listNew => 'Yeni';
 
   @override
+  String get listPasteHint => 'Ya da listeleri tek seferde yapıştırın:';
+
+  @override
+  String get listPasteExample => 'Akşam yemeği?\nPizza\nSuşi';
+
+  @override
+  String get listCopyPrompt => 'YZ istemini kopyala';
+
+  @override
+  String get listPromptCopied =>
+      'İstem kopyalandı. Bir yapay zekâ sohbetine yapıştırıp sorularınızı ekleyin.';
+
+  @override
   String get listPasteEmpty => 'Yapıştırılacak metin yok.';
 
   @override

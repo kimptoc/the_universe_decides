@@ -183,6 +183,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get listNew => 'Neu';
 
   @override
+  String get listPasteHint => 'Oder füge ganze Listen auf einmal ein:';
+
+  @override
+  String get listPasteExample => 'Abendessen?\nPizza\nSushi';
+
+  @override
+  String get listCopyPrompt => 'KI-Prompt kopieren';
+
+  @override
+  String get listPromptCopied =>
+      'Prompt kopiert. Füge ihn in einen KI-Chat ein und ergänze deine Fragen.';
+
+  @override
   String get listPasteEmpty => 'Kein Text zum Einfügen vorhanden.';
 
   @override

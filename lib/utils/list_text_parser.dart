@@ -22,7 +22,7 @@ List<String> parseListText(String text) {
 }
 
 final _lineBreak = RegExp(r'\r\n|\r|\n');
-final _heading = RegExp(r'^#+');
+final _heading = RegExp(r'^#+(?:\s+|$)');
 final _titleEnd = RegExp(r'[?:？：]$');
 
 /// A title and the text of the options below it.
@@ -30,7 +30,7 @@ typedef TitledList = ({String title, String options});
 
 /// Splits [text] into lists, each starting at a line that is its title.
 ///
-/// The first line decides what titles look like: they start with "#", end with
+/// The first line decides what titles look like: they start with "# ", end with
 /// "?" or ":", or are the only lines without a bullet or number. Empty when the
 /// text has no titles, so all of it is options. That includes lines that look
 /// like titles but have no options below them, as in a list of questions.
@@ -43,25 +43,22 @@ List<TitledList> splitTitledLists(String text) {
         (line) => _titleEnd.hasMatch(line) && !_isMarked(line),
         minOptions: 2,
       ) ??
-      _split(lines, (line) => !_isMarked(line), minOptions: 2, always: true) ??
+      _split(lines, (line) => !_isMarked(line), minOptions: 2) ??
       const [];
 }
 
-/// Null unless the lines matching [isTitle] divide [lines] into proper lists.
-/// Each of several lists needs [minOptions]. A single one may have just one
-/// option, unless the minimum applies [always].
+/// Null unless the lines matching [isTitle] divide [lines] into lists
+/// with at least [minOptions] each.
 List<TitledList>? _split(
   List<String> lines,
   bool Function(String line) isTitle, {
   required int minOptions,
-  bool always = false,
 }) {
   if (!isTitle(lines.first)) return null;
   final starts = [
     for (final (index, line) in lines.indexed)
       if (isTitle(line)) index,
   ];
-  final minimum = starts.length > 1 || always ? minOptions : 1;
   final lists = <TitledList>[];
   for (final (i, start) in starts.indexed) {
     final end = i + 1 < starts.length ? starts[i + 1] : lines.length;
@@ -70,7 +67,9 @@ List<TitledList>? _split(
         .replaceFirst(RegExp(r'[:：]$'), '')
         .trim();
     final options = lines.sublist(start + 1, end).join('\n');
-    if (title.isEmpty || parseListText(options).length < minimum) return null;
+    if (title.isEmpty || parseListText(options).length < minOptions) {
+      return null;
+    }
     lists.add((title: title, options: options));
   }
   return lists;

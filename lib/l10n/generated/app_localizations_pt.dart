@@ -176,6 +176,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get listNew => 'Nova';
 
   @override
+  String get listPasteHint => 'Ou cole listas inteiras de uma vez:';
+
+  @override
+  String get listPasteExample => 'Jantar?\nPizza\nSushi';
+
+  @override
+  String get listCopyPrompt => 'Copiar prompt de IA';
+
+  @override
+  String get listPromptCopied =>
+      'Prompt copiado. Cole em um chat de IA e adicione suas perguntas.';
+
+  @override
   String get listPasteEmpty => 'Não há texto para colar.';
 
   @override

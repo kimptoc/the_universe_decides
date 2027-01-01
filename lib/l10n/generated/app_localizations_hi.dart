@@ -177,6 +177,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listNew => 'नई';
 
   @override
+  String get listPasteHint => 'या पूरी सूचियाँ एक साथ पेस्ट करें:';
+
+  @override
+  String get listPasteExample => 'रात का खाना?\nपिज़्ज़ा\nसुशी';
+
+  @override
+  String get listCopyPrompt => 'AI प्रॉम्प्ट कॉपी करें';
+
+  @override
+  String get listPromptCopied =>
+      'प्रॉम्प्ट कॉपी हो गया। इसे किसी AI चैट में पेस्ट करें और अपने सवाल जोड़ें।';
+
+  @override
   String get listPasteEmpty => 'पेस्ट करने के लिए कोई टेक्स्ट नहीं है।';
 
   @override

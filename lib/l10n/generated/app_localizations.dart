@@ -427,6 +427,30 @@ abstract class AppLocalizations {
   /// **'New'**
   String get listNew;
 
+  /// No description provided for @listPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or paste whole lists at once:'**
+  String get listPasteHint;
+
+  /// No description provided for @listPasteExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner?\nPizza\nSushi'**
+  String get listPasteExample;
+
+  /// No description provided for @listCopyPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy AI prompt'**
+  String get listCopyPrompt;
+
+  /// No description provided for @listPromptCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt copied. Paste it into an AI chat and add your questions.'**
+  String get listPromptCopied;
+
   /// No description provided for @listPasteEmpty.
   ///
   /// In en, this message translates to:

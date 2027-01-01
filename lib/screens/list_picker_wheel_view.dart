@@ -49,6 +49,11 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
   /// the wheel itself never visually landed on.
   bool _hasSpunOnce = false;
 
+  /// The options the wheel last landed on. Once they change, the winner's slice
+  /// has moved away from the pointer and is no longer highlighted.
+  List<String>? _landedItems;
+  List<int>? _landedWeights;
+
   @override
   void initState() {
     super.initState();
@@ -104,7 +109,10 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
       return;
     }
 
-    final weights = ref.read(listPickerProvider).weights;
+    final landed = ref.read(listPickerProvider);
+    final weights = landed.weights;
+    _landedItems = landed.items;
+    _landedWeights = weights;
 
     if (reduceMotion) {
       setState(() {
@@ -256,6 +264,10 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
         !_spinning &&
         state.selectedIndex != null &&
         state.selectedIndex! < state.items.length;
+    final showsLanding =
+        hasWinner &&
+        identical(state.items, _landedItems) &&
+        identical(state.weights, _landedWeights);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -279,7 +291,7 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
             items: state.items,
             weights: state.weights,
             rotation: _rotation,
-            winnerIndex: hasWinner ? state.selectedIndex : null,
+            winnerIndex: showsLanding ? state.selectedIndex : null,
           ),
         ),
         const SizedBox(height: 20),

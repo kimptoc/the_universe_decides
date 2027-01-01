@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/utils/list_text_parser.dart';
 
 void main() {
@@ -60,6 +61,8 @@ void main() {
       'Pizza\nSushi\nTacos',
       'Who?\nWhat?\nWhere?',
       '#one\n#two',
+      '#1 Pizza\nSushi',
+      'Are you in?\nYes',
       '1. Who?\n2. Pizza',
       '- Pizza:\n- Sushi',
       'Dinner?',
@@ -98,6 +101,14 @@ void main() {
   test('a question among the options of a headed list stays an option', () {
     final list = splitTitledLists('# Tonight\nStay in?\nPub\nFilm').single;
     expect(parseListText(list.options), ['Stay in?', 'Pub', 'Film']);
+  });
+
+  test('the example shown in every language is a titled list', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final example = lookupAppLocalizations(locale).listPasteExample;
+      final list = splitTitledLists(example).single;
+      expect(parseListText(list.options), hasLength(2), reason: '$locale');
+    }
   });
 
   test('copied text is read back unchanged', () {

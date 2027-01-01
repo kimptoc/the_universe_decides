@@ -176,6 +176,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listNew => 'New';
 
   @override
+  String get listPasteHint => 'Or paste whole lists at once:';
+
+  @override
+  String get listPasteExample => 'Dinner?\nPizza\nSushi';
+
+  @override
+  String get listCopyPrompt => 'Copy AI prompt';
+
+  @override
+  String get listPromptCopied =>
+      'Prompt copied. Paste it into an AI chat and add your questions.';
+
+  @override
   String get listPasteEmpty => 'There is no text to paste.';
 
   @override

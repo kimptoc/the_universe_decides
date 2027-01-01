@@ -90,13 +90,22 @@ class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
   /// was kept when it was not.
   Future<void> save(SavedList list) => saveAll([list]);
 
-  /// Saves several lists in one write, so either all are kept or none.
-  Future<void> saveAll(List<SavedList> added) => _update(
-    (lists) => [
-      ...added,
-      ...lists.where((saved) => !added.any((list) => saved.hasName(list.name))),
-    ],
-  );
+  /// Saves several lists in one write, so either all are kept or none. Their
+  /// names must differ.
+  Future<void> saveAll(List<SavedList> added) {
+    assert(
+      added.map((list) => listItemComparisonKey(list.name)).toSet().length ==
+          added.length,
+    );
+    return _update(
+      (lists) => [
+        ...added,
+        ...lists.where(
+          (saved) => !added.any((list) => saved.hasName(list.name)),
+        ),
+      ],
+    );
+  }
 
   /// Stores new content for a list that is already saved, in its place. Does
   /// nothing when the list was deleted meanwhile.

@@ -17,6 +17,7 @@ import 'package:theuniversedecides/theme/app_colors.dart';
 import 'package:theuniversedecides/widgets/recent_list_tabs.dart';
 import 'package:theuniversedecides/widgets/ritual_button.dart';
 import 'package:theuniversedecides/widgets/ritual_header.dart';
+import 'package:theuniversedecides/utils/list_ai_prompt.dart';
 import 'package:theuniversedecides/utils/list_item_dedup.dart';
 import 'package:theuniversedecides/utils/list_text_parser.dart';
 import 'package:theuniversedecides/widgets/saved_lists_dialogs.dart';
@@ -52,14 +53,21 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     }
     final text = _controller.text;
     final titled = splitTitledLists(text);
-    _controller.clear();
     _focusNode.requestFocus();
 
     if (titled.isNotEmpty) {
-      unawaited(_createLists(titled));
+      unawaited(_addTitledLists(text, titled));
       return;
     }
+    _controller.clear();
     _reportDuplicates(ref.read(listPickerProvider.notifier).addItem(text));
+  }
+
+  /// Empties the field only once its lists are saved, so cancelling or a
+  /// failure does not lose the text.
+  Future<void> _addTitledLists(String text, List<TitledList> titled) async {
+    final created = await _createLists(titled);
+    if (created && mounted && _controller.text == text) _controller.clear();
   }
 
   void _showMessage(String message) =>
@@ -107,16 +115,17 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   }
 
   /// Saves pasted lists as new ones and opens the first. Lists saved earlier
-  /// are left alone, even those with the same name.
-  Future<void> _createLists(List<TitledList> titled) async {
+  /// are left alone, even those with the same name. Returns whether the lists
+  /// were saved.
+  Future<bool> _createLists(List<TitledList> titled) async {
     final savedLists = await _savedLists();
-    if (!mounted) return;
+    if (!mounted) return false;
     final l10n = AppLocalizations.of(context)!;
     if (savedLists == null) {
       _showMessage(l10n.listSaveFailed);
-      return;
+      return false;
     }
-    if (!await _mayDiscardOptions() || !mounted) return;
+    if (!await _mayDiscardOptions() || !mounted) return false;
 
     final created = <SavedList>[];
     var duplicates = 0;
@@ -146,17 +155,17 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       await ref.read(savedListsProvider.notifier).saveAll(created);
     } catch (_) {
       if (mounted) _showMessage(l10n.listSaveFailed);
-      return;
+      return false;
     }
-    if (!mounted) return;
+    if (!mounted) return true;
     // New tabs go to the front, so the last is added first to keep the order.
     final recent = ref.read(recentListsProvider.notifier);
     for (final list
         in created.take(RecentListsNotifier.maxTabs).toList().reversed) {
       unawaited(recent.touch(list.name));
     }
-    await _switchTo(created.first.name);
-    if (!mounted) return;
+    // Replacing the options on screen was agreed to above.
+    _open(created.first.name);
     if (duplicates > 0) {
       _showMessage(l10n.listDuplicateItemsDiscarded(duplicates));
     } else {
@@ -165,6 +174,17 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
             ? l10n.listListsSaved(created.length)
             : l10n.listItemsAdded(created.single.items.length),
       );
+    }
+    return true;
+  }
+
+  Future<void> _copyAiPrompt() async {
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      await Clipboard.setData(const ClipboardData(text: listAiPrompt));
+      if (mounted) _showConfirmation(l10n.listPromptCopied);
+    } catch (_) {
+      if (mounted) _showConfirmation(l10n.listActionFailed);
     }
   }
 
@@ -274,6 +294,11 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
 
   /// Opens the saved list called [name], unless it is on screen already.
   Future<void> _switchTo(String name) async {
+    if (!await _mayDiscardOptions() || !mounted) return;
+    _open(name);
+  }
+
+  void _open(String name) {
     bool isCurrent(SavedList list) {
       final state = ref.read(listPickerProvider);
       return state.name != null &&
@@ -281,7 +306,6 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
           list.hasContent(state.items, state.weights);
     }
 
-    if (!await _mayDiscardOptions() || !mounted) return;
     // Looked up only now, so changes stored meanwhile are included.
     final list = ref
         .read(savedListsProvider)
@@ -443,6 +467,14 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     // state (items added, nothing drawn yet) rendered nothing at all.
     final isExpandedBand = ritualBandOf(context).isExpanded;
 
+    final stage = _buildStage(
+      l10n,
+      state,
+      showsLoadingStage,
+      showsSelectedBanner,
+      isExpandedBand,
+    );
+
     return RitualScreenFrame(
       header: header,
       // Both modes already fold their own leading gap into `header` above,
@@ -452,7 +484,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       // show; classic's gap before its item list only exists when the banner
       // that precedes them is showing. Neither is the frame's default 24.
       stageSpacingAfter: _mode == _ListPickerMode.wheel
-          ? (state.items.isNotEmpty ? 22 : 0)
+          ? 22
           : (showsSelectedBanner ? 16 : 0),
       // Unlike dice's arena, every classic-mode stage widget here already
       // reports the same width the frame would center it in (the spinner's
@@ -462,13 +494,11 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       // screen, whose spinner sat at the identical x-offset. So the default
       // `stageAlignment` (center) already reproduces the original exactly
       // and needs no override.
-      stage: _buildStage(
-        l10n,
-        state,
-        showsLoadingStage,
-        showsSelectedBanner,
-        isExpandedBand,
-      ),
+      stage: isExpandedBand
+          // The pane does not scroll by itself, and large text or a short
+          // window can make its content taller than it.
+          ? SingleChildScrollView(child: stage)
+          : stage,
       body: _mode == _ListPickerMode.classic
           ? _buildClassicItems(state, controller, showsLoadingStage)
           : _buildWheelItems(state, controller),
@@ -511,7 +541,11 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
               child: Center(child: CircularProgressIndicator()),
             )
           : state.items.isEmpty
-          ? _EmptyState(key: const ValueKey('empty'), text: l10n.listEmptyState)
+          ? _EmptyState(
+              key: const ValueKey('empty'),
+              text: l10n.listEmptyState,
+              help: _pasteHelp(),
+            )
           : showsSelectedBanner
           ? _SelectedBanner(
               key: ValueKey('banner-$selectedIndex'),
@@ -523,6 +557,9 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
           : const SizedBox.shrink(key: ValueKey('none')),
     );
   }
+
+  Widget _pasteHelp() =>
+      _PasteHelp(onPaste: _pasteItems, onCopyPrompt: _copyAiPrompt);
 
   /// Classic mode's item rows, moved out of the switcher above them so the
   /// reveal banner can live in the stage pane on its own in `expanded`. The
@@ -576,6 +613,8 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     ListPickerState state,
     ListPickerController controller,
   ) {
+    // The wheel's own message already asks for options.
+    if (state.items.isEmpty) return _EmptyState(help: _pasteHelp());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -781,9 +820,10 @@ class _AddButton extends StatelessWidget {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState({super.key, required this.text});
+  const _EmptyState({super.key, this.text, this.help});
 
-  final String text;
+  final String? text;
+  final Widget? help;
 
   @override
   Widget build(BuildContext context) {
@@ -795,11 +835,76 @@ class _EmptyState extends StatelessWidget {
         color: const Color(0x0AFFFFFF),
         border: Border.all(color: const Color(0x14FFFFFF)),
       ),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 13.5, color: AppColors.textDim),
+      child: Column(
+        children: [
+          if (text case final text?)
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 13.5, color: AppColors.textDim),
+            ),
+          if (text != null && help != null) const SizedBox(height: 16),
+          ?help,
+        ],
       ),
+    );
+  }
+}
+
+/// Explains that whole lists can be pasted, which the Paste button alone does
+/// not show.
+class _PasteHelp extends StatelessWidget {
+  const _PasteHelp({required this.onPaste, required this.onCopyPrompt});
+
+  final VoidCallback onPaste;
+  final VoidCallback onCopyPrompt;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final style = OutlinedButton.styleFrom(
+      foregroundColor: AppColors.gold1,
+      side: const BorderSide(color: Color(0x40FFFFFF)),
+      minimumSize: const Size(0, 48),
+    );
+    return Column(
+      children: [
+        Text(
+          l10n.listPasteHint,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 13.5, color: AppColors.textSoft),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          l10n.listPasteExample,
+          style: const TextStyle(
+            fontSize: 13.5,
+            height: 1.5,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 14),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 10,
+          runSpacing: 8,
+          children: [
+            OutlinedButton(
+              key: const Key('list-help-paste'),
+              onPressed: onPaste,
+              style: style,
+              child: Text(l10n.listPaste),
+            ),
+            OutlinedButton(
+              key: const Key('list-help-prompt'),
+              onPressed: onCopyPrompt,
+              style: style,
+              child: Text(l10n.listCopyPrompt, textAlign: TextAlign.center),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

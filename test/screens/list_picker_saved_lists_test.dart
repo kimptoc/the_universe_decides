@@ -10,6 +10,7 @@ import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/screens/list_picker_screen.dart';
 import 'package:theuniversedecides/services/recent_lists_service.dart';
 import 'package:theuniversedecides/services/saved_lists_service.dart';
+import 'package:theuniversedecides/utils/list_ai_prompt.dart';
 import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
 
 late ProviderContainer _container;
@@ -340,6 +341,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(_items, ['Pizza', 'Sushi']);
     expect(await _container.read(savedListsProvider.future), isEmpty);
+
+    // Agreeing once is enough.
+    await _tap(tester, 'list-action-paste');
+    await _tap(tester, 'list-confirm');
+    expect(find.text('Discard current options?'), findsNothing);
+    expect(_items, ['Alien', 'Heat']);
+  });
+
+  testWidgets('cancelling keeps lists pasted into the field', (tester) async {
+    await _pump(tester);
+    _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+    const text = '# Films\nAlien\nHeat';
+    await tester.enterText(find.byType(TextField), text);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller!.text, text);
+  });
+
+  testWidgets('an empty list explains pasting, in both modes', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pump(tester);
+    await tester.ensureVisible(find.byKey(const Key('list-help-prompt')));
+    await _tap(tester, 'list-help-prompt');
+    expect(_clipboard, listAiPrompt);
+    // Let the confirmation leave the bottom of the screen.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Wheel'));
+    await tester.tap(find.text('Wheel'));
+    await tester.pumpAndSettle();
+    _clipboard = 'Dinner?\nPizza\nSushi';
+    await tester.ensureVisible(find.byKey(const Key('list-help-paste')));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'list-help-paste');
+    expect(_items, ['Pizza', 'Sushi']);
+    expect(find.byKey(const Key('list-help-paste')), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('New leaves the open list saved', (tester) async {

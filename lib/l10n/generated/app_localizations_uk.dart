@@ -179,6 +179,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get listNew => 'Новий';
 
   @override
+  String get listPasteHint => 'Або вставте цілі списки одразу:';
+
+  @override
+  String get listPasteExample => 'Вечеря?\nПіца\nСуші';
+
+  @override
+  String get listCopyPrompt => 'Копіювати запит для ШІ';
+
+  @override
+  String get listPromptCopied =>
+      'Запит скопійовано. Вставте його в чат зі ШІ й додайте свої запитання.';
+
+  @override
   String get listPasteEmpty => 'Немає тексту для вставлення.';
 
   @override

@@ -319,6 +319,12 @@ void main() {
     expect(result.bottom, lessThanOrEqualTo(message.bottom));
     expect(highlighted(), 1);
     expect(tester.takeException(), isNull);
+
+    // New slice sizes move the winner away from the pointer.
+    container.read(listPickerProvider.notifier).setWeight(0, 5);
+    await tester.pumpAndSettle();
+    expect(highlighted(), isNull);
+    expect(find.text(longName), findsOneWidget);
   });
 
   testWidgets('lands on the weighted slice of the winner', (tester) async {
