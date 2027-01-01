@@ -124,15 +124,17 @@ void main() {
     const lists = [
       (title: 'Dinner?', options: ['Pizza, large', 'Eat out?', 'Sushi']),
       (title: '#1 film', options: ['Alien', 'Heat']),
+      (title: 'To do:', options: ['Shop', 'Cook']),
     ];
     final text = formatTitledLists([
       lists.first,
       (title: 'Emptied', options: const []),
-      lists.last,
+      ...lists.skip(1),
     ]);
     expect(
       text,
-      '# Dinner?\nPizza, large\nEat out?\nSushi\n\n# #1 film\nAlien\nHeat',
+      '# Dinner?\nPizza, large\nEat out?\nSushi\n\n# #1 film\nAlien\nHeat'
+      '\n\n# To do:\nShop\nCook',
     );
     final read = splitTitledLists(text);
     expect(read.map((list) => list.title), lists.map((list) => list.title));

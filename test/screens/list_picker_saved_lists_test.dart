@@ -415,6 +415,8 @@ void main() {
     await _tap(tester, 'list-copy-all');
     expect(_clipboard, '# Dinner?\nPizza\nSushi\n\n# Films\nAlien');
     expect(find.text('2 lists copied.'), findsOneWidget);
+    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.cloud_off_rounded), findsNothing);
   });
 
   testWidgets('an empty list explains pasting, in both modes', (tester) async {

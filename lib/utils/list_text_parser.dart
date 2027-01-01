@@ -62,9 +62,12 @@ List<TitledList>? _split(
   final lists = <TitledList>[];
   for (final (i, start) in starts.indexed) {
     final end = i + 1 < starts.length ? starts[i + 1] : lines.length;
+    // A colon only marks a title that has no "#", so there it is kept.
     final title = lines[start]
-        .replaceFirst(_heading, '')
-        .replaceFirst(RegExp(r'[:：]$'), '')
+        .replaceFirst(
+          _heading.hasMatch(lines[start]) ? _heading : RegExp(r'[:：]$'),
+          '',
+        )
         .trim();
     final options = lines.sublist(start + 1, end).join('\n');
     if (title.isEmpty || parseListText(options).length < minOptions) {

@@ -10,7 +10,11 @@ class SnackBarCustom {
   static GlobalKey<_AcrylicSnackBarState>? _overlayKey;
   static String? _currentMessage;
 
-  static void buildErrorMessage(String message, {BuildContext? context}) {
+  static void buildErrorMessage(
+    String message, {
+    BuildContext? context,
+    IconData icon = Icons.cloud_off_rounded,
+  }) {
     final ctx = context;
     if (ctx == null) {
       return;
@@ -33,6 +37,7 @@ class SnackBarCustom {
       builder: (context) => _AcrylicSnackBar(
         key: _overlayKey,
         message: message,
+        icon: icon,
         onClosed: () {
           _overlayEntry?.remove();
           _overlayEntry = null;
@@ -58,10 +63,12 @@ class _AcrylicSnackBar extends StatefulWidget {
   const _AcrylicSnackBar({
     super.key,
     required this.message,
+    required this.icon,
     required this.onClosed,
   });
 
   final String message;
+  final IconData icon;
   final VoidCallback onClosed;
 
   @override
@@ -170,8 +177,8 @@ class _AcrylicSnackBarState extends State<_AcrylicSnackBar>
                               color: AppColors.acrylicAccent,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(
-                              Icons.cloud_off_rounded,
+                            child: Icon(
+                              widget.icon,
                               color: AppColors.whiteStrong,
                             ),
                           ),

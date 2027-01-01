@@ -249,15 +249,17 @@ class _SavedListsSheet extends ConsumerWidget {
       for (final list in filled) (title: list.name, options: list.items),
     ]);
     String message;
+    var icon = Icons.check_rounded;
     try {
       await Clipboard.setData(ClipboardData(text: text));
       message = l10n.listAllCopied(filled.length);
     } catch (_) {
       message = l10n.listActionFailed;
+      icon = Icons.error_outline_rounded;
     }
     if (!context.mounted) return;
     // A snack bar would be hidden behind the sheet.
-    SnackBarCustom.buildErrorMessage(message, context: context);
+    SnackBarCustom.buildErrorMessage(message, context: context, icon: icon);
   }
 
   Future<void> _delete(
