@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -346,6 +347,42 @@ void main() {
       );
       expect(expression.maxLines, 1);
       expect(expression.overflow, TextOverflow.ellipsis);
+      expect(expression.textSpan!.style!.fontSize, 16);
+    });
+
+    testWidgets('a few values are large, and more shrink to fit', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 640);
+      addTearDown(tester.view.reset);
+      Future<double> sizeFor(List<int> values) async {
+        final client = _PendingClient();
+        final container = _containerFor(client);
+        addTearDown(container.dispose);
+        await tester.pumpWidget(const SizedBox());
+        await _pumpDiceScreen(tester, container);
+        final controller = container.read(diceRollProvider.notifier)
+          ..setDiceCount(values.length);
+        final roll = controller.startRoll();
+        client.complete(values.join('\n'));
+        await roll;
+        await tester.pump();
+        controller.completeAnimation(
+          container.read(diceRollProvider).activeRequestId!,
+        );
+        await tester.pump();
+        expect(find.text(values.join(' + ')), findsOneWidget);
+        final text = find.byKey(const Key('dice-expression'));
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.descendant(of: text, matching: find.byType(RichText)),
+        );
+        expect(paragraph.didExceedMaxLines, isFalse);
+        return tester.widget<Text>(text).textSpan!.style!.fontSize!;
+      }
+
+      expect(await sizeFor([3, 5, 2]), 26);
+      expect(await sizeFor([3, 5, 2, 6, 1]), inExclusiveRange(16, 26));
     });
 
     testWidgets('the details dialog lists every die, the sum and the total', (

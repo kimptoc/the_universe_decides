@@ -651,23 +651,67 @@ class _ResultSummary extends StatelessWidget {
   final List<int> results;
   final String totalLabel;
 
+  static const _largestValue = 26.0;
+  static const _smallestValue = 16.0;
+
+  /// The values stand out in white; the plus signs between them recede.
+  TextSpan _expression(TextStyle base, double fontSize) => TextSpan(
+    style: base.copyWith(
+      fontSize: fontSize,
+      height: 1.3,
+      fontWeight: FontWeight.w800,
+      color: Colors.white,
+    ),
+    children: [
+      for (final (index, value) in results.indexed) ...[
+        if (index > 0)
+          const TextSpan(
+            text: ' + ',
+            style: TextStyle(
+              fontWeight: FontWeight.w500,
+              color: AppColors.textDim,
+            ),
+          ),
+        TextSpan(text: '$value'),
+      ],
+    ],
+  );
+
+  /// The largest size at which every value fits on one line, or the smallest
+  /// allowed when there are too many.
+  double _fittingSize(BuildContext context, double maxWidth) {
+    final painter = TextPainter(
+      text: _expression(DefaultTextStyle.of(context).style, _largestValue),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    // A little slack, as glyph widths do not shrink exactly in proportion.
+    final fitting = _largestValue * maxWidth / painter.width * 0.97;
+    painter.dispose();
+    return fitting.clamp(_smallestValue, _largestValue);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (results.length > 1)
-          Text(
-            results.join(' + '),
-            key: const Key('dice-expression'),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textSoft,
-            ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final expression = _expression(
+                DefaultTextStyle.of(context).style,
+                _fittingSize(context, constraints.maxWidth),
+              );
+              return Text.rich(
+                expression,
+                key: const Key('dice-expression'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+              );
+            },
           ),
         Text(
           totalLabel,
