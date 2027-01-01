@@ -51,7 +51,6 @@
   "listModeWheel": "Çark",
   "listWheelSpinButton": "Çarkı çevir",
   "listWheelHint": "En az iki seçenek ekle, sonra çevir.",
-  "listWheelSpinAgainHint": "Tekrar denemek için çevire dokun.",
   "listDuplicateItem": "Bu öğe listede zaten var.",
   "listWeightIncrease": "Ağırlığı artır",
   "listWeightDecrease": "Ağırlığı azalt",

@@ -149,9 +149,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listWheelHint => 'En az iki seçenek ekle, sonra çevir.';
 
   @override
-  String get listWheelSpinAgainHint => 'Tekrar denemek için çevire dokun.';
-
-  @override
   String get listDuplicateItem => 'Bu öğe listede zaten var.';
 
   @override

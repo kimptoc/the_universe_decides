@@ -51,7 +51,6 @@
   "listModeWheel": "Roue",
   "listWheelSpinButton": "Faire tourner la roue",
   "listWheelHint": "Ajoute au moins deux options, puis lance la roue.",
-  "listWheelSpinAgainHint": "Touche tourner pour réessayer.",
   "listDuplicateItem": "Cet élément existe déjà dans la liste.",
   "listWeightIncrease": "Augmenter le poids",
   "listWeightDecrease": "Diminuer le poids",

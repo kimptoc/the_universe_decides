@@ -149,9 +149,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get listWheelHint => 'Aggiungi almeno due opzioni, poi girala.';
 
   @override
-  String get listWheelSpinAgainHint => 'Tocca gira per riprovare.';
-
-  @override
   String get listDuplicateItem => 'Questo elemento è già presente nella lista.';
 
   @override

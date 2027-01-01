@@ -61,7 +61,6 @@
   "listModeWheel": "Wheel",
   "listWheelSpinButton": "Spin the wheel",
   "listWheelHint": "Add at least two options, then give it a spin.",
-  "listWheelSpinAgainHint": "Tap spin to try again.",
   "listDuplicateItem": "This item already exists in the list.",
   "listWeightIncrease": "Increase weight",
   "listWeightDecrease": "Decrease weight",

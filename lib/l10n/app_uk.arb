@@ -51,7 +51,6 @@
   "listModeWheel": "Колесо",
   "listWheelSpinButton": "Крутити колесо",
   "listWheelHint": "Додайте щонайменше два варіанти, а тоді крутіть.",
-  "listWheelSpinAgainHint": "Натисніть «крутити», щоб спробувати ще раз.",
   "listDuplicateItem": "Цей елемент вже є у списку.",
   "listWeightIncrease": "Збільшити вагу",
   "listWeightDecrease": "Зменшити вагу",

@@ -51,7 +51,6 @@
   "listModeWheel": "Glücksrad",
   "listWheelSpinButton": "Rad drehen",
   "listWheelHint": "Füge mindestens zwei Optionen hinzu und dreh los.",
-  "listWheelSpinAgainHint": "Tippe auf Drehen, um es erneut zu versuchen.",
   "listDuplicateItem": "Dieser Eintrag ist bereits in der Liste.",
   "listWeightIncrease": "Gewichtung erhöhen",
   "listWeightDecrease": "Gewichtung verringern",

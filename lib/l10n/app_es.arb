@@ -51,7 +51,6 @@
   "listModeWheel": "Ruleta",
   "listWheelSpinButton": "Girar la ruleta",
   "listWheelHint": "Agrega al menos dos opciones y gira.",
-  "listWheelSpinAgainHint": "Toca girar para intentarlo de nuevo.",
   "listDuplicateItem": "Este elemento ya existe en la lista.",
   "listWeightIncrease": "Aumentar peso",
   "listWeightDecrease": "Disminuir peso",

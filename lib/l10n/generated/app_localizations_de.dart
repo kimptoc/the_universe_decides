@@ -154,10 +154,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Füge mindestens zwei Optionen hinzu und dreh los.';
 
   @override
-  String get listWheelSpinAgainHint =>
-      'Tippe auf Drehen, um es erneut zu versuchen.';
-
-  @override
   String get listDuplicateItem => 'Dieser Eintrag ist bereits in der Liste.';
 
   @override

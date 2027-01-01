@@ -148,9 +148,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listWheelHint => 'कम से कम दो विकल्प जोड़ें, फिर घुमाएं।';
 
   @override
-  String get listWheelSpinAgainHint => 'फिर से आज़माने के लिए घुमाएं दबाएं।';
-
-  @override
   String get listDuplicateItem => 'यह आइटम पहले से सूची में मौजूद है।';
 
   @override

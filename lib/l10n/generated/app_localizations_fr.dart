@@ -151,9 +151,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoute au moins deux options, puis lance la roue.';
 
   @override
-  String get listWheelSpinAgainHint => 'Touche tourner pour réessayer.';
-
-  @override
   String get listDuplicateItem => 'Cet élément existe déjà dans la liste.';
 
   @override

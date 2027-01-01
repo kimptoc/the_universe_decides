@@ -51,7 +51,6 @@
   "listModeWheel": "Ruota",
   "listWheelSpinButton": "Gira la ruota",
   "listWheelHint": "Aggiungi almeno due opzioni, poi girala.",
-  "listWheelSpinAgainHint": "Tocca gira per riprovare.",
   "listDuplicateItem": "Questo elemento è già presente nella lista.",
   "listWeightIncrease": "Aumenta peso",
   "listWeightDecrease": "Diminuisci peso",

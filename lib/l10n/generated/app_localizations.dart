@@ -373,12 +373,6 @@ abstract class AppLocalizations {
   /// **'Add at least two options, then give it a spin.'**
   String get listWheelHint;
 
-  /// No description provided for @listWheelSpinAgainHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap spin to try again.'**
-  String get listWheelSpinAgainHint;
-
   /// No description provided for @listDuplicateItem.
   ///
   /// In en, this message translates to:
