@@ -178,7 +178,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listOpenSaved => 'Listelerim';
 
   @override
-  String get listClear => 'Temizle';
+  String get listNew => 'Yeni';
 
   @override
   String get listPasteEmpty => 'Yapıştırılacak metin yok.';

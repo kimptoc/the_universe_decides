@@ -427,11 +427,11 @@ abstract class AppLocalizations {
   /// **'My lists'**
   String get listOpenSaved;
 
-  /// No description provided for @listClear.
+  /// No description provided for @listNew.
   ///
   /// In en, this message translates to:
-  /// **'Clear'**
-  String get listClear;
+  /// **'New'**
+  String get listNew;
 
   /// No description provided for @listPasteEmpty.
   ///

@@ -40,6 +40,36 @@ void main() {
     expect(parseListText('[ ] Milk, [x] Eggs'), ['Milk', 'Eggs']);
   });
 
+  test('a first line that looks like a title is split off', () {
+    for (final (text, title) in [
+      ('What is for dinner?\nPizza\nSushi', 'What is for dinner?'),
+      ('Dinner:\nPizza\nSushi', 'Dinner'),
+      ('## Dinner\n\nPizza\nSushi', 'Dinner'),
+      ('Dinner\n1. Pizza\n2. Sushi', 'Dinner'),
+      ('Dinner\n- Pizza\n- Sushi', 'Dinner'),
+      ('Dinner?\nPizza, Sushi', 'Dinner?'),
+    ]) {
+      final split = splitListTitle(text);
+      expect(split.title, title, reason: text);
+      expect(parseListText(split.options), ['Pizza', 'Sushi'], reason: text);
+    }
+  });
+
+  test('a first line like any other stays an option', () {
+    for (final text in [
+      'Pizza\nSushi\nTacos',
+      'Who?\nWhat?\nWhere?',
+      '#one\n#two',
+      '1. Who?\n2. Pizza',
+      '- Pizza:\n- Sushi',
+      'Dinner?',
+      'Dinner?\n',
+      '#\nPizza',
+    ]) {
+      expect(splitListTitle(text), (title: null, options: text), reason: text);
+    }
+  });
+
   test('copied text is read back unchanged', () {
     const options = ['Pizza, large', 'Nova York'];
     expect(parseListText(formatListText(options)), options);

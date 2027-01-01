@@ -17,6 +17,7 @@ import 'package:theuniversedecides/theme/app_colors.dart';
 import 'package:theuniversedecides/widgets/recent_list_tabs.dart';
 import 'package:theuniversedecides/widgets/ritual_button.dart';
 import 'package:theuniversedecides/widgets/ritual_header.dart';
+import 'package:theuniversedecides/utils/list_item_dedup.dart';
 import 'package:theuniversedecides/utils/list_text_parser.dart';
 import 'package:theuniversedecides/widgets/saved_lists_dialogs.dart';
 import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
@@ -49,13 +50,17 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     if (ref.read(listPickerProvider).isLoading) {
       return;
     }
-    final outcome = ref
-        .read(listPickerProvider.notifier)
-        .addItem(_controller.text);
+    final pasted = splitListTitle(_controller.text);
     _controller.clear();
     _focusNode.requestFocus();
 
-    _reportDuplicates(outcome);
+    if (pasted.title case final title?) {
+      unawaited(_createList(title, pasted.options));
+      return;
+    }
+    _reportDuplicates(
+      ref.read(listPickerProvider.notifier).addItem(pasted.options),
+    );
   }
 
   void _showMessage(String message) =>
@@ -83,8 +88,16 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       // A browser may refuse clipboard access; treat it as nothing to paste.
     }
     if (!mounted || ref.read(listPickerProvider).isLoading) return;
+    final pasted = splitListTitle(text ?? '');
+    if (pasted.title case final title?) {
+      await _createList(title, pasted.options);
+      return;
+    }
+    _reportAdded(ref.read(listPickerProvider.notifier).addItem(pasted.options));
+  }
+
+  void _reportAdded(AddItemOutcome outcome) {
     final l10n = AppLocalizations.of(context)!;
-    final outcome = ref.read(listPickerProvider.notifier).addItem(text ?? '');
     if (outcome.candidateCount == 0) {
       _showMessage(l10n.listPasteEmpty);
     } else if (outcome.hasDuplicates) {
@@ -92,6 +105,50 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     } else {
       _showConfirmation(l10n.listItemsAdded(outcome.addedCount));
     }
+  }
+
+  /// Saves pasted [options] as a new list called [title] and opens it. Other
+  /// saved lists are left alone, even one with the same name.
+  Future<void> _createList(String title, String options) async {
+    final savedLists = await _savedLists();
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    if (savedLists == null) {
+      _showMessage(l10n.listSaveFailed);
+      return;
+    }
+    if (!await _mayDiscardOptions() || !mounted) return;
+
+    final candidates = parseListText(options);
+    final deduped = dedupeListItems(
+      candidates: candidates,
+      existingItems: const [],
+    );
+    var name = title;
+    for (var i = 2; savedLists.any((list) => list.hasName(name)); i++) {
+      name = '$title ($i)';
+    }
+    final list = SavedList(
+      name: name,
+      items: deduped.items,
+      weights: [for (final _ in deduped.items) listMinItemWeight],
+    );
+    try {
+      await ref.read(savedListsProvider.notifier).save(list);
+    } catch (_) {
+      if (mounted) _showMessage(l10n.listSaveFailed);
+      return;
+    }
+    if (!mounted) return;
+    await _switchTo(name);
+    if (!mounted) return;
+    _reportAdded(
+      AddItemOutcome(
+        addedCount: deduped.items.length,
+        duplicateCount: deduped.duplicateCount,
+        candidateCount: candidates.length,
+      ),
+    );
   }
 
   Future<void> _copyItems() async {
@@ -198,11 +255,13 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     await _switchTo(list.name);
   }
 
-  /// Opens the saved list called [name], unless it is open already.
+  /// Opens the saved list called [name], unless it is on screen already.
   Future<void> _switchTo(String name) async {
     bool isCurrent(SavedList list) {
-      final current = ref.read(listPickerProvider).name;
-      return current != null && list.hasName(current);
+      final state = ref.read(listPickerProvider);
+      return state.name != null &&
+          list.hasName(state.name!) &&
+          list.hasContent(state.items, state.weights);
     }
 
     if (!await _mayDiscardOptions() || !mounted) return;
@@ -221,7 +280,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     unawaited(ref.read(recentListsProvider.notifier).touch(list.name));
   }
 
-  Future<void> _clearList() async {
+  Future<void> _newList() async {
     if (!await _mayDiscardOptions() || !mounted) return;
     ref.read(listPickerProvider.notifier).clear();
   }
@@ -323,7 +382,9 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
           onCopy: state.items.isEmpty ? null : _copyItems,
           onSave: state.items.isEmpty ? null : _saveList,
           onOpenSaved: state.isLoading ? null : _openSavedList,
-          onClear: state.items.isEmpty || state.isLoading ? null : _clearList,
+          onNew: (state.items.isEmpty && state.name == null) || state.isLoading
+              ? null
+              : _newList,
         ),
         RecentListTabs(
           currentName: state.name,
@@ -526,14 +587,14 @@ class _ListActions extends StatelessWidget {
     required this.onCopy,
     required this.onSave,
     required this.onOpenSaved,
-    required this.onClear,
+    required this.onNew,
   });
 
   final VoidCallback? onPaste;
   final VoidCallback? onCopy;
   final VoidCallback? onSave;
   final VoidCallback? onOpenSaved;
-  final VoidCallback? onClear;
+  final VoidCallback? onNew;
 
   @override
   Widget build(BuildContext context) {
@@ -545,7 +606,7 @@ class _ListActions extends StatelessWidget {
           ('copy', Icons.copy, l10n.listCopy, onCopy),
           ('save', Icons.bookmark_add_outlined, l10n.listSave, onSave),
           ('open', Icons.bookmarks_outlined, l10n.listOpenSaved, onOpenSaved),
-          ('clear', Icons.clear_all, l10n.listClear, onClear),
+          ('new', Icons.add, l10n.listNew, onNew),
         ])
           Expanded(
             child: TextButton(

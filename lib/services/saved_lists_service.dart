@@ -94,11 +94,13 @@ class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
 
   /// Stores new content for a list that is already saved, in its place. Does
   /// nothing when the list was deleted meanwhile.
-  Future<void> replace(SavedList list) => _update(
-    (lists) => [
-      for (final saved in lists) saved.hasName(list.name) ? list : saved,
-    ],
-  );
+  Future<void> replace(SavedList list) => _update((lists) {
+    final index = lists.indexWhere((saved) => saved.hasName(list.name));
+    if (index < 0 || lists[index].hasContent(list.items, list.weights)) {
+      return lists;
+    }
+    return [...lists]..[index] = list;
+  });
 
   /// Completes once every change made so far was stored or has failed.
   Future<void> get settled => _lastUpdate;
@@ -109,9 +111,14 @@ class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
   Future<void> _lastUpdate = Future.value();
 
   /// Runs changes one after another, so none starts from a list that an
-  /// unfinished one is about to replace.
+  /// unfinished one is about to replace. A [change] that returns the lists it
+  /// was given writes nothing.
   Future<void> _update(List<SavedList> Function(List<SavedList>) change) {
-    final update = _lastUpdate.then((_) async => _store(change(await future)));
+    final update = _lastUpdate.then((_) async {
+      final lists = await future;
+      final changed = change(lists);
+      if (!identical(changed, lists)) await _store(changed);
+    });
     _lastUpdate = update.catchError((Object _) {});
     return update;
   }

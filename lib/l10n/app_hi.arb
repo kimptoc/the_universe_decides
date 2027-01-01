@@ -60,7 +60,7 @@
   "listCopy": "कॉपी करें",
   "listSave": "सहेजें",
   "listOpenSaved": "मेरी सूचियाँ",
-  "listClear": "खाली करें",
+  "listNew": "नई",
   "listPasteEmpty": "पेस्ट करने के लिए कोई टेक्स्ट नहीं है।",
   "listCopied": "सूची कॉपी हो गई।",
   "listItemsAdded": "{count, plural, one{1 विकल्प जोड़ा गया।} other{{count} विकल्प जोड़े गए।}}",

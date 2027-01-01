@@ -180,7 +180,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get listOpenSaved => 'Мої списки';
 
   @override
-  String get listClear => 'Очистити';
+  String get listNew => 'Новий';
 
   @override
   String get listPasteEmpty => 'Немає тексту для вставлення.';

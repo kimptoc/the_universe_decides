@@ -177,7 +177,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listOpenSaved => 'मेरी सूचियाँ';
 
   @override
-  String get listClear => 'खाली करें';
+  String get listNew => 'नई';
 
   @override
   String get listPasteEmpty => 'पेस्ट करने के लिए कोई टेक्स्ट नहीं है।';

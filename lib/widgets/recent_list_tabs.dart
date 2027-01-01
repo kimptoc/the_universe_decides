@@ -107,39 +107,45 @@ class _ListTab extends StatelessWidget {
     final radius = BorderRadius.circular(14);
     return Semantics(
       button: true,
+      enabled: onTap != null,
       selected: selected,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          key: Key('list-tab-$name'),
-          borderRadius: radius,
-          onTap: onTap,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48, maxWidth: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              color: selected ? null : const Color(0x0AFFFFFF),
-              gradient: selected
-                  ? const LinearGradient(
-                      colors: [AppColors.gold1, AppColors.gold2],
-                    )
-                  : null,
-              border: Border.all(
-                color: selected ? Colors.transparent : const Color(0x24FFFFFF),
+      child: Opacity(
+        opacity: onTap == null ? 0.55 : 1,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            key: Key('list-tab-$name'),
+            borderRadius: radius,
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48, maxWidth: 200),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                color: selected ? null : const Color(0x0AFFFFFF),
+                gradient: selected
+                    ? const LinearGradient(
+                        colors: [AppColors.gold1, AppColors.gold2],
+                      )
+                    : null,
+                border: Border.all(
+                  color: selected
+                      ? Colors.transparent
+                      : const Color(0x24FFFFFF),
+                ),
               ),
-            ),
-            child: Center(
-              widthFactor: 1,
-              heightFactor: 1,
-              child: Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: selected ? AppColors.goldText : AppColors.textSoft,
+              child: Center(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? AppColors.goldText : AppColors.textSoft,
+                  ),
                 ),
               ),
             ),

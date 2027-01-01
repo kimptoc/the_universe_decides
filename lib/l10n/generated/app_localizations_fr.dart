@@ -180,7 +180,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get listOpenSaved => 'Mes listes';
 
   @override
-  String get listClear => 'Vider';
+  String get listNew => 'Nouvelle';
 
   @override
   String get listPasteEmpty => 'Aucun texte à coller.';

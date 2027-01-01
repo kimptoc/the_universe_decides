@@ -60,7 +60,7 @@
   "listCopy": "Kopyala",
   "listSave": "Kaydet",
   "listOpenSaved": "Listelerim",
-  "listClear": "Temizle",
+  "listNew": "Yeni",
   "listPasteEmpty": "Yapıştırılacak metin yok.",
   "listCopied": "Liste kopyalandı.",
   "listItemsAdded": "{count, plural, one{1 seçenek eklendi.} other{{count} seçenek eklendi.}}",

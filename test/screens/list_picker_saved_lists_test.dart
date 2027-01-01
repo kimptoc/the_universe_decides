@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:theuniversedecides/controllers/list_picker_controller.dart';
 import 'package:theuniversedecides/l10n/generated/app_localizations.dart';
 import 'package:theuniversedecides/screens/list_picker_screen.dart';
+import 'package:theuniversedecides/services/recent_lists_service.dart';
 import 'package:theuniversedecides/services/saved_lists_service.dart';
 import 'package:theuniversedecides/widgets/snack_bar_custom.dart';
 
@@ -24,9 +25,15 @@ class _SlowSavedLists extends SavedListsNotifier {
   Future<void> save(SavedList list) => written.future;
 }
 
+/// Refuses to store changes to a saved list.
 class _ReadOnlySavedLists extends SavedListsNotifier {
   @override
-  Future<void> replace(SavedList list) async => throw StateError('read only');
+  Future<void> replace(SavedList list) async {
+    final lists = await future;
+    if (!lists.any((saved) => saved.hasContent(list.items, list.weights))) {
+      throw StateError('read only');
+    }
+  }
 }
 
 Future<void> _pump(
@@ -126,7 +133,7 @@ void main() {
     expect(find.text('What is for dinner?'), findsOneWidget);
 
     // Saved already, so clearing asks nothing.
-    await _tap(tester, 'list-action-clear');
+    await _tap(tester, 'list-action-new');
     expect(_items, isEmpty);
 
     _container.read(listPickerProvider.notifier).addItem('Alien, Heat');
@@ -147,12 +154,12 @@ void main() {
     _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
     await tester.pumpAndSettle();
 
-    await _tap(tester, 'list-action-clear');
+    await _tap(tester, 'list-action-new');
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(_items, hasLength(2));
 
-    await _tap(tester, 'list-action-clear');
+    await _tap(tester, 'list-action-new');
     await _tap(tester, 'list-confirm');
     expect(_items, isEmpty);
   });
@@ -209,6 +216,7 @@ void main() {
     // Nothing is asked, even right after a change.
     await _tap(tester, 'list-tab-Films');
     expect(_items, ['Alien']);
+    picker.addItem('Heat');
     await _tap(tester, 'list-tab-Dinner');
     expect(_items, ['Pizza', 'Sushi', 'Tacos']);
     expect(_container.read(listPickerProvider).weights, [5, 1, 1]);
@@ -268,6 +276,69 @@ void main() {
 
     await _tap(tester, 'list-tab-Films');
     expect(find.text('Discard current options?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    // Tapping the list's own tab goes back to what was saved.
+    await _tap(tester, 'list-tab-Dinner');
+    await _tap(tester, 'list-confirm');
+    expect(_items, ['Pizza']);
+  });
+
+  testWidgets('a pasted title starts a new saved list', (tester) async {
+    await _pump(
+      tester,
+      stored: {
+        SavedListsNotifier.storageKey:
+            '[{"name":"Dinner?","items":["Alien"],"weights":[1]}]',
+      },
+    );
+    await _tap(tester, 'list-tab-Dinner?');
+    _clipboard = 'Dinner?\nPizza, large\nSushi\nsushi';
+    await _tap(tester, 'list-action-paste');
+
+    expect(_items, ['Pizza, large', 'Sushi']);
+    expect(_container.read(listPickerProvider).name, 'Dinner? (2)');
+    expect(find.byKey(const Key('list-tab-Dinner? (2)')), findsOneWidget);
+    final saved = await _container.read(savedListsProvider.future);
+    expect(saved.map((list) => list.name), ['Dinner? (2)', 'Dinner?']);
+    expect(saved.last.items, ['Alien']);
+  });
+
+  testWidgets('a title pasted into the field works too', (tester) async {
+    await _pump(tester);
+    await tester.enterText(find.byType(TextField), '# Films\nAlien\nHeat');
+    await tester.pumpAndSettle();
+    expect(_items, ['Alien', 'Heat']);
+    expect(_container.read(listPickerProvider).name, 'Films');
+  });
+
+  testWidgets('a pasted title asks before replacing unsaved options', (
+    tester,
+  ) async {
+    await _pump(tester);
+    _container.read(listPickerProvider.notifier).addItem('Pizza, Sushi');
+    await tester.pumpAndSettle();
+    _clipboard = 'Films:\nAlien\nHeat';
+    await _tap(tester, 'list-action-paste');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(_items, ['Pizza', 'Sushi']);
+    expect(await _container.read(savedListsProvider.future), isEmpty);
+  });
+
+  testWidgets('New leaves the open list saved', (tester) async {
+    await _pump(tester);
+    final picker = _container.read(listPickerProvider.notifier);
+    picker.addItem('Pizza');
+    await tester.pumpAndSettle();
+    await _saveAs(tester, 'Dinner');
+    picker.removeItem(0);
+    await tester.pumpAndSettle();
+    // Even an emptied list can be left for a new one.
+    await _tap(tester, 'list-action-new');
+    expect(_container.read(listPickerProvider).name, isNull);
+    expect(find.byKey(const Key('list-tab-Dinner')), findsOneWidget);
   });
 
   testWidgets('deleting the open list removes its tab and its name', (
@@ -284,6 +355,7 @@ void main() {
     await _tap(tester, 'list-confirm');
 
     expect(find.byKey(const Key('list-tab-Dinner')), findsNothing);
+    expect(await _container.read(recentListsProvider.future), isEmpty);
     expect(_container.read(listPickerProvider).name, isNull);
     picker.addItem('Tacos');
     await tester.pumpAndSettle();

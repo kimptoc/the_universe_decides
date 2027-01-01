@@ -26,12 +26,13 @@ void main() {
     expect(await _names(container), ['F', 'E', 'D', 'C', 'B', 'A']);
 
     await notifier.touch('a');
-    expect(await _names(container), ['F', 'E', 'D', 'C', 'B', 'a']);
+    await notifier.touch('c');
+    expect(await _names(container), ['F', 'E', 'D', 'c', 'B', 'a']);
 
     await notifier.touch('G');
-    expect(await _names(container), ['G', 'F', 'E', 'D', 'C', 'a']);
+    expect(await _names(container), ['G', 'F', 'E', 'D', 'c', 'a']);
     // The order survives a restart.
-    expect(await _names(_container()), ['G', 'F', 'E', 'D', 'C', 'a']);
+    expect(await _names(_container()), ['G', 'F', 'E', 'D', 'c', 'a']);
   });
 
   test('a removed list loses its tab', () async {

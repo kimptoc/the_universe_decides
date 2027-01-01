@@ -77,7 +77,7 @@
   "listCopy": "Copy",
   "listSave": "Save",
   "listOpenSaved": "My lists",
-  "listClear": "Clear",
+  "listNew": "New",
   "listPasteEmpty": "There is no text to paste.",
   "listCopied": "List copied.",
   "listItemsAdded": "{count, plural, one{1 option added.} other{{count} options added.}}",

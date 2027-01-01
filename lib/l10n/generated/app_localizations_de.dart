@@ -184,7 +184,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get listOpenSaved => 'Meine Listen';
 
   @override
-  String get listClear => 'Leeren';
+  String get listNew => 'Neu';
 
   @override
   String get listPasteEmpty => 'Kein Text zum Einfügen vorhanden.';

@@ -60,7 +60,7 @@
   "listCopy": "Copiar",
   "listSave": "Salvar",
   "listOpenSaved": "Minhas listas",
-  "listClear": "Limpar",
+  "listNew": "Nova",
   "listPasteEmpty": "Não há texto para colar.",
   "listCopied": "Lista copiada.",
   "listItemsAdded": "{count, plural, one{1 opção adicionada.} other{{count} opções adicionadas.}}",

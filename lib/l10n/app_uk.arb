@@ -60,7 +60,7 @@
   "listCopy": "Копіювати",
   "listSave": "Зберегти",
   "listOpenSaved": "Мої списки",
-  "listClear": "Очистити",
+  "listNew": "Новий",
   "listPasteEmpty": "Немає тексту для вставлення.",
   "listCopied": "Список скопійовано.",
   "listItemsAdded": "{count, plural, one{Додано {count} варіант.} few{Додано {count} варіанти.} many{Додано {count} варіантів.} other{Додано {count} варіанта.}}",
