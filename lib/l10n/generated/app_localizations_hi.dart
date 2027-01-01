@@ -215,6 +215,17 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस नाम की सूची पहले से है। सहेजने पर वह बदल जाएगी।';
 
   @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सूचियाँ सहेजी गईं।',
+      one: '1 सूची सहेजी गई।',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get listSaveFailed => 'सूची सहेजी नहीं जा सकी।';
 
   @override

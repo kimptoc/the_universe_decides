@@ -81,6 +81,7 @@
   "listSaveTitle": "Enregistrer la liste",
   "listNameHint": "Nom de la liste ou question",
   "listNameExists": "Une liste porte déjà ce nom. L'enregistrement la remplacera.",
+  "listListsSaved": "{count, plural, one{1 liste enregistrée.} other{{count} listes enregistrées.}}",
   "listSaveFailed": "Impossible d'enregistrer la liste.",
   "listActionFailed": "Cela n'a pas fonctionné. Réessayez.",
   "listSavedEmpty": "Aucune liste enregistrée. Ajoutez des options, puis touchez Enregistrer.",

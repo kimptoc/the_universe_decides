@@ -88,8 +88,14 @@ class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
   ///
   /// Throws when the device refuses the write, so the UI never claims a list
   /// was kept when it was not.
-  Future<void> save(SavedList list) => _update(
-    (lists) => [list, ...lists.where((saved) => !saved.hasName(list.name))],
+  Future<void> save(SavedList list) => saveAll([list]);
+
+  /// Saves several lists in one write, so either all are kept or none.
+  Future<void> saveAll(List<SavedList> added) => _update(
+    (lists) => [
+      ...added,
+      ...lists.where((saved) => !added.any((list) => saved.hasName(list.name))),
+    ],
   );
 
   /// Stores new content for a list that is already saved, in its place. Does

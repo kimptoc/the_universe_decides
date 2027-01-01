@@ -216,6 +216,17 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu adda bir liste var. Kaydedince onun yerini alır.';
 
   @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count liste kaydedildi.',
+      one: '1 liste kaydedildi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get listSaveFailed => 'Liste kaydedilemedi.';
 
   @override

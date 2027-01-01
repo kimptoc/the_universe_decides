@@ -214,6 +214,17 @@ class AppLocalizationsPt extends AppLocalizations {
       'Já existe uma lista com este nome. Salvar vai substituí-la.';
 
   @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listas salvas.',
+      one: '1 lista salva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get listSaveFailed => 'Não foi possível salvar a lista.';
 
   @override

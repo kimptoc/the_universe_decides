@@ -50,17 +50,16 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     if (ref.read(listPickerProvider).isLoading) {
       return;
     }
-    final pasted = splitListTitle(_controller.text);
+    final text = _controller.text;
+    final titled = splitTitledLists(text);
     _controller.clear();
     _focusNode.requestFocus();
 
-    if (pasted.title case final title?) {
-      unawaited(_createList(title, pasted.options));
+    if (titled.isNotEmpty) {
+      unawaited(_createLists(titled));
       return;
     }
-    _reportDuplicates(
-      ref.read(listPickerProvider.notifier).addItem(pasted.options),
-    );
+    _reportDuplicates(ref.read(listPickerProvider.notifier).addItem(text));
   }
 
   void _showMessage(String message) =>
@@ -88,12 +87,12 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       // A browser may refuse clipboard access; treat it as nothing to paste.
     }
     if (!mounted || ref.read(listPickerProvider).isLoading) return;
-    final pasted = splitListTitle(text ?? '');
-    if (pasted.title case final title?) {
-      await _createList(title, pasted.options);
+    final titled = splitTitledLists(text ?? '');
+    if (titled.isNotEmpty) {
+      await _createLists(titled);
       return;
     }
-    _reportAdded(ref.read(listPickerProvider.notifier).addItem(pasted.options));
+    _reportAdded(ref.read(listPickerProvider.notifier).addItem(text ?? ''));
   }
 
   void _reportAdded(AddItemOutcome outcome) {
@@ -107,9 +106,9 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     }
   }
 
-  /// Saves pasted [options] as a new list called [title] and opens it. Other
-  /// saved lists are left alone, even one with the same name.
-  Future<void> _createList(String title, String options) async {
+  /// Saves pasted lists as new ones and opens the first. Lists saved earlier
+  /// are left alone, even those with the same name.
+  Future<void> _createLists(List<TitledList> titled) async {
     final savedLists = await _savedLists();
     if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
@@ -119,36 +118,54 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     }
     if (!await _mayDiscardOptions() || !mounted) return;
 
-    final candidates = parseListText(options);
-    final deduped = dedupeListItems(
-      candidates: candidates,
-      existingItems: const [],
-    );
-    var name = title;
-    for (var i = 2; savedLists.any((list) => list.hasName(name)); i++) {
-      name = '$title ($i)';
+    final created = <SavedList>[];
+    var duplicates = 0;
+    for (final (:title, :options) in titled) {
+      final deduped = dedupeListItems(
+        candidates: parseListText(options),
+        existingItems: const [],
+      );
+      duplicates += deduped.duplicateCount;
+      var name = title;
+      for (
+        var i = 2;
+        [...savedLists, ...created].any((list) => list.hasName(name));
+        i++
+      ) {
+        name = '$title ($i)';
+      }
+      created.add(
+        SavedList(
+          name: name,
+          items: deduped.items,
+          weights: [for (final _ in deduped.items) listMinItemWeight],
+        ),
+      );
     }
-    final list = SavedList(
-      name: name,
-      items: deduped.items,
-      weights: [for (final _ in deduped.items) listMinItemWeight],
-    );
     try {
-      await ref.read(savedListsProvider.notifier).save(list);
+      await ref.read(savedListsProvider.notifier).saveAll(created);
     } catch (_) {
       if (mounted) _showMessage(l10n.listSaveFailed);
       return;
     }
     if (!mounted) return;
-    await _switchTo(name);
+    // New tabs go to the front, so the last is added first to keep the order.
+    final recent = ref.read(recentListsProvider.notifier);
+    for (final list
+        in created.take(RecentListsNotifier.maxTabs).toList().reversed) {
+      unawaited(recent.touch(list.name));
+    }
+    await _switchTo(created.first.name);
     if (!mounted) return;
-    _reportAdded(
-      AddItemOutcome(
-        addedCount: deduped.items.length,
-        duplicateCount: deduped.duplicateCount,
-        candidateCount: candidates.length,
-      ),
-    );
+    if (duplicates > 0) {
+      _showMessage(l10n.listDuplicateItemsDiscarded(duplicates));
+    } else {
+      _showConfirmation(
+        created.length > 1
+            ? l10n.listListsSaved(created.length)
+            : l10n.listItemsAdded(created.single.items.length),
+      );
+    }
   }
 
   Future<void> _copyItems() async {

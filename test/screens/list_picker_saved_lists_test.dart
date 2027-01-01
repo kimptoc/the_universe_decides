@@ -305,6 +305,21 @@ void main() {
     expect(saved.last.items, ['Alien']);
   });
 
+  testWidgets('several lists can be pasted at once', (tester) async {
+    await _pump(tester);
+    _clipboard =
+        'Dinner?\nPizza\nSushi\n\nFilm?\nAlien\nHeat\n\n'
+        'Dinner?\nTacos\nSoup';
+    await _tap(tester, 'list-action-paste');
+
+    expect(find.text('3 lists saved.'), findsOneWidget);
+    expect(_items, ['Pizza', 'Sushi']);
+    final tabs = await _container.read(recentListsProvider.future);
+    expect(tabs.map((tab) => tab.name), ['Dinner?', 'Film?', 'Dinner? (2)']);
+    await _tap(tester, 'list-tab-Film?');
+    expect(_items, ['Alien', 'Heat']);
+  });
+
   testWidgets('a title pasted into the field works too', (tester) async {
     await _pump(tester);
     await tester.enterText(find.byType(TextField), '# Films\nAlien\nHeat');

@@ -469,6 +469,12 @@ abstract class AppLocalizations {
   /// **'A list with this name exists. Saving replaces it.'**
   String get listNameExists;
 
+  /// No description provided for @listListsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 list saved.} other{{count} lists saved.}}'**
+  String listListsSaved(int count);
+
   /// No description provided for @listSaveFailed.
   ///
   /// In en, this message translates to:

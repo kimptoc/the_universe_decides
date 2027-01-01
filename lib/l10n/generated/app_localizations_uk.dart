@@ -221,6 +221,19 @@ class AppLocalizationsUk extends AppLocalizations {
       'Список із такою назвою вже є. Збереження замінить його.';
 
   @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Збережено $count списку.',
+      many: 'Збережено $count списків.',
+      few: 'Збережено $count списки.',
+      one: 'Збережено $count список.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get listSaveFailed => 'Не вдалося зберегти список.';
 
   @override

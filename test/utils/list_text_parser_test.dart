@@ -49,7 +49,7 @@ void main() {
       ('Dinner\n- Pizza\n- Sushi', 'Dinner'),
       ('Dinner?\nPizza, Sushi', 'Dinner?'),
     ]) {
-      final split = splitListTitle(text);
+      final split = splitTitledLists(text).single;
       expect(split.title, title, reason: text);
       expect(parseListText(split.options), ['Pizza', 'Sushi'], reason: text);
     }
@@ -66,8 +66,38 @@ void main() {
       'Dinner?\n',
       '#\nPizza',
     ]) {
-      expect(splitListTitle(text), (title: null, options: text), reason: text);
+      expect(splitTitledLists(text), isEmpty, reason: text);
     }
+  });
+
+  test('every title starts another list', () {
+    for (final text in [
+      'Dinner?\nPizza\nSushi\n\nFilm?\nAlien\nHeat',
+      '# Dinner?\nPizza\nSushi\n# Film?\nAlien\nHeat',
+      'Dinner?\n- Pizza\n- Sushi\nFilm?\n1. Alien\n2. Heat',
+      'Dinner?\nPizza, Sushi\nFilm?\nAlien, Heat',
+    ]) {
+      final lists = splitTitledLists(text);
+      expect(lists.map((list) => list.title), [
+        'Dinner?',
+        'Film?',
+      ], reason: text);
+      expect(lists.map((list) => parseListText(list.options)), [
+        ['Pizza', 'Sushi'],
+        ['Alien', 'Heat'],
+      ], reason: text);
+    }
+    expect(
+      splitTitledLists(
+        'Dinner\n- Pizza\n- Sushi\nFilm\n- Alien\n- Heat',
+      ).map((list) => list.title),
+      ['Dinner', 'Film'],
+    );
+  });
+
+  test('a question among the options of a headed list stays an option', () {
+    final list = splitTitledLists('# Tonight\nStay in?\nPub\nFilm').single;
+    expect(parseListText(list.options), ['Stay in?', 'Pub', 'Film']);
   });
 
   test('copied text is read back unchanged', () {

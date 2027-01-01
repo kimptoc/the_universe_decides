@@ -218,6 +218,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une liste porte déjà ce nom. L\'enregistrement la remplacera.';
 
   @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listes enregistrées.',
+      one: '1 liste enregistrée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get listSaveFailed => 'Impossible d\'enregistrer la liste.';
 
   @override

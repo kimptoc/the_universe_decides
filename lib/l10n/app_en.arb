@@ -98,6 +98,14 @@
   "listSaveTitle": "Save list",
   "listNameHint": "List name or question",
   "listNameExists": "A list with this name exists. Saving replaces it.",
+  "listListsSaved": "{count, plural, one{1 list saved.} other{{count} lists saved.}}",
+  "@listListsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "listSaveFailed": "The list could not be saved.",
   "listActionFailed": "That didn't work. Please try again.",
   "listSavedEmpty": "No saved lists yet. Add some options, then tap Save.",

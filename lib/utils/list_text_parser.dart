@@ -25,31 +25,55 @@ final _lineBreak = RegExp(r'\r\n|\r|\n');
 final _heading = RegExp(r'^#+');
 final _titleEnd = RegExp(r'[?:？：]$');
 
-/// Separates a title on the first line of [text] from the options below it.
-///
-/// The first line is a title when it alone starts with "#" or ends with "?"
-/// or ":", or when every line below has a bullet or number and it has none.
-/// Otherwise it is an option like the rest, and the title is null.
-({String? title, String options}) splitListTitle(String text) {
-  final lines = _nonBlank(text.split(_lineBreak));
-  final none = (title: null, options: text);
-  if (lines.length < 2 || _isMarked(lines.first)) return none;
-  final first = lines.first;
-  final rest = lines.sublist(1);
+/// A title and the text of the options below it.
+typedef TitledList = ({String title, String options});
 
-  // Several lines that look alike are a list of questions or tags.
-  bool standsOut(RegExp look) =>
-      look.hasMatch(first) && !rest.any(look.hasMatch);
-  if (!standsOut(_heading) &&
-      !standsOut(_titleEnd) &&
-      !(rest.length > 1 && rest.every(_isMarked))) {
-    return none;
+/// Splits [text] into lists, each starting at a line that is its title.
+///
+/// The first line decides what titles look like: they start with "#", end with
+/// "?" or ":", or are the only lines without a bullet or number. Empty when the
+/// text has no titles, so all of it is options. That includes lines that look
+/// like titles but have no options below them, as in a list of questions.
+List<TitledList> splitTitledLists(String text) {
+  final lines = _nonBlank(text.split(_lineBreak));
+  if (lines.isEmpty || _isMarked(lines.first)) return const [];
+  return _split(lines, _heading.hasMatch, minOptions: 1) ??
+      _split(
+        lines,
+        (line) => _titleEnd.hasMatch(line) && !_isMarked(line),
+        minOptions: 2,
+      ) ??
+      _split(lines, (line) => !_isMarked(line), minOptions: 2, always: true) ??
+      const [];
+}
+
+/// Null unless the lines matching [isTitle] divide [lines] into proper lists.
+/// Each of several lists needs [minOptions]. A single one may have just one
+/// option, unless the minimum applies [always].
+List<TitledList>? _split(
+  List<String> lines,
+  bool Function(String line) isTitle, {
+  required int minOptions,
+  bool always = false,
+}) {
+  if (!isTitle(lines.first)) return null;
+  final starts = [
+    for (final (index, line) in lines.indexed)
+      if (isTitle(line)) index,
+  ];
+  final minimum = starts.length > 1 || always ? minOptions : 1;
+  final lists = <TitledList>[];
+  for (final (i, start) in starts.indexed) {
+    final end = i + 1 < starts.length ? starts[i + 1] : lines.length;
+    final title = lines[start]
+        .replaceFirst(_heading, '')
+        .replaceFirst(RegExp(r'[:：]$'), '')
+        .trim();
+    final options = lines.sublist(start + 1, end).join('\n');
+    if (title.isEmpty || parseListText(options).length < minimum) return null;
+    lists.add((title: title, options: options));
   }
-  final title = first
-      .replaceFirst(_heading, '')
-      .replaceFirst(RegExp(r'[:：]$'), '')
-      .trim();
-  return title.isEmpty ? none : (title: title, options: rest.join('\n'));
+  return lists;
 }
 
 bool _isMarked(String line) =>

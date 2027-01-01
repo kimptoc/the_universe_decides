@@ -81,6 +81,7 @@
   "listSaveTitle": "Listeyi kaydet",
   "listNameHint": "Liste adı veya soru",
   "listNameExists": "Bu adda bir liste var. Kaydedince onun yerini alır.",
+  "listListsSaved": "{count, plural, one{1 liste kaydedildi.} other{{count} liste kaydedildi.}}",
   "listSaveFailed": "Liste kaydedilemedi.",
   "listActionFailed": "İşlem başarısız oldu. Lütfen tekrar deneyin.",
   "listSavedEmpty": "Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet'e dokunun.",
