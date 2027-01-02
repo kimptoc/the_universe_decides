@@ -49,6 +49,11 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
   /// the wheel itself never visually landed on.
   bool _hasSpunOnce = false;
 
+  /// The options the wheel last landed on. Once they change, the winner's slice
+  /// has moved away from the pointer and is no longer highlighted.
+  List<String>? _landedItems;
+  List<int>? _landedWeights;
+
   @override
   void initState() {
     super.initState();
@@ -104,7 +109,10 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
       return;
     }
 
-    final weights = ref.read(listPickerProvider).weights;
+    final landed = ref.read(listPickerProvider);
+    final weights = landed.weights;
+    _landedItems = landed.items;
+    _landedWeights = weights;
 
     if (reduceMotion) {
       setState(() {
@@ -256,10 +264,21 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
         !_spinning &&
         state.selectedIndex != null &&
         state.selectedIndex! < state.items.length;
+    final showsLanding =
+        hasWinner &&
+        identical(state.items, _landedItems) &&
+        identical(state.weights, _landedWeights);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        _WheelMessage(
+          hint: state.items.length < 2
+              ? l10n.listEmptyState
+              : l10n.listWheelHint,
+          result: hasWinner ? state.items[state.selectedIndex!] : null,
+        ),
+        const SizedBox(height: 12),
         GestureDetector(
           key: const ValueKey('list-wheel-dial'),
           onTap: canSpin ? () => _spin() : null,
@@ -272,6 +291,7 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
             items: state.items,
             weights: state.weights,
             rotation: _rotation,
+            winnerIndex: showsLanding ? state.selectedIndex : null,
           ),
         ),
         const SizedBox(height: 20),
@@ -280,101 +300,116 @@ class _ListPickerWheelViewState extends ConsumerState<ListPickerWheelView>
           onPressed: canSpin ? _spin : null,
           maxWidth: double.infinity,
         ),
-        const SizedBox(height: 16),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
-            child: hasWinner
-                ? _WheelResultBanner(
-                    key: ValueKey('wheel-result-${state.selectedIndex}'),
-                    label: l10n.listChosenByUniverse,
-                    value: state.items[state.selectedIndex!],
-                    hint: l10n.listWheelSpinAgainHint,
-                  )
-                : Container(
-                    key: const ValueKey('wheel-hint'),
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: const Color(0x0AFFFFFF),
-                      border: Border.all(color: const Color(0x14FFFFFF)),
-                    ),
-                    child: Text(
-                      state.items.length < 2
-                          ? l10n.listEmptyState
-                          : l10n.listWheelHint,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: AppColors.textDim,
-                      ),
-                    ),
-                  ),
-          ),
-        ),
       ],
     );
   }
 }
 
-class _WheelResultBanner extends StatelessWidget {
-  const _WheelResultBanner({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.hint,
-  });
+/// The hint, then the result, just above the pointer. Its height is fixed so
+/// the wheel stays put when the result appears.
+class _WheelMessage extends StatelessWidget {
+  const _WheelMessage({required this.hint, required this.result});
 
-  final String label;
-  final String value;
   final String hint;
+  final String? result;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final l10n = AppLocalizations.of(context)!;
+    final result = this.result;
+    return SizedBox(
+      key: const ValueKey('wheel-message'),
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: const LinearGradient(
-          colors: [
-            AppColors.listResultGradientStart,
-            AppColors.listResultGradientEnd,
-          ],
+      height: 40 + MediaQuery.textScalerOf(context).scale(56),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child: Container(
+          key: ValueKey(result),
+          width: double.infinity,
+          height: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            color: result == null ? const Color(0x0AFFFFFF) : null,
+            border: result == null
+                ? Border.all(color: const Color(0x14FFFFFF))
+                : null,
+            gradient: result == null
+                ? null
+                : const LinearGradient(
+                    colors: [
+                      AppColors.listResultGradientStart,
+                      AppColors.listResultGradientEnd,
+                    ],
+                  ),
+          ),
+          child: result == null
+              ? _ShrinkToFit(
+                  child: Text(
+                    hint,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      color: AppColors.textDim,
+                    ),
+                  ),
+                )
+              : Semantics(
+                  liveRegion: true,
+                  child: Column(
+                    children: [
+                      Text(
+                        l10n.listChosenByUniverse.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.8,
+                          color: AppColors.whiteMuted,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Expanded(
+                        child: _ShrinkToFit(
+                          child: Text(
+                            result,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.8,
-              color: AppColors.whiteMuted,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            hint,
-            style: const TextStyle(fontSize: 12, color: AppColors.whiteMuted),
-          ),
-        ],
       ),
     );
   }
+}
+
+/// Wraps text at the available width, and shrinks it if it is still too tall.
+class _ShrinkToFit extends StatelessWidget {
+  const _ShrinkToFit({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => Center(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+          child: child,
+        ),
+      ),
+    ),
+  );
 }
 
 /// The static pointer, spinning wheel disc, and center hub.
@@ -383,11 +418,13 @@ class _WheelDial extends StatelessWidget {
     required this.items,
     required this.weights,
     required this.rotation,
+    required this.winnerIndex,
   });
 
   final List<String> items;
   final List<int> weights;
   final double rotation;
+  final int? winnerIndex;
 
   static const double _diameter = 240;
   static const double _pointerHeight = 20;
@@ -408,7 +445,11 @@ class _WheelDial extends StatelessWidget {
               angle: rotation,
               child: CustomPaint(
                 size: const Size(_diameter, _diameter),
-                painter: _WheelPainter(items: items, weights: weights),
+                painter: _WheelPainter(
+                  items: items,
+                  weights: weights,
+                  winnerIndex: winnerIndex,
+                ),
               ),
             ),
           ),
@@ -472,12 +513,19 @@ const _segmentPalette = <Color>[
 ];
 
 class _WheelPainter extends CustomPainter {
-  _WheelPainter({required this.items, required this.weights});
+  _WheelPainter({
+    required this.items,
+    required this.weights,
+    required this.winnerIndex,
+  });
 
   final List<String> items;
 
   /// Slice sizes are proportional to these weights (one per item).
   final List<int> weights;
+
+  /// The slice to highlight by dimming the others, or null for none.
+  final int? winnerIndex;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -533,6 +581,16 @@ class _WheelPainter extends CustomPainter {
           fontSize: fontSize,
         );
       }
+
+      if (winnerIndex != null && i != winnerIndex) {
+        canvas.drawArc(
+          rect,
+          segment.start,
+          segment.sweep,
+          true,
+          Paint()..color = const Color(0xA6090611),
+        );
+      }
     }
 
     canvas.drawCircle(
@@ -584,5 +642,7 @@ class _WheelPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _WheelPainter oldDelegate) =>
-      oldDelegate.items != items || oldDelegate.weights != weights;
+      oldDelegate.items != items ||
+      oldDelegate.weights != weights ||
+      oldDelegate.winnerIndex != winnerIndex;
 }

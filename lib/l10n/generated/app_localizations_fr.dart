@@ -151,9 +151,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoute au moins deux options, puis lance la roue.';
 
   @override
-  String get listWheelSpinAgainHint => 'Touche tourner pour réessayer.';
-
-  @override
   String get listDuplicateItem => 'Cet élément existe déjà dans la liste.';
 
   @override
@@ -166,6 +163,136 @@ class AppLocalizationsFr extends AppLocalizations {
   String listWeightValue(int weight) {
     return 'Poids $weight';
   }
+
+  @override
+  String get listPaste => 'Coller';
+
+  @override
+  String get listCopy => 'Copier';
+
+  @override
+  String get listSave => 'Enregistrer';
+
+  @override
+  String get listOpenSaved => 'Mes listes';
+
+  @override
+  String get listNew => 'Nouvelle';
+
+  @override
+  String get listPasteHint => 'Ou collez des listes entières d\'un coup :';
+
+  @override
+  String get listPasteExample => 'Dîner ?\nPizza\nSushi';
+
+  @override
+  String get listCopyPrompt => 'Copier le prompt IA';
+
+  @override
+  String get listPromptCopied =>
+      'Prompt copié. Collez-le dans un chat IA et ajoutez vos questions.';
+
+  @override
+  String get listPasteEmpty => 'Aucun texte à coller.';
+
+  @override
+  String get listCopied => 'Liste copiée.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count options ajoutées.',
+      one: '1 option ajoutée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count options',
+      one: '1 option',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Enregistrer la liste';
+
+  @override
+  String get listNameHint => 'Nom de la liste ou question';
+
+  @override
+  String get listNameExists =>
+      'Une liste porte déjà ce nom. L\'enregistrement la remplacera.';
+
+  @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listes enregistrées.',
+      one: '1 liste enregistrée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listCopyAll => 'Tout copier';
+
+  @override
+  String listAllCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listes copiées.',
+      one: '1 liste copiée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveFailed => 'Impossible d\'enregistrer la liste.';
+
+  @override
+  String get listActionFailed => 'Cela n\'a pas fonctionné. Réessayez.';
+
+  @override
+  String get listUndo => 'Annuler';
+
+  @override
+  String listRemoved(String name) {
+    return 'Suppression de « $name » effectuée.';
+  }
+
+  @override
+  String get listSavedEmpty =>
+      'Aucune liste enregistrée. Ajoutez des options, puis touchez Enregistrer.';
+
+  @override
+  String get listReplaceTitle => 'Abandonner les options actuelles ?';
+
+  @override
+  String get listReplaceMessage =>
+      'Les options affichées n\'ont pas été enregistrées et seront perdues.';
+
+  @override
+  String get listReplaceConfirm => 'Abandonner';
+
+  @override
+  String get listDeleteTitle => 'Supprimer la liste enregistrée ?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '« $name » sera supprimée de cet appareil.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Supprimer';
 
   @override
   String listDuplicateItemsDiscarded(int count) {

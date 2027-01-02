@@ -9,14 +9,27 @@ class SnackBarCustom {
   static OverlayEntry? _overlayEntry;
   static GlobalKey<_AcrylicSnackBarState>? _overlayKey;
   static String? _currentMessage;
+  static VoidCallback? _currentAction;
 
-  static void buildErrorMessage(String message, {BuildContext? context}) {
+  /// Shows [message], with a button called [actionLabel] that closes the
+  /// message and runs [onAction] when both are given.
+  static void buildErrorMessage(
+    String message, {
+    BuildContext? context,
+    IconData icon = Icons.cloud_off_rounded,
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) {
     final ctx = context;
     if (ctx == null) {
       return;
     }
 
-    if (_currentMessage == message && _overlayEntry != null) {
+    // The same text with an action may stand for a newer change.
+    if (_currentMessage == message &&
+        _currentAction == null &&
+        onAction == null &&
+        _overlayEntry != null) {
       return;
     }
 
@@ -28,16 +41,26 @@ class SnackBarCustom {
     }
 
     _currentMessage = message;
+    _currentAction = onAction;
     _overlayKey = GlobalKey<_AcrylicSnackBarState>();
     _overlayEntry = OverlayEntry(
       builder: (context) => _AcrylicSnackBar(
         key: _overlayKey,
         message: message,
+        icon: icon,
+        actionLabel: actionLabel,
+        onAction: onAction == null
+            ? null
+            : () {
+                hideCurrentSnackBar();
+                onAction();
+              },
         onClosed: () {
           _overlayEntry?.remove();
           _overlayEntry = null;
           _overlayKey = null;
           _currentMessage = null;
+          _currentAction = null;
         },
       ),
     );
@@ -51,6 +74,12 @@ class SnackBarCustom {
     _overlayEntry = null;
     _overlayKey = null;
     _currentMessage = null;
+    _currentAction = null;
+  }
+
+  /// Hides the message that offers [action], if it is still showing.
+  static void hideAction(VoidCallback action) {
+    if (identical(_currentAction, action)) hideCurrentSnackBar();
   }
 }
 
@@ -58,11 +87,17 @@ class _AcrylicSnackBar extends StatefulWidget {
   const _AcrylicSnackBar({
     super.key,
     required this.message,
+    required this.icon,
     required this.onClosed,
+    this.actionLabel,
+    this.onAction,
   });
 
   final String message;
+  final IconData icon;
   final VoidCallback onClosed;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   State<_AcrylicSnackBar> createState() => _AcrylicSnackBarState();
@@ -86,7 +121,16 @@ class _AcrylicSnackBarState extends State<_AcrylicSnackBar>
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
     _controller.forward();
-    _timer = Timer(const Duration(seconds: 4), _close);
+    // An action needs time to be read and reached.
+    _timer = Timer(Duration(seconds: widget.onAction == null ? 4 : 6), () {
+      // With a screen reader on, it stays until it is used or closed.
+      if (widget.onAction != null &&
+          mounted &&
+          MediaQuery.accessibleNavigationOf(context)) {
+        return;
+      }
+      _close();
+    });
   }
 
   void disposeTimer() {
@@ -170,8 +214,8 @@ class _AcrylicSnackBarState extends State<_AcrylicSnackBar>
                               color: AppColors.acrylicAccent,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(
-                              Icons.cloud_off_rounded,
+                            child: Icon(
+                              widget.icon,
                               color: AppColors.whiteStrong,
                             ),
                           ),
@@ -179,6 +223,10 @@ class _AcrylicSnackBarState extends State<_AcrylicSnackBar>
                           Expanded(
                             child: Text(
                               widget.message,
+                              maxLines: widget.onAction == null ? null : 3,
+                              overflow: widget.onAction == null
+                                  ? null
+                                  : TextOverflow.ellipsis,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: AppColors.whiteStrong,
                                 fontWeight: FontWeight.w600,
@@ -187,6 +235,16 @@ class _AcrylicSnackBarState extends State<_AcrylicSnackBar>
                             ),
                           ),
                           const SizedBox(width: 8),
+                          if (widget.onAction != null)
+                            TextButton(
+                              key: const Key('snack-bar-action'),
+                              onPressed: widget.onAction,
+                              style: TextButton.styleFrom(
+                                foregroundColor: AppColors.gold1,
+                                minimumSize: const Size(48, 48),
+                              ),
+                              child: Text(widget.actionLabel ?? ''),
+                            ),
                           IconButton(
                             onPressed: _close,
                             icon: const Icon(

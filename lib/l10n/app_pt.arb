@@ -51,11 +51,68 @@
   "listModeWheel": "Roleta",
   "listWheelSpinButton": "Girar a roleta",
   "listWheelHint": "Adicione ao menos duas opções e gire.",
-  "listWheelSpinAgainHint": "Toque em girar para tentar de novo.",
   "listDuplicateItem": "Este item já existe na lista.",
   "listWeightIncrease": "Aumentar peso",
   "listWeightDecrease": "Diminuir peso",
   "listWeightValue": "Peso {weight}",
+  "listPaste": "Colar",
+  "listCopy": "Copiar",
+  "listSave": "Salvar",
+  "listOpenSaved": "Minhas listas",
+  "listNew": "Nova",
+  "listPasteHint": "Ou cole listas inteiras de uma vez:",
+  "listPasteExample": "Jantar?\nPizza\nSushi",
+  "listCopyPrompt": "Copiar prompt de IA",
+  "listPromptCopied": "Prompt copiado. Cole em um chat de IA e adicione suas perguntas.",
+  "listPasteEmpty": "Não há texto para colar.",
+  "listCopied": "Lista copiada.",
+  "listItemsAdded": "{count, plural, one{1 opção adicionada.} other{{count} opções adicionadas.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 opção} other{{count} opções}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Salvar lista",
+  "listNameHint": "Nome da lista ou pergunta",
+  "listNameExists": "Já existe uma lista com este nome. Salvar vai substituí-la.",
+  "listListsSaved": "{count, plural, one{1 lista salva.} other{{count} listas salvas.}}",
+  "listCopyAll": "Copiar todas",
+  "listAllCopied": "{count, plural, one{1 lista copiada.} other{{count} listas copiadas.}}",
+  "listSaveFailed": "Não foi possível salvar a lista.",
+  "listActionFailed": "Não deu certo. Tente novamente.",
+  "listUndo": "Desfazer",
+  "listRemoved": "Remoção de “{name}” concluída.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listSavedEmpty": "Nenhuma lista salva ainda. Adicione opções e toque em Salvar.",
+  "listReplaceTitle": "Descartar as opções atuais?",
+  "listReplaceMessage": "As opções na tela não foram salvas e serão perdidas.",
+  "listReplaceConfirm": "Descartar",
+  "listDeleteTitle": "Excluir lista salva?",
+  "listDeleteMessage": "“{name}” será removida deste dispositivo.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Excluir",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 item duplicado foi ignorado.} other{{count} itens duplicados foram ignorados.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

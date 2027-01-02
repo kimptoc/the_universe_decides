@@ -285,6 +285,48 @@ void main() {
     );
   });
 
+  testWidgets('shows the result above a wheel that stays put', (tester) async {
+    final client = _PendingClient();
+    final container = _containerFor(client);
+    addTearDown(container.dispose);
+    final longName = List.filled(30, 'universe').join(' ');
+    container.read(listPickerProvider.notifier).addItem('Pizza\n$longName');
+    await _pumpWheel(tester, container, reduceMotion: true);
+
+    final dial = find.byKey(const ValueKey('list-wheel-dial'));
+    int? highlighted() {
+      final disc = find.descendant(
+        of: find.byKey(const ValueKey('list-wheel-disc')),
+        matching: find.byType(CustomPaint),
+      );
+      return (tester.widget<CustomPaint>(disc).painter as dynamic).winnerIndex
+          as int?;
+    }
+
+    final before = tester.getRect(dial);
+    expect(highlighted(), isNull);
+
+    await tester.tap(find.text('Spin the wheel'));
+    await tester.pump();
+    client.complete('1');
+    await tester.pumpAndSettle();
+
+    expect(tester.getRect(dial), before);
+    final message = tester.getRect(find.byKey(const ValueKey('wheel-message')));
+    final result = tester.getRect(find.text(longName));
+    expect(message.bottom, lessThan(before.top));
+    expect(result.top, greaterThanOrEqualTo(message.top));
+    expect(result.bottom, lessThanOrEqualTo(message.bottom));
+    expect(highlighted(), 1);
+    expect(tester.takeException(), isNull);
+
+    // New slice sizes move the winner away from the pointer.
+    container.read(listPickerProvider.notifier).setWeight(0, 5);
+    await tester.pumpAndSettle();
+    expect(highlighted(), isNull);
+    expect(find.text(longName), findsOneWidget);
+  });
+
   testWidgets('lands on the weighted slice of the winner', (tester) async {
     final client = _PendingClient();
     final container = _containerFor(client);

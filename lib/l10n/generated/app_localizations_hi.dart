@@ -148,9 +148,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listWheelHint => 'कम से कम दो विकल्प जोड़ें, फिर घुमाएं।';
 
   @override
-  String get listWheelSpinAgainHint => 'फिर से आज़माने के लिए घुमाएं दबाएं।';
-
-  @override
   String get listDuplicateItem => 'यह आइटम पहले से सूची में मौजूद है।';
 
   @override
@@ -163,6 +160,136 @@ class AppLocalizationsHi extends AppLocalizations {
   String listWeightValue(int weight) {
     return 'भार $weight';
   }
+
+  @override
+  String get listPaste => 'पेस्ट करें';
+
+  @override
+  String get listCopy => 'कॉपी करें';
+
+  @override
+  String get listSave => 'सहेजें';
+
+  @override
+  String get listOpenSaved => 'मेरी सूचियाँ';
+
+  @override
+  String get listNew => 'नई';
+
+  @override
+  String get listPasteHint => 'या पूरी सूचियाँ एक साथ पेस्ट करें:';
+
+  @override
+  String get listPasteExample => 'रात का खाना?\nपिज़्ज़ा\nसुशी';
+
+  @override
+  String get listCopyPrompt => 'AI प्रॉम्प्ट कॉपी करें';
+
+  @override
+  String get listPromptCopied =>
+      'प्रॉम्प्ट कॉपी हो गया। इसे किसी AI चैट में पेस्ट करें और अपने सवाल जोड़ें।';
+
+  @override
+  String get listPasteEmpty => 'पेस्ट करने के लिए कोई टेक्स्ट नहीं है।';
+
+  @override
+  String get listCopied => 'सूची कॉपी हो गई।';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count विकल्प जोड़े गए।',
+      one: '1 विकल्प जोड़ा गया।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count विकल्प',
+      one: '1 विकल्प',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'सूची सहेजें';
+
+  @override
+  String get listNameHint => 'सूची का नाम या सवाल';
+
+  @override
+  String get listNameExists =>
+      'इस नाम की सूची पहले से है। सहेजने पर वह बदल जाएगी।';
+
+  @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सूचियाँ सहेजी गईं।',
+      one: '1 सूची सहेजी गई।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listCopyAll => 'सभी कॉपी करें';
+
+  @override
+  String listAllCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सूचियाँ कॉपी की गईं।',
+      one: '1 सूची कॉपी की गई।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveFailed => 'सूची सहेजी नहीं जा सकी।';
+
+  @override
+  String get listActionFailed => 'यह नहीं हो पाया। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get listUndo => 'पूर्ववत करें';
+
+  @override
+  String listRemoved(String name) {
+    return '“$name” हटा दिया गया।';
+  }
+
+  @override
+  String get listSavedEmpty =>
+      'अभी कोई सहेजी गई सूची नहीं है। विकल्प जोड़ें, फिर सहेजें पर टैप करें।';
+
+  @override
+  String get listReplaceTitle => 'मौजूदा विकल्प हटाएँ?';
+
+  @override
+  String get listReplaceMessage =>
+      'स्क्रीन पर दिख रहे विकल्प सहेजे नहीं गए हैं और मिट जाएँगे।';
+
+  @override
+  String get listReplaceConfirm => 'हटाएँ';
+
+  @override
+  String get listDeleteTitle => 'सहेजी गई सूची मिटाएँ?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '“$name” इस डिवाइस से हट जाएगी।';
+  }
+
+  @override
+  String get listDeleteConfirm => 'मिटाएँ';
 
   @override
   String listDuplicateItemsDiscarded(int count) {

@@ -150,10 +150,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'Додайте щонайменше два варіанти, а тоді крутіть.';
 
   @override
-  String get listWheelSpinAgainHint =>
-      'Натисніть «крутити», щоб спробувати ще раз.';
-
-  @override
   String get listDuplicateItem => 'Цей елемент вже є у списку.';
 
   @override
@@ -166,6 +162,144 @@ class AppLocalizationsUk extends AppLocalizations {
   String listWeightValue(int weight) {
     return 'Вага $weight';
   }
+
+  @override
+  String get listPaste => 'Вставити';
+
+  @override
+  String get listCopy => 'Копіювати';
+
+  @override
+  String get listSave => 'Зберегти';
+
+  @override
+  String get listOpenSaved => 'Мої списки';
+
+  @override
+  String get listNew => 'Новий';
+
+  @override
+  String get listPasteHint => 'Або вставте цілі списки одразу:';
+
+  @override
+  String get listPasteExample => 'Вечеря?\nПіца\nСуші';
+
+  @override
+  String get listCopyPrompt => 'Копіювати запит для ШІ';
+
+  @override
+  String get listPromptCopied =>
+      'Запит скопійовано. Вставте його в чат зі ШІ й додайте свої запитання.';
+
+  @override
+  String get listPasteEmpty => 'Немає тексту для вставлення.';
+
+  @override
+  String get listCopied => 'Список скопійовано.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Додано $count варіанта.',
+      many: 'Додано $count варіантів.',
+      few: 'Додано $count варіанти.',
+      one: 'Додано $count варіант.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count варіанта',
+      many: '$count варіантів',
+      few: '$count варіанти',
+      one: '$count варіант',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Зберегти список';
+
+  @override
+  String get listNameHint => 'Назва списку або запитання';
+
+  @override
+  String get listNameExists =>
+      'Список із такою назвою вже є. Збереження замінить його.';
+
+  @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Збережено $count списку.',
+      many: 'Збережено $count списків.',
+      few: 'Збережено $count списки.',
+      one: 'Збережено $count список.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listCopyAll => 'Копіювати всі';
+
+  @override
+  String listAllCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Скопійовано $count списку.',
+      many: 'Скопійовано $count списків.',
+      few: 'Скопійовано $count списки.',
+      one: 'Скопійовано $count список.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveFailed => 'Не вдалося зберегти список.';
+
+  @override
+  String get listActionFailed => 'Не вдалося. Спробуйте ще раз.';
+
+  @override
+  String get listUndo => 'Скасувати';
+
+  @override
+  String listRemoved(String name) {
+    return 'Видалено: «$name».';
+  }
+
+  @override
+  String get listSavedEmpty =>
+      'Збережених списків ще немає. Додайте варіанти й натисніть «Зберегти».';
+
+  @override
+  String get listReplaceTitle => 'Відкинути поточні варіанти?';
+
+  @override
+  String get listReplaceMessage =>
+      'Варіанти на екрані не збережено, і їх буде втрачено.';
+
+  @override
+  String get listReplaceConfirm => 'Відкинути';
+
+  @override
+  String get listDeleteTitle => 'Видалити збережений список?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '«$name» буде видалено з цього пристрою.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Видалити';
 
   @override
   String listDuplicateItemsDiscarded(int count) {

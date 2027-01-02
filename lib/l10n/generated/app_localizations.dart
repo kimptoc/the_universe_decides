@@ -373,12 +373,6 @@ abstract class AppLocalizations {
   /// **'Add at least two options, then give it a spin.'**
   String get listWheelHint;
 
-  /// No description provided for @listWheelSpinAgainHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap spin to try again.'**
-  String get listWheelSpinAgainHint;
-
   /// No description provided for @listDuplicateItem.
   ///
   /// In en, this message translates to:
@@ -402,6 +396,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weight {weight}'**
   String listWeightValue(int weight);
+
+  /// No description provided for @listPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get listPaste;
+
+  /// No description provided for @listCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get listCopy;
+
+  /// No description provided for @listSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get listSave;
+
+  /// No description provided for @listOpenSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'My lists'**
+  String get listOpenSaved;
+
+  /// No description provided for @listNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get listNew;
+
+  /// No description provided for @listPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or paste whole lists at once:'**
+  String get listPasteHint;
+
+  /// No description provided for @listPasteExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner?\nPizza\nSushi'**
+  String get listPasteExample;
+
+  /// No description provided for @listCopyPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy AI prompt'**
+  String get listCopyPrompt;
+
+  /// No description provided for @listPromptCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt copied. Paste it into an AI chat and add your questions.'**
+  String get listPromptCopied;
+
+  /// No description provided for @listPasteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text to paste.'**
+  String get listPasteEmpty;
+
+  /// No description provided for @listCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'List copied.'**
+  String get listCopied;
+
+  /// No description provided for @listItemsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 option added.} other{{count} options added.}}'**
+  String listItemsAdded(int count);
+
+  /// No description provided for @listItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 option} other{{count} options}}'**
+  String listItemCount(int count);
+
+  /// No description provided for @listSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save list'**
+  String get listSaveTitle;
+
+  /// No description provided for @listNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'List name or question'**
+  String get listNameHint;
+
+  /// No description provided for @listNameExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A list with this name exists. Saving replaces it.'**
+  String get listNameExists;
+
+  /// No description provided for @listListsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 list saved.} other{{count} lists saved.}}'**
+  String listListsSaved(int count);
+
+  /// No description provided for @listCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get listCopyAll;
+
+  /// No description provided for @listAllCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 list copied.} other{{count} lists copied.}}'**
+  String listAllCopied(int count);
+
+  /// No description provided for @listSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be saved.'**
+  String get listSaveFailed;
+
+  /// No description provided for @listActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Please try again.'**
+  String get listActionFailed;
+
+  /// No description provided for @listUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get listUndo;
+
+  /// No description provided for @listRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” removed.'**
+  String listRemoved(String name);
+
+  /// No description provided for @listSavedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved lists yet. Add some options, then tap Save.'**
+  String get listSavedEmpty;
+
+  /// No description provided for @listReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard current options?'**
+  String get listReplaceTitle;
+
+  /// No description provided for @listReplaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The options on screen have not been saved and will be lost.'**
+  String get listReplaceMessage;
+
+  /// No description provided for @listReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get listReplaceConfirm;
+
+  /// No description provided for @listDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved list?'**
+  String get listDeleteTitle;
+
+  /// No description provided for @listDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be removed from this device.'**
+  String listDeleteMessage(String name);
+
+  /// No description provided for @listDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get listDeleteConfirm;
 
   /// No description provided for @listDuplicateItemsDiscarded.
   ///

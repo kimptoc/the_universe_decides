@@ -51,11 +51,68 @@
   "listModeWheel": "Çark",
   "listWheelSpinButton": "Çarkı çevir",
   "listWheelHint": "En az iki seçenek ekle, sonra çevir.",
-  "listWheelSpinAgainHint": "Tekrar denemek için çevire dokun.",
   "listDuplicateItem": "Bu öğe listede zaten var.",
   "listWeightIncrease": "Ağırlığı artır",
   "listWeightDecrease": "Ağırlığı azalt",
   "listWeightValue": "Ağırlık {weight}",
+  "listPaste": "Yapıştır",
+  "listCopy": "Kopyala",
+  "listSave": "Kaydet",
+  "listOpenSaved": "Listelerim",
+  "listNew": "Yeni",
+  "listPasteHint": "Ya da listeleri tek seferde yapıştırın:",
+  "listPasteExample": "Akşam yemeği?\nPizza\nSuşi",
+  "listCopyPrompt": "YZ istemini kopyala",
+  "listPromptCopied": "İstem kopyalandı. Bir yapay zekâ sohbetine yapıştırıp sorularınızı ekleyin.",
+  "listPasteEmpty": "Yapıştırılacak metin yok.",
+  "listCopied": "Liste kopyalandı.",
+  "listItemsAdded": "{count, plural, one{1 seçenek eklendi.} other{{count} seçenek eklendi.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 seçenek} other{{count} seçenek}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Listeyi kaydet",
+  "listNameHint": "Liste adı veya soru",
+  "listNameExists": "Bu adda bir liste var. Kaydedince onun yerini alır.",
+  "listListsSaved": "{count, plural, one{1 liste kaydedildi.} other{{count} liste kaydedildi.}}",
+  "listCopyAll": "Tümünü kopyala",
+  "listAllCopied": "{count, plural, one{1 liste kopyalandı.} other{{count} liste kopyalandı.}}",
+  "listSaveFailed": "Liste kaydedilemedi.",
+  "listActionFailed": "İşlem başarısız oldu. Lütfen tekrar deneyin.",
+  "listUndo": "Geri al",
+  "listRemoved": "“{name}” kaldırıldı.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listSavedEmpty": "Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet'e dokunun.",
+  "listReplaceTitle": "Mevcut seçenekler silinsin mi?",
+  "listReplaceMessage": "Ekrandaki seçenekler kaydedilmedi ve kaybolacak.",
+  "listReplaceConfirm": "Seçenekleri sil",
+  "listDeleteTitle": "Kayıtlı liste silinsin mi?",
+  "listDeleteMessage": "“{name}” bu cihazdan kaldırılacak.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Sil",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 yinelenen öğe atlandı.} other{{count} yinelenen öğe atlandı.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

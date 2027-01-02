@@ -29,6 +29,19 @@ void main() {
     }
   });
 
+  testWidgets('a short wide window fits both modes', (tester) async {
+    await pumpAtWidth(
+      tester,
+      const ProviderScope(child: ListPickerScreen()),
+      width: 1400,
+      height: 420,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Wheel'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('toggling the mode keeps the wide skeleton', (tester) async {
     await pumpAtWidth(
       tester,

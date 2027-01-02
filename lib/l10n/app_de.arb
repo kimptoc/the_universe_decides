@@ -51,11 +51,68 @@
   "listModeWheel": "Glücksrad",
   "listWheelSpinButton": "Rad drehen",
   "listWheelHint": "Füge mindestens zwei Optionen hinzu und dreh los.",
-  "listWheelSpinAgainHint": "Tippe auf Drehen, um es erneut zu versuchen.",
   "listDuplicateItem": "Dieser Eintrag ist bereits in der Liste.",
   "listWeightIncrease": "Gewichtung erhöhen",
   "listWeightDecrease": "Gewichtung verringern",
   "listWeightValue": "Gewichtung {weight}",
+  "listPaste": "Einfügen",
+  "listCopy": "Kopieren",
+  "listSave": "Speichern",
+  "listOpenSaved": "Meine Listen",
+  "listNew": "Neu",
+  "listPasteHint": "Oder füge ganze Listen auf einmal ein:",
+  "listPasteExample": "Abendessen?\nPizza\nSushi",
+  "listCopyPrompt": "KI-Prompt kopieren",
+  "listPromptCopied": "Prompt kopiert. Füge ihn in einen KI-Chat ein und ergänze deine Fragen.",
+  "listPasteEmpty": "Kein Text zum Einfügen vorhanden.",
+  "listCopied": "Liste kopiert.",
+  "listItemsAdded": "{count, plural, one{1 Option hinzugefügt.} other{{count} Optionen hinzugefügt.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 Option} other{{count} Optionen}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Liste speichern",
+  "listNameHint": "Listenname oder Frage",
+  "listNameExists": "Eine Liste mit diesem Namen existiert bereits und wird beim Speichern ersetzt.",
+  "listListsSaved": "{count, plural, one{1 Liste gespeichert.} other{{count} Listen gespeichert.}}",
+  "listCopyAll": "Alle kopieren",
+  "listAllCopied": "{count, plural, one{1 Liste kopiert.} other{{count} Listen kopiert.}}",
+  "listSaveFailed": "Die Liste konnte nicht gespeichert werden.",
+  "listActionFailed": "Das hat nicht geklappt. Bitte versuche es erneut.",
+  "listUndo": "Rückgängig",
+  "listRemoved": "„{name}“ entfernt.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listSavedEmpty": "Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.",
+  "listReplaceTitle": "Aktuelle Optionen verwerfen?",
+  "listReplaceMessage": "Die angezeigten Optionen wurden nicht gespeichert und gehen verloren.",
+  "listReplaceConfirm": "Verwerfen",
+  "listDeleteTitle": "Gespeicherte Liste löschen?",
+  "listDeleteMessage": "„{name}“ wird von diesem Gerät entfernt.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Löschen",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 doppelter Eintrag wurde übersprungen.} other{{count} doppelte Einträge wurden übersprungen.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {

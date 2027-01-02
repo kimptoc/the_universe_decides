@@ -149,9 +149,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listWheelHint => 'En az iki seçenek ekle, sonra çevir.';
 
   @override
-  String get listWheelSpinAgainHint => 'Tekrar denemek için çevire dokun.';
-
-  @override
   String get listDuplicateItem => 'Bu öğe listede zaten var.';
 
   @override
@@ -164,6 +161,136 @@ class AppLocalizationsTr extends AppLocalizations {
   String listWeightValue(int weight) {
     return 'Ağırlık $weight';
   }
+
+  @override
+  String get listPaste => 'Yapıştır';
+
+  @override
+  String get listCopy => 'Kopyala';
+
+  @override
+  String get listSave => 'Kaydet';
+
+  @override
+  String get listOpenSaved => 'Listelerim';
+
+  @override
+  String get listNew => 'Yeni';
+
+  @override
+  String get listPasteHint => 'Ya da listeleri tek seferde yapıştırın:';
+
+  @override
+  String get listPasteExample => 'Akşam yemeği?\nPizza\nSuşi';
+
+  @override
+  String get listCopyPrompt => 'YZ istemini kopyala';
+
+  @override
+  String get listPromptCopied =>
+      'İstem kopyalandı. Bir yapay zekâ sohbetine yapıştırıp sorularınızı ekleyin.';
+
+  @override
+  String get listPasteEmpty => 'Yapıştırılacak metin yok.';
+
+  @override
+  String get listCopied => 'Liste kopyalandı.';
+
+  @override
+  String listItemsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seçenek eklendi.',
+      one: '1 seçenek eklendi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seçenek',
+      one: '1 seçenek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveTitle => 'Listeyi kaydet';
+
+  @override
+  String get listNameHint => 'Liste adı veya soru';
+
+  @override
+  String get listNameExists =>
+      'Bu adda bir liste var. Kaydedince onun yerini alır.';
+
+  @override
+  String listListsSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count liste kaydedildi.',
+      one: '1 liste kaydedildi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listCopyAll => 'Tümünü kopyala';
+
+  @override
+  String listAllCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count liste kopyalandı.',
+      one: '1 liste kopyalandı.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listSaveFailed => 'Liste kaydedilemedi.';
+
+  @override
+  String get listActionFailed => 'İşlem başarısız oldu. Lütfen tekrar deneyin.';
+
+  @override
+  String get listUndo => 'Geri al';
+
+  @override
+  String listRemoved(String name) {
+    return '“$name” kaldırıldı.';
+  }
+
+  @override
+  String get listSavedEmpty =>
+      'Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet\'e dokunun.';
+
+  @override
+  String get listReplaceTitle => 'Mevcut seçenekler silinsin mi?';
+
+  @override
+  String get listReplaceMessage =>
+      'Ekrandaki seçenekler kaydedilmedi ve kaybolacak.';
+
+  @override
+  String get listReplaceConfirm => 'Seçenekleri sil';
+
+  @override
+  String get listDeleteTitle => 'Kayıtlı liste silinsin mi?';
+
+  @override
+  String listDeleteMessage(String name) {
+    return '“$name” bu cihazdan kaldırılacak.';
+  }
+
+  @override
+  String get listDeleteConfirm => 'Sil';
 
   @override
   String listDuplicateItemsDiscarded(int count) {

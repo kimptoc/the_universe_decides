@@ -61,7 +61,6 @@
   "listModeWheel": "Wheel",
   "listWheelSpinButton": "Spin the wheel",
   "listWheelHint": "Add at least two options, then give it a spin.",
-  "listWheelSpinAgainHint": "Tap spin to try again.",
   "listDuplicateItem": "This item already exists in the list.",
   "listWeightIncrease": "Increase weight",
   "listWeightDecrease": "Decrease weight",
@@ -73,6 +72,78 @@
       }
     }
   },
+  "listPaste": "Paste",
+  "listCopy": "Copy",
+  "listSave": "Save",
+  "listOpenSaved": "My lists",
+  "listNew": "New",
+  "listPasteHint": "Or paste whole lists at once:",
+  "listPasteExample": "Dinner?\nPizza\nSushi",
+  "listCopyPrompt": "Copy AI prompt",
+  "listPromptCopied": "Prompt copied. Paste it into an AI chat and add your questions.",
+  "listPasteEmpty": "There is no text to paste.",
+  "listCopied": "List copied.",
+  "listItemsAdded": "{count, plural, one{1 option added.} other{{count} options added.}}",
+  "@listItemsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listItemCount": "{count, plural, one{1 option} other{{count} options}}",
+  "@listItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveTitle": "Save list",
+  "listNameHint": "List name or question",
+  "listNameExists": "A list with this name exists. Saving replaces it.",
+  "listListsSaved": "{count, plural, one{1 list saved.} other{{count} lists saved.}}",
+  "@listListsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listCopyAll": "Copy all",
+  "listAllCopied": "{count, plural, one{1 list copied.} other{{count} lists copied.}}",
+  "@listAllCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSaveFailed": "The list could not be saved.",
+  "listActionFailed": "That didn't work. Please try again.",
+  "listUndo": "Undo",
+  "listRemoved": "“{name}” removed.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listSavedEmpty": "No saved lists yet. Add some options, then tap Save.",
+  "listReplaceTitle": "Discard current options?",
+  "listReplaceMessage": "The options on screen have not been saved and will be lost.",
+  "listReplaceConfirm": "Discard",
+  "listDeleteTitle": "Delete saved list?",
+  "listDeleteMessage": "“{name}” will be removed from this device.",
+  "@listDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listDeleteConfirm": "Delete",
   "listDuplicateItemsDiscarded": "{count, plural, one{1 duplicate item was skipped.} other{{count} duplicate items were skipped.}}",
   "@listDuplicateItemsDiscarded": {
     "placeholders": {
