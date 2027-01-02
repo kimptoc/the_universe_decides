@@ -259,6 +259,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listActionFailed => 'यह नहीं हो पाया। कृपया फिर से कोशिश करें।';
 
   @override
+  String get listUndo => 'पूर्ववत करें';
+
+  @override
+  String listRemoved(String name) {
+    return '“$name” हटा दिया गया।';
+  }
+
+  @override
   String get listSavedEmpty =>
       'अभी कोई सहेजी गई सूची नहीं है। विकल्प जोड़ें, फिर सहेजें पर टैप करें।';
 
@@ -277,7 +285,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '“$name” इस डिवाइस से हट जाएगी। इसे वापस नहीं लाया जा सकता।';
+    return '“$name” इस डिवाइस से हट जाएगी।';
   }
 
   @override

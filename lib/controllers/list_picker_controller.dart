@@ -206,6 +206,17 @@ class ListPickerController extends Notifier<ListPickerState> {
     );
   }
 
+  /// Puts back the options of [earlier], to undo an edit made since. The name
+  /// and any result are not part of an edit, so the result is cleared.
+  void restoreOptions(ListPickerState earlier) {
+    if (state.isLoading) return;
+    state = state.copyWith(
+      items: earlier.items,
+      weights: earlier.weights,
+      selectedIndex: null,
+    );
+  }
+
   /// Sets the draw weight of the item at [index], clamped to
   /// [listMinItemWeight]..[listMaxItemWeight].
   void setWeight(int index, int weight) {

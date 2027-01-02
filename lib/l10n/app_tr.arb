@@ -90,12 +90,21 @@
   "listAllCopied": "{count, plural, one{1 liste kopyalandı.} other{{count} liste kopyalandı.}}",
   "listSaveFailed": "Liste kaydedilemedi.",
   "listActionFailed": "İşlem başarısız oldu. Lütfen tekrar deneyin.",
+  "listUndo": "Geri al",
+  "listRemoved": "“{name}” kaldırıldı.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet'e dokunun.",
   "listReplaceTitle": "Mevcut seçenekler silinsin mi?",
   "listReplaceMessage": "Ekrandaki seçenekler kaydedilmedi ve kaybolacak.",
   "listReplaceConfirm": "Seçenekleri sil",
   "listDeleteTitle": "Kayıtlı liste silinsin mi?",
-  "listDeleteMessage": "“{name}” bu cihazdan kaldırılacak. Bu işlem geri alınamaz.",
+  "listDeleteMessage": "“{name}” bu cihazdan kaldırılacak.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {

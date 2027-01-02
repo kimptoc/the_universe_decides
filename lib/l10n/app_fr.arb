@@ -90,12 +90,21 @@
   "listAllCopied": "{count, plural, one{1 liste copiée.} other{{count} listes copiées.}}",
   "listSaveFailed": "Impossible d'enregistrer la liste.",
   "listActionFailed": "Cela n'a pas fonctionné. Réessayez.",
+  "listUndo": "Annuler",
+  "listRemoved": "Suppression de « {name} » effectuée.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "Aucune liste enregistrée. Ajoutez des options, puis touchez Enregistrer.",
   "listReplaceTitle": "Abandonner les options actuelles ?",
   "listReplaceMessage": "Les options affichées n'ont pas été enregistrées et seront perdues.",
   "listReplaceConfirm": "Abandonner",
   "listDeleteTitle": "Supprimer la liste enregistrée ?",
-  "listDeleteMessage": "« {name} » sera supprimée de cet appareil. Cette action est irréversible.",
+  "listDeleteMessage": "« {name} » sera supprimée de cet appareil.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {

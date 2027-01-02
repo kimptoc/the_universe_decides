@@ -90,12 +90,21 @@
   "listAllCopied": "{count, plural, one{Скопійовано {count} список.} few{Скопійовано {count} списки.} many{Скопійовано {count} списків.} other{Скопійовано {count} списку.}}",
   "listSaveFailed": "Не вдалося зберегти список.",
   "listActionFailed": "Не вдалося. Спробуйте ще раз.",
+  "listUndo": "Скасувати",
+  "listRemoved": "Видалено: «{name}».",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "Збережених списків ще немає. Додайте варіанти й натисніть «Зберегти».",
   "listReplaceTitle": "Відкинути поточні варіанти?",
   "listReplaceMessage": "Варіанти на екрані не збережено, і їх буде втрачено.",
   "listReplaceConfirm": "Відкинути",
   "listDeleteTitle": "Видалити збережений список?",
-  "listDeleteMessage": "«{name}» буде видалено з цього пристрою. Цю дію не можна скасувати.",
+  "listDeleteMessage": "«{name}» буде видалено з цього пристрою.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {

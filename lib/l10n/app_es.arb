@@ -90,12 +90,21 @@
   "listAllCopied": "{count, plural, one{1 lista copiada.} other{{count} listas copiadas.}}",
   "listSaveFailed": "No se pudo guardar la lista.",
   "listActionFailed": "No ha funcionado. Inténtalo de nuevo.",
+  "listUndo": "Deshacer",
+  "listRemoved": "Se eliminó «{name}».",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "Aún no hay listas guardadas. Añade opciones y toca Guardar.",
   "listReplaceTitle": "¿Descartar las opciones actuales?",
   "listReplaceMessage": "Las opciones en pantalla no se han guardado y se perderán.",
   "listReplaceConfirm": "Descartar",
   "listDeleteTitle": "¿Eliminar la lista guardada?",
-  "listDeleteMessage": "«{name}» se eliminará de este dispositivo. Esta acción no se puede deshacer.",
+  "listDeleteMessage": "«{name}» se eliminará de este dispositivo.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {

@@ -30,7 +30,7 @@ Future<SavedList?> showSavedListsSheet(BuildContext context) =>
       isScrollControlled: true,
       backgroundColor: AppColors.panelBackground,
       showDragHandle: true,
-      builder: (_) => const _SavedListsSheet(),
+      builder: (_) => _SavedListsSheet(screenContext: context),
     );
 
 /// Asks whether to lose the unsaved options on screen.
@@ -142,7 +142,10 @@ class _SaveListDialogState extends State<_SaveListDialog> {
 }
 
 class _SavedListsSheet extends ConsumerWidget {
-  const _SavedListsSheet();
+  const _SavedListsSheet({required this.screenContext});
+
+  /// Outlives the sheet, so an undo can still report a failure.
+  final BuildContext screenContext;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -271,6 +274,7 @@ class _SavedListsSheet extends ConsumerWidget {
     final notifier = ref.read(savedListsProvider.notifier);
     final recent = ref.read(recentListsProvider.notifier);
     final picker = ref.read(listPickerProvider.notifier);
+    final container = ProviderScope.containerOf(context, listen: false);
     final confirmed = await _confirm(
       context,
       title: l10n.listDeleteTitle,
@@ -279,10 +283,45 @@ class _SavedListsSheet extends ConsumerWidget {
     );
     if (!confirmed) return;
     try {
-      await notifier.delete(list.name);
+      final hadTab =
+          container
+              .read(recentListsProvider)
+              .value
+              ?.any((tab) => list.hasName(tab.name)) ??
+          false;
+      final openName = container.read(listPickerProvider).name;
+      final wasOpen = openName != null && list.hasName(openName);
+      final deleted = await notifier.delete(list.name);
       // Options still on screen become an unsaved list.
       picker.forgetName(list.name);
       await recent.remove(list.name);
+      if (deleted == null || !screenContext.mounted) return;
+      SnackBarCustom.buildErrorMessage(
+        l10n.listRemoved(list.name),
+        context: screenContext,
+        icon: Icons.delete_outline,
+        actionLabel: l10n.listUndo,
+        onAction: () async {
+          try {
+            if (!await notifier.restore(deleted)) return;
+            if (hadTab) await recent.touch(list.name);
+            // Link the options on screen to the list again, unless they were
+            // changed or replaced meanwhile.
+            final current = container.read(listPickerProvider);
+            if (wasOpen &&
+                current.name == null &&
+                deleted.list.hasContent(current.items, current.weights)) {
+              picker.setName(deleted.list.name);
+            }
+          } catch (_) {
+            if (!screenContext.mounted) return;
+            SnackBarCustom.buildErrorMessage(
+              l10n.listActionFailed,
+              context: screenContext,
+            );
+          }
+        },
+      );
     } catch (_) {
       if (!context.mounted) return;
       // A snack bar would be hidden behind the sheet.

@@ -523,6 +523,18 @@ abstract class AppLocalizations {
   /// **'That didn\'t work. Please try again.'**
   String get listActionFailed;
 
+  /// No description provided for @listUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get listUndo;
+
+  /// No description provided for @listRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” removed.'**
+  String listRemoved(String name);
+
   /// No description provided for @listSavedEmpty.
   ///
   /// In en, this message translates to:
@@ -556,7 +568,7 @@ abstract class AppLocalizations {
   /// No description provided for @listDeleteMessage.
   ///
   /// In en, this message translates to:
-  /// **'“{name}” will be removed from this device. This can\'t be undone.'**
+  /// **'“{name}” will be removed from this device.'**
   String listDeleteMessage(String name);
 
   /// No description provided for @listDeleteConfirm.

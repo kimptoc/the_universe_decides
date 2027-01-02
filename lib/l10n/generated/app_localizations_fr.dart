@@ -262,6 +262,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get listActionFailed => 'Cela n\'a pas fonctionné. Réessayez.';
 
   @override
+  String get listUndo => 'Annuler';
+
+  @override
+  String listRemoved(String name) {
+    return 'Suppression de « $name » effectuée.';
+  }
+
+  @override
   String get listSavedEmpty =>
       'Aucune liste enregistrée. Ajoutez des options, puis touchez Enregistrer.';
 
@@ -280,7 +288,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '« $name » sera supprimée de cet appareil. Cette action est irréversible.';
+    return '« $name » sera supprimée de cet appareil.';
   }
 
   @override

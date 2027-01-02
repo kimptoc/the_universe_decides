@@ -41,8 +41,12 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
   _ListPickerMode _mode = _ListPickerMode.classic;
   bool _creatingLists = false;
 
+  /// Undoes the last edit of the options, while that is on offer.
+  VoidCallback? _undoEdit;
+
   @override
   void dispose() {
+    _withdrawUndo();
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -61,7 +65,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       return;
     }
     _controller.clear();
-    _reportDuplicates(ref.read(listPickerProvider.notifier).addItem(text));
+    if (text.trim().isNotEmpty) _addOptions(text);
   }
 
   /// Empties the field only once its lists are saved, so cancelling or a
@@ -78,14 +82,60 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
 
-  void _reportDuplicates(AddItemOutcome outcome) {
-    if (!outcome.hasDuplicates) return;
+  /// Adds the options in [text], says what happened and offers to undo it.
+  void _addOptions(String text) {
+    final before = ref.read(listPickerProvider);
+    final outcome = ref.read(listPickerProvider.notifier).addItem(text);
     final l10n = AppLocalizations.of(context)!;
-    _showMessage(
-      outcome.isSingleCandidate
-          ? l10n.listDuplicateItem
-          : l10n.listDuplicateItemsDiscarded(outcome.duplicateCount),
+    if (outcome.candidateCount == 0) {
+      _showMessage(l10n.listPasteEmpty);
+      return;
+    }
+    final message = !outcome.hasDuplicates
+        ? l10n.listItemsAdded(outcome.addedCount)
+        : outcome.isSingleCandidate
+        ? l10n.listDuplicateItem
+        : l10n.listDuplicateItemsDiscarded(outcome.duplicateCount);
+    if (outcome.addedCount == 0) {
+      _showMessage(message);
+    } else {
+      _offerUndo(before, message, Icons.check_rounded);
+    }
+  }
+
+  void _removeItem(int index) {
+    final before = ref.read(listPickerProvider);
+    ref.read(listPickerProvider.notifier).removeItem(index);
+    _offerUndo(
+      before,
+      AppLocalizations.of(context)!.listRemoved(before.items[index]),
+      Icons.delete_outline,
     );
+  }
+
+  /// Shows [message] with a button that puts back the options of [before].
+  void _offerUndo(ListPickerState before, String message, IconData icon) {
+    void undo() {
+      _undoEdit = null;
+      ref.read(listPickerProvider.notifier).restoreOptions(before);
+    }
+
+    _undoEdit = undo;
+    SnackBarCustom.buildErrorMessage(
+      message,
+      context: context,
+      icon: icon,
+      actionLabel: AppLocalizations.of(context)!.listUndo,
+      onAction: undo,
+    );
+  }
+
+  /// Withdraws an undo that would also drop what was changed after the edit.
+  void _withdrawUndo() {
+    final undo = _undoEdit;
+    if (undo == null) return;
+    _undoEdit = null;
+    SnackBarCustom.hideAction(undo);
   }
 
   Future<void> _pasteItems() async {
@@ -101,18 +151,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
       await _createLists(titled);
       return;
     }
-    _reportAdded(ref.read(listPickerProvider.notifier).addItem(text ?? ''));
-  }
-
-  void _reportAdded(AddItemOutcome outcome) {
-    final l10n = AppLocalizations.of(context)!;
-    if (outcome.candidateCount == 0) {
-      _showMessage(l10n.listPasteEmpty);
-    } else if (outcome.hasDuplicates) {
-      _reportDuplicates(outcome);
-    } else {
-      _showConfirmation(l10n.listItemsAdded(outcome.addedCount));
-    }
+    _addOptions(text ?? '');
   }
 
   /// Saves pasted lists as new ones and opens the first. Lists saved earlier
@@ -351,6 +390,12 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
 
     ref.listen<ListPickerState>(listPickerProvider, (previous, next) {
+      if (next.isLoading ||
+          next.name != previous?.name ||
+          !identical(next.items, previous?.items) ||
+          !identical(next.weights, previous?.weights)) {
+        _withdrawUndo();
+      }
       if (next.name != null &&
           next.name == previous?.name &&
           (!identical(next.items, previous?.items) ||
@@ -615,7 +660,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
               onWeightChanged: state.isLoading
                   ? null
                   : (weight) => controller.setWeight(i, weight),
-              onRemove: state.isLoading ? null : () => controller.removeItem(i),
+              onRemove: state.isLoading ? null : () => _removeItem(i),
             ),
           ],
         ],
@@ -645,7 +690,7 @@ class _ListPickerScreenState extends ConsumerState<ListPickerScreen> {
             onWeightChanged: state.isLoading
                 ? null
                 : (weight) => controller.setWeight(i, weight),
-            onRemove: state.isLoading ? null : () => controller.removeItem(i),
+            onRemove: state.isLoading ? null : () => _removeItem(i),
           ),
         ],
       ],

@@ -269,6 +269,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get listActionFailed => 'Не вдалося. Спробуйте ще раз.';
 
   @override
+  String get listUndo => 'Скасувати';
+
+  @override
+  String listRemoved(String name) {
+    return 'Видалено: «$name».';
+  }
+
+  @override
   String get listSavedEmpty =>
       'Збережених списків ще немає. Додайте варіанти й натисніть «Зберегти».';
 
@@ -287,7 +295,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '«$name» буде видалено з цього пристрою. Цю дію не можна скасувати.';
+    return '«$name» буде видалено з цього пристрою.';
   }
 
   @override

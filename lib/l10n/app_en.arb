@@ -121,12 +121,21 @@
   },
   "listSaveFailed": "The list could not be saved.",
   "listActionFailed": "That didn't work. Please try again.",
+  "listUndo": "Undo",
+  "listRemoved": "“{name}” removed.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "No saved lists yet. Add some options, then tap Save.",
   "listReplaceTitle": "Discard current options?",
   "listReplaceMessage": "The options on screen have not been saved and will be lost.",
   "listReplaceConfirm": "Discard",
   "listDeleteTitle": "Delete saved list?",
-  "listDeleteMessage": "“{name}” will be removed from this device. This can't be undone.",
+  "listDeleteMessage": "“{name}” will be removed from this device.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {

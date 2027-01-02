@@ -260,6 +260,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get listActionFailed => 'Non ha funzionato. Riprova.';
 
   @override
+  String get listUndo => 'Annulla';
+
+  @override
+  String listRemoved(String name) {
+    return 'Rimozione di “$name” completata.';
+  }
+
+  @override
   String get listSavedEmpty =>
       'Nessuna lista salvata. Aggiungi delle opzioni e tocca Salva.';
 
@@ -278,7 +286,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '“$name” verrà rimossa da questo dispositivo. L\'azione non può essere annullata.';
+    return '“$name” verrà rimossa da questo dispositivo.';
   }
 
   @override

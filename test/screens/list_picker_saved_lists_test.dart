@@ -503,4 +503,82 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('a removed option can be put back with its weight', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      stored: {
+        SavedListsNotifier.storageKey:
+            '[{"name":"Dinner","items":["Pizza","Sushi"],"weights":[3,1]}]',
+      },
+    );
+    await _tap(tester, 'list-tab-Dinner');
+    await tester.tap(find.byIcon(Icons.close).first);
+    await tester.pumpAndSettle();
+    expect(_items, ['Sushi']);
+    expect(find.text('“Pizza” removed.'), findsOneWidget);
+
+    await _tap(tester, 'snack-bar-action');
+    expect(_items, ['Pizza', 'Sushi']);
+    expect(find.text('“Pizza” removed.'), findsNothing);
+    // The saved list follows.
+    final saved = await _container.read(savedListsProvider.future);
+    expect(saved.single.items, ['Pizza', 'Sushi']);
+    expect(saved.single.weights, [3, 1]);
+  });
+
+  testWidgets('pasted options can be taken out again', (tester) async {
+    await _pump(tester);
+    _container.read(listPickerProvider.notifier).addItem('Pizza');
+    _clipboard = 'Pizza\nSushi\nTacos';
+    await _tap(tester, 'list-action-paste');
+    expect(_items, ['Pizza', 'Sushi', 'Tacos']);
+    await _tap(tester, 'snack-bar-action');
+    expect(_items, ['Pizza']);
+  });
+
+  testWidgets('undo covers only the last edit', (tester) async {
+    await _pump(tester);
+    _clipboard = 'Pizza\nSushi';
+    await _tap(tester, 'list-action-paste');
+    await tester.tap(find.byIcon(Icons.close).first);
+    await tester.pumpAndSettle();
+    await _tap(tester, 'snack-bar-action');
+    expect(_items, ['Pizza', 'Sushi']);
+
+    await tester.tap(find.byIcon(Icons.close).first);
+    await tester.pumpAndSettle();
+    _container.read(listPickerProvider.notifier).setWeight(0, 5);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('snack-bar-action')), findsNothing);
+  });
+
+  testWidgets('a deleted list can be put back in its place', (tester) async {
+    await _pump(
+      tester,
+      stored: {
+        SavedListsNotifier.storageKey:
+            '[{"name":"Dinner","items":["Pizza"],"weights":[2]},'
+            '{"name":"Films","items":["Alien"],"weights":[1]}]',
+      },
+    );
+    await _tap(tester, 'list-tab-Dinner');
+    await _tap(tester, 'list-action-open');
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pumpAndSettle();
+    await _tap(tester, 'list-confirm');
+    expect(_container.read(listPickerProvider).name, isNull);
+
+    // Still on offer after the sheet is closed.
+    await tester.tapAt(const Offset(180, 200));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'snack-bar-action');
+    final saved = await _container.read(savedListsProvider.future);
+    expect([for (final list in saved) list.name], ['Dinner', 'Films']);
+    expect(saved.first.weights, [2]);
+    expect(_container.read(listPickerProvider).name, 'Dinner');
+    expect(find.byKey(const Key('list-tab-Dinner')), findsOneWidget);
+  });
 }

@@ -260,6 +260,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listActionFailed => 'İşlem başarısız oldu. Lütfen tekrar deneyin.';
 
   @override
+  String get listUndo => 'Geri al';
+
+  @override
+  String listRemoved(String name) {
+    return '“$name” kaldırıldı.';
+  }
+
+  @override
   String get listSavedEmpty =>
       'Henüz kayıtlı liste yok. Seçenek ekleyip Kaydet\'e dokunun.';
 
@@ -278,7 +286,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '“$name” bu cihazdan kaldırılacak. Bu işlem geri alınamaz.';
+    return '“$name” bu cihazdan kaldırılacak.';
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -57,6 +58,9 @@ class SavedList {
     );
   }
 }
+
+/// A list that was deleted, and where it stood among the saved lists.
+typedef DeletedList = ({SavedList list, int index});
 
 final savedListsProvider =
     AsyncNotifierProvider<SavedListsNotifier, List<SavedList>>(
@@ -120,8 +124,31 @@ class SavedListsNotifier extends AsyncNotifier<List<SavedList>> {
   /// Completes once every change made so far was stored or has failed.
   Future<void> get settled => _lastUpdate;
 
-  Future<void> delete(String name) =>
-      _update((lists) => [...lists.where((saved) => !saved.hasName(name))]);
+  /// Deletes the list called [name]. Returns it with its position, for
+  /// [restore], or null when there was none.
+  Future<DeletedList?> delete(String name) async {
+    DeletedList? deleted;
+    await _update((lists) {
+      final index = lists.indexWhere((saved) => saved.hasName(name));
+      if (index < 0) return lists;
+      deleted = (list: lists[index], index: index);
+      return [...lists]..removeAt(index);
+    });
+    return deleted;
+  }
+
+  /// Puts back a deleted list. Returns false, and changes nothing, when a list
+  /// with its name was saved meanwhile.
+  Future<bool> restore(DeletedList deleted) async {
+    var restored = false;
+    await _update((lists) {
+      if (lists.any((saved) => saved.hasName(deleted.list.name))) return lists;
+      restored = true;
+      return [...lists]
+        ..insert(math.min(deleted.index, lists.length), deleted.list);
+    });
+    return restored;
+  }
 
   Future<void> _lastUpdate = Future.value();
 

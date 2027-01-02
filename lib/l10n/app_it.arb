@@ -90,12 +90,21 @@
   "listAllCopied": "{count, plural, one{1 lista copiata.} other{{count} liste copiate.}}",
   "listSaveFailed": "Impossibile salvare la lista.",
   "listActionFailed": "Non ha funzionato. Riprova.",
+  "listUndo": "Annulla",
+  "listRemoved": "Rimozione di “{name}” completata.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "Nessuna lista salvata. Aggiungi delle opzioni e tocca Salva.",
   "listReplaceTitle": "Scartare le opzioni attuali?",
   "listReplaceMessage": "Le opzioni sullo schermo non sono state salvate e andranno perse.",
   "listReplaceConfirm": "Scarta",
   "listDeleteTitle": "Eliminare la lista salvata?",
-  "listDeleteMessage": "“{name}” verrà rimossa da questo dispositivo. L'azione non può essere annullata.",
+  "listDeleteMessage": "“{name}” verrà rimossa da questo dispositivo.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {

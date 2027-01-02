@@ -259,6 +259,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get listActionFailed => 'No ha funcionado. Inténtalo de nuevo.';
 
   @override
+  String get listUndo => 'Deshacer';
+
+  @override
+  String listRemoved(String name) {
+    return 'Se eliminó «$name».';
+  }
+
+  @override
   String get listSavedEmpty =>
       'Aún no hay listas guardadas. Añade opciones y toca Guardar.';
 
@@ -277,7 +285,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '«$name» se eliminará de este dispositivo. Esta acción no se puede deshacer.';
+    return '«$name» se eliminará de este dispositivo.';
   }
 
   @override

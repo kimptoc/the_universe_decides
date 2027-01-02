@@ -258,6 +258,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get listActionFailed => 'Não deu certo. Tente novamente.';
 
   @override
+  String get listUndo => 'Desfazer';
+
+  @override
+  String listRemoved(String name) {
+    return 'Remoção de “$name” concluída.';
+  }
+
+  @override
   String get listSavedEmpty =>
       'Nenhuma lista salva ainda. Adicione opções e toque em Salvar.';
 
@@ -276,7 +284,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '“$name” será removida deste dispositivo. Essa ação não pode ser desfeita.';
+    return '“$name” será removida deste dispositivo.';
   }
 
   @override

@@ -266,6 +266,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das hat nicht geklappt. Bitte versuche es erneut.';
 
   @override
+  String get listUndo => 'Rückgängig';
+
+  @override
+  String listRemoved(String name) {
+    return '„$name“ entfernt.';
+  }
+
+  @override
   String get listSavedEmpty =>
       'Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.';
 
@@ -284,7 +292,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '„$name“ wird von diesem Gerät entfernt. Das kann nicht rückgängig gemacht werden.';
+    return '„$name“ wird von diesem Gerät entfernt.';
   }
 
   @override

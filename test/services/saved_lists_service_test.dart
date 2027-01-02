@@ -60,6 +60,20 @@ void main() {
     expect(lists.single.name, 'Films');
   });
 
+  test('restore puts a list back, but never over a newer one', () async {
+    final container = _container();
+    final notifier = container.read(savedListsProvider.notifier);
+    await notifier.save(_films);
+    await notifier.save(_dinner);
+    final deleted = await notifier.delete('Films');
+    expect(await notifier.delete('Films'), isNull);
+
+    expect(await notifier.restore(deleted!), isTrue);
+    expect(await notifier.restore(deleted), isFalse);
+    final lists = await container.read(savedListsProvider.future);
+    expect([for (final list in lists) list.name], ['Dinner', 'Films']);
+  });
+
   test('damaged entries are skipped', () async {
     SharedPreferences.setMockInitialValues({
       SavedListsNotifier.storageKey:

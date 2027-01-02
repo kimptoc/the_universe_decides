@@ -1,53 +1,62 @@
 <en-US>
 - Paste a whole list into List Draw at once, or several. Each title or question starts a new saved list.
 - Save several lists, each with a name or question, and switch with one tap. Changes to them are saved automatically.
+- Undo an option you removed or added, or a saved list you deleted.
 - Dice move to the center and grow once they stop, so results are easier to read.
 </en-US>
 
 <pt-BR>
 - Cole uma lista inteira no Sorteio de Lista, ou várias de uma vez. Cada título ou pergunta cria uma nova lista salva.
 - Salve várias listas, cada uma com um nome ou pergunta, e alterne com um toque. As alterações são salvas automaticamente.
+- Desfaça a remoção ou adição de opções e a exclusão de listas salvas.
 - Os dados vão para o centro e crescem quando param, para facilitar a leitura.
 </pt-BR>
 
 <es-ES>
 - Pega una lista completa en el Sorteo de Lista, o varias a la vez. Cada título o pregunta crea una nueva lista guardada.
 - Guarda varias listas, cada una con un nombre o una pregunta, y cambia con un toque. Los cambios se guardan automáticamente.
+- Deshaz opciones quitadas o añadidas y listas guardadas eliminadas.
 - Los dados van al centro y crecen al detenerse, para leer mejor el resultado.
 </es-ES>
 
 <de>
 - Füge in der Listenlosung eine ganze Liste ein, oder mehrere auf einmal. Jeder Titel und jede Frage legt eine neue gespeicherte Liste an.
 - Speichere mehrere Listen mit Namen oder Frage und wechsle mit einem Tippen. Änderungen werden automatisch gespeichert.
+- Mache das Entfernen oder Hinzufügen von Optionen und das Löschen von Listen rückgängig.
 - Die Würfel rücken nach dem Stillstand in die Mitte und werden größer, damit das Ergebnis besser lesbar ist.
 </de>
 
 <fr-FR>
 - Collez toute une liste dans le Tirage de Liste, ou plusieurs à la fois. Chaque titre ou question crée une nouvelle liste enregistrée.
 - Enregistrez plusieurs listes, chacune avec un nom ou une question, et changez-en d'un simple toucher. Les modifications sont enregistrées automatiquement.
+- Annulez l'ajout ou le retrait d'options et la suppression d'une liste.
 - Les dés se placent au centre et grandissent une fois arrêtés, pour mieux lire le résultat.
 </fr-FR>
 
 <hi>
 - सूची चयन में पूरी सूची या एक साथ कई सूचियाँ पेस्ट करें। हर शीर्षक या सवाल से नई सहेजी गई सूची बनती है।
 - कई सूचियाँ नाम या सवाल के साथ सहेजें और एक टैप में बदलें। उनमें किए गए बदलाव अपने आप सहेजे जाते हैं।
+- विकल्प हटाना या जोड़ना और सहेजी गई सूची मिटाना पूर्ववत करें।
 - पासे रुकने के बाद बीच में आकर बड़े हो जाते हैं, ताकि परिणाम पढ़ना आसान हो।
 </hi>
 
 <it>
 - Incolla un'intera lista nell'Estrazione da Lista, o più liste insieme. Ogni titolo o domanda crea una nuova lista salvata.
 - Salva più liste, ognuna con un nome o una domanda, e cambia lista con un tocco. Le modifiche vengono salvate automaticamente.
+- Annulla l'aggiunta o la rimozione di opzioni e l'eliminazione di una lista.
 - I dadi si spostano al centro e si ingrandiscono quando si fermano, per leggere meglio il risultato.
 </it>
 
 <tr>
 - Liste Çekilişi'ne bir listeyi ya da birden fazla listeyi tek seferde yapıştırın. Her başlık veya soru yeni bir kayıtlı liste oluşturur.
 - Birden fazla listeyi bir ad veya soruyla kaydedin ve tek dokunuşla geçiş yapın. Değişiklikler otomatik olarak kaydedilir.
+- Seçenek eklemeyi, kaldırmayı ve kayıtlı liste silmeyi geri alın.
 - Zarlar durunca ortaya gelip büyür, böylece sonuç daha kolay okunur.
 </tr>
 
 <uk>
 - Вставляйте в Жеребкування Списку весь список або кілька одразу. Кожна назва чи запитання створює новий збережений список.
 - Зберігайте кілька списків із назвою або запитанням і перемикайтеся одним дотиком. Зміни зберігаються автоматично.
+- Скасовуйте додавання чи видалення варіантів і видалення збереженого списку.
 - Кубики після зупинки збираються в центрі й збільшуються, щоб результат було легше прочитати.
 </uk>

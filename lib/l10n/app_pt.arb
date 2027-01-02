@@ -90,12 +90,21 @@
   "listAllCopied": "{count, plural, one{1 lista copiada.} other{{count} listas copiadas.}}",
   "listSaveFailed": "Não foi possível salvar a lista.",
   "listActionFailed": "Não deu certo. Tente novamente.",
+  "listUndo": "Desfazer",
+  "listRemoved": "Remoção de “{name}” concluída.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "Nenhuma lista salva ainda. Adicione opções e toque em Salvar.",
   "listReplaceTitle": "Descartar as opções atuais?",
   "listReplaceMessage": "As opções na tela não foram salvas e serão perdidas.",
   "listReplaceConfirm": "Descartar",
   "listDeleteTitle": "Excluir lista salva?",
-  "listDeleteMessage": "“{name}” será removida deste dispositivo. Essa ação não pode ser desfeita.",
+  "listDeleteMessage": "“{name}” será removida deste dispositivo.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {

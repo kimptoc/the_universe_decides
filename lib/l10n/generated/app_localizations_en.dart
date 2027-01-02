@@ -258,6 +258,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listActionFailed => 'That didn\'t work. Please try again.';
 
   @override
+  String get listUndo => 'Undo';
+
+  @override
+  String listRemoved(String name) {
+    return '“$name” removed.';
+  }
+
+  @override
   String get listSavedEmpty =>
       'No saved lists yet. Add some options, then tap Save.';
 
@@ -276,7 +284,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String listDeleteMessage(String name) {
-    return '“$name” will be removed from this device. This can\'t be undone.';
+    return '“$name” will be removed from this device.';
   }
 
   @override

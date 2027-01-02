@@ -90,12 +90,21 @@
   "listAllCopied": "{count, plural, one{1 Liste kopiert.} other{{count} Listen kopiert.}}",
   "listSaveFailed": "Die Liste konnte nicht gespeichert werden.",
   "listActionFailed": "Das hat nicht geklappt. Bitte versuche es erneut.",
+  "listUndo": "Rückgängig",
+  "listRemoved": "„{name}“ entfernt.",
+  "@listRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "listSavedEmpty": "Noch keine gespeicherten Listen. Füge Optionen hinzu und tippe auf Speichern.",
   "listReplaceTitle": "Aktuelle Optionen verwerfen?",
   "listReplaceMessage": "Die angezeigten Optionen wurden nicht gespeichert und gehen verloren.",
   "listReplaceConfirm": "Verwerfen",
   "listDeleteTitle": "Gespeicherte Liste löschen?",
-  "listDeleteMessage": "„{name}“ wird von diesem Gerät entfernt. Das kann nicht rückgängig gemacht werden.",
+  "listDeleteMessage": "„{name}“ wird von diesem Gerät entfernt.",
   "@listDeleteMessage": {
     "placeholders": {
       "name": {
